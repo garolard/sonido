@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+
+# Xcode user state
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+.build/
+
+# SwiftPM
+.swiftpm/
+Packages/*/.build/
+Packages/*/.swiftpm/
+
+# Secrets — never commit
+.env
+*.env
+!*.example.env
+Config/Secrets.xcconfig
+
+# Tooling
+.codegraph/
+graphify-out/

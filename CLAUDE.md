@@ -1,0 +1,63 @@
+# Sonido
+
+The best iOS + tvOS music client for Plex. **Music only**: never add movies, TV shows, photos,
+Live TV or any other non-music Plex feature, not even "for completeness".
+
+Product vision and priorities: `docs/vision.md`. Plex API notes: `docs/plex-api/README.md`.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `Sonido/` | iOS/iPadOS app target. Thin SwiftUI layer only. |
+| `SonidoTV/` | tvOS app target. Thin SwiftUI layer, focus-engine-first UX. |
+| `Packages/SonidoKit/` | Local Swift package: Plex client, models, playback, cache. All logic lives here. |
+| `docs/` | Vision, API notes. |
+| `plans/{feature}/` | `/plan` → `plan.md`, `/generate` → `implementation.md`. |
+| `scripts/` | Build/test/format/Plex helpers (below). |
+
+## Commands
+
+```bash
+scripts/build.sh [ios|tv|all]   # simulator builds, no signing, trimmed output
+scripts/test.sh [--filter X]    # SonidoKit tests via `swift test` on macOS (fast)
+scripts/format.sh               # swift-format + canonicalise project.xcproj
+scripts/plex.sh <path> [name]   # GET against dev Plex server (dev.env); name → saves test fixture
+```
+
+Run `scripts/test.sh` after SonidoKit changes and `scripts/build.sh all` after app/project changes.
+
+## Architecture rules
+
+- **SonidoKit is UI-free**: no `SwiftUI`/`UIKit` imports. It must build and test on macOS.
+- App targets hold views and view state only. Shared view logic belongs in SonidoKit
+  (`@Observable` models are fine there via `Observation`).
+- iOS and tvOS get separate views. Don't scatter `#if os(tvOS)` through shared views;
+  if two screens diverge, make two screens.
+- Swift 6 language mode, strict concurrency. App targets default to `MainActor` isolation;
+  SonidoKit does not. Networking/decoding off the main actor, use `actor`s for shared mutable state.
+- No third-party dependencies without asking first.
+- Tests use Swift Testing (`import Testing`, `@Test`, `#expect`), not XCTest.
+- Decode against **real** fixtures captured from the server (`scripts/plex.sh`), not handwritten JSON.
+
+## Secrets
+
+- Plex URL/token live in `dev.env` at repo root (gitignored; template `Config/Secrets.example.env`).
+- Never commit tokens, never write them into source, fixtures or docs. `plex.sh` redacts them in fixtures.
+
+## Xcode project file (Xcode 27 text format)
+
+`Sonido.xcodeproj/project.xcproj` is a JSON-like text file. Edit it directly, then run
+`xcrun xcprojformatter --update Sonido.xcodeproj`. The formatter **silently drops unknown keys**,
+so check your change survived it. Verified shapes:
+
+- Folder synced into a target: `{ "kind": "folder", "path": "X", "target-membership": [ "Target" ] }` in `files`.
+- Local package (top level): `"packages": [ { "kind": "local", "path": "Packages/SonidoKit" } ]`.
+- Link a package product (per target):
+  `"package-product-members": [ { "product-name": "SonidoKit", "build-phase": { "build-phase": "frameworks" } } ]`.
+- Remote packages use `"kind": "remote"` and require a `"repository"` key.
+
+## Platform
+
+- Deployment target iOS/tvOS 27.2, Xcode 27.2, Swift 6.4.
+- Background audio (`UIBackgroundModes = audio`) is enabled on both targets.
