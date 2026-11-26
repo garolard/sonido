@@ -1,0 +1,22 @@
+import SonidoKit
+import SwiftUI
+
+struct TVMainView: View {
+    let session: LibrarySession
+    @Environment(PlaybackEngine.self) private var engine
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var showsNowPlaying = false
+
+    var body: some View {
+        NavigationStack {
+            TVFavoritesView(serverName: session.server.name) { showsNowPlaying = true }
+        }
+        .fullScreenCover(isPresented: $showsNowPlaying) {
+            TVNowPlayingView()
+        }
+        .onChange(of: scenePhase) { _, phase in
+            // Coming back to the app while music plays: go straight to Now Playing.
+            if phase == .active, engine.isPlaying { showsNowPlaying = true }
+        }
+    }
+}

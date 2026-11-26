@@ -180,3 +180,34 @@ Result: 90 tests pass (plus 3 live tests, skipped), 0 warnings, both apps build.
 - [x] 7.6 ATS check: a temporary in-app probe loaded `http://192.168.0.10:32400/identity`, and it returned **200 both with and without** `NSAllowsLocalNetworking`. ATS doesn't block raw-IP loads. **Kept the key anyway** until it's confirmed on a real device, since simulator ATS behaviour isn't guaranteed to match. The probe was removed.
 
 **STOP & COMMIT**: `feat(ios): sign-in, favorites, mini player and now playing`
+
+---
+
+## Step 8: tvOS app
+
+- [x] 8.1 `SonidoTVApp`, `TVRootView` (same `AppModel` phases as iOS, offline screen).
+- [x] 8.2 `TVSignInView`: huge code and "plex.tv/link". **Addition:** the TV requests a code as soon as it opens (no "Sign in" button press on a TV), so the user only types the code on their phone. Verified: linked from a browser without touching the simulator.
+- [x] 8.3 `TVFavoritesView`:
+  - Sidebar: title, song count, Play, Shuffle, a Now Playing shortcut while something plays, and the server menu with Sign Out.
+  - List rows: artwork, title/artist, playing indicator, duration, heart. Long-press context menu to heart or unheart.
+  - Blurred backdrop of the playing track; refresh when returning to the app.
+  - **Fix found by screenshot:** the remote started on the server menu, because Play is disabled while loading. Focus now moves to Play once favorites load.
+- [x] 8.4 `TVNowPlayingView` (full screen):
+  - Large artwork over a blurred backdrop, title/artist/album, progress.
+  - Controls: previous, play/pause, next, shuffle, repeat, heart. Default focus is play/pause.
+  - After 10 s idle while playing it switches to **ambient mode**: controls fade, artwork grows, and an invisible focusable layer makes the first click or swipe only wake the controls. In ambient mode left/right skip tracks without waking.
+  - The remote's Play/Pause button works in both modes. Pausing keeps the controls visible.
+- [x] 8.5 `TVMainView`: Favorites in a NavigationStack and Now Playing as a full-screen cover. Coming back to the app while music plays opens Now Playing directly.
+- [x] 8.6 Verified on the Apple TV 4K simulator (tvOS 27.2): real sign-in, favorites layout and focus (screenshots), and the user tested playback, controls, ambient mode and navigation with the remote ("works great"). Logs show no isolation traps. The only faults are UIKit's internal animation debug assertions.
+
+Result: 90 tests pass (plus 3 live), 0 warnings, both apps build.
+
+**STOP & COMMIT**: `feat(tvos): sign-in, favorites and ambient now playing`
+
+---
+
+## Milestone status
+
+Done: every plan step (1–8). Verification checklist from `plan.md`:
+- ✅ Tests and builds clean. ✅ Sign-in → server → 13 favorites with artwork (iOS + tvOS). ✅ Playback, next/previous, seek, shuffle, repeat. ✅ Heart and unheart sync with Plex (store + live `rate` check). ✅ Plays counted in Plex (live timeline check). ✅ Stays signed in across relaunch.
+- ⏳ Still open: lock screen and Control Center with artwork checked on a **real** iPhone; gapless listening by ear; real devices (iPhone on the LAN with the Local Network prompt, Apple TV). These need a signing team, and ATS gets confirmed there (see 7.6).
