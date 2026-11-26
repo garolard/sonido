@@ -91,3 +91,23 @@ Result: `scripts/test.sh` → 16 tests pass, 0 warnings in a clean build. `scrip
 Result: 37 tests (35 run, 2 live skipped) pass, 0 warnings, both apps build.
 
 **STOP & COMMIT**: `feat(kit): Plex PIN sign-in, server discovery, keychain account`
+
+---
+
+## Step 4: Play queue logic (SonidoKit, pure)
+
+- [x] 4.1 `Sources/SonidoKit/Playback/PlayQueue.swift`:
+  - `RepeatMode` (off → all → one → off) and `PreviousAction` (`.restart` / `.play(Track)`).
+  - `PlayQueue` keeps the `source` list plus an `order` (indices into it) and a `position`. Because shuffle is stored as a permutation, turning it off restores the exact original order, even with duplicate tracks.
+  - `start(_:at:shuffled:)`: the picked track plays first; the rest are shuffled when shuffle is on. With no pick and shuffle on, it starts on a random track. Out-of-range picks are clamped.
+  - `next()`: user skip. Repeat-one doesn't trap the user; at the end with repeat off it returns `nil` and stays on the last track.
+  - `advanceAfterFinish()`: natural end. Repeat-one replays the track.
+  - `previous(elapsed:)`: restarts the track if more than 3 s in, otherwise goes back. At the start it wraps with repeat-all, otherwise restarts.
+  - `toggleShuffle()`: the current track keeps playing. On: it moves to the front with the rest shuffled. Off: original order, continuing from its original place.
+  - `upcoming(_:)`: the next tracks if nothing is touched, honouring repeat. This feeds gapless preloading.
+  - `jump(to:)`, `cycleRepeat()`. Injectable RNG for deterministic tests.
+- [x] 4.2 `Tests/SonidoKitTests/PlayQueueTests.swift` (19 tests) covers empty queue, start/clamp, shuffled start (20 seeds), next/finish under every repeat mode, previous (threshold, start of queue), shuffle on/off round-trip, repeat cycle, upcoming, jump. Plus the **invariant test**: across every repeat mode × start position, `upcoming(1)` always equals what `advanceAfterFinish()` then plays. The engine's gapless preloading depends on that.
+
+Result: 56 tests pass, 0 warnings, both apps build.
+
+**STOP & COMMIT**: `feat(kit): play queue with shuffle and repeat`
