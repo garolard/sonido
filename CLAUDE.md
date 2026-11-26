@@ -21,6 +21,7 @@ Product vision and priorities: `docs/vision.md`. Plex API notes: `docs/plex-api/
 ```bash
 scripts/build.sh [ios|tv|all]   # simulator builds, no signing, trimmed output
 scripts/test.sh [--filter X]    # SonidoKit tests via `swift test` on macOS (fast)
+scripts/test-live.sh            # read-only live tests against plex.tv + dev server (dev.env)
 scripts/format.sh               # swift-format + canonicalise project.xcproj
 scripts/plex.sh <path> [name]   # GET against dev Plex server (dev.env); name → saves test fixture
 ```

@@ -12,4 +12,12 @@ public enum PlexError: Error, Equatable, Sendable {
     case decoding(String)
     /// A URL couldn't be built from the given parts.
     case invalidURL
+    /// The sign-in code expired before it was entered at plex.tv/link.
+    case pinExpired
+    /// The account has no Plex Media Server of its own.
+    case noServer
+    /// None of the server's advertised addresses answered.
+    case serverUnreachable
+    /// The operation was cancelled (e.g. the user backed out of sign-in).
+    case cancelled
 }

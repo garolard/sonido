@@ -67,3 +67,27 @@ Source plan: `plans/favorites-playback/plan.md`. Each step's section is generate
 Result: `scripts/test.sh` → 16 tests pass, 0 warnings in a clean build. `scripts/build.sh all` → both apps build.
 
 **STOP & COMMIT**: `feat(kit): Plex client, models and favorites API`
+
+---
+
+## Step 3: Sign-in and server discovery (SonidoKit)
+
+**Checked against plex.tv first:**
+- `POST /api/v2/pins` returns `{id, code (4 chars), expiresIn: 900, expiresAt (ISO 8601), authToken: null}`. Polling `GET /api/v2/pins/{id}` returns the same shape, with `authToken` set once the code is linked.
+- `/api/v2/resources` lists 3 devices: **Home NAS** (owned server), **Shared Server** (a server shared with the user, not owned) and an iPhone client. The NAS advertises 9 HTTPS `plex.direct` connections: 7 local (most are Docker/VPN interfaces that never answer), 1 remote and 1 relay.
+- The `plex.direct` LAN address answers in ~14 ms, so the router doesn't block it (no DNS-rebinding protection). `httpsRequired: false`, so a plain-HTTP fallback is allowed.
+
+- [x] 3.1 `PlexError` gains `pinExpired`, `noServer`, `serverUnreachable`, `cancelled`. `PlexHTTP` maps cancellation separately and takes a per-request timeout and a custom decoder.
+- [x] 3.2 `Plex/PlexAuth.swift`: `PlexPIN`, `createPIN()`, `waitForToken(_:)`. It polls every 2 s and stops on: token received, expiry (checked locally, and a 404 from plex.tv), or cancellation. Network blips are tolerated. Clock and sleep are injectable.
+- [x] 3.3 `Plex/ServerDiscovery.swift`: `ownedServer(accountToken:)` (first owned server), `candidates(for:)` ranked local HTTPS 0 → local plain HTTP 1 (built from address:port) → remote 2 → relay 3. `connect(to:)` probes all of them in parallel against `/identity` (4 s timeout) and requires a matching `machineIdentifier`. It returns as soon as no pending candidate could beat the best answer so far, so the dead Docker addresses don't hold it up.
+- [x] 3.4 `Account/SecureStore.swift`: `SecureStore` protocol, `KeychainStore` (accessible after first unlock, so background playback works while locked), `InMemorySecureStore` (tests and previews).
+- [x] 3.5 `Account/AccountStore.swift`: client identifier (created once, survives sign-out), account token, saved `ServerConnection`.
+- [x] 3.6 `Account/SessionService.swift`: the app-facing API. `startSignIn()`, `completeSignIn(_:)` (token → server → save), `restoreSession()` (reuse the saved address if it answers, otherwise rediscover and save), `signOut()`, `client(for:)`.
+- [x] 3.7 Fixtures (redacted: tokens, the plex.direct hash, every public IP replaced with documentation-range addresses): `plextv-pin-created`, `plextv-pin-pending`, `plextv-resources`, `identity`.
+- [x] 3.8 Tests: PIN create/poll/blip/expiry/404/cancel; owned-server selection; candidate ranking; connecting to the LAN address; local preferred over remote; plain-HTTP fallback; rejecting a different server; account storage; restore (no session, saved address still answering, rediscovery); full sign-in.
+- [x] 3.9 **Addition:** `LiveServerTests` + `scripts/test-live.sh` run read-only checks against the real plex.tv and NAS (skipped in `scripts/test.sh`). Live result: connected to the NAS via the LAN `plex.direct` address in 0.66 s and loaded 13 favorites.
+- [ ] 3.10 **Deferred to step 7:** the ATS check (does plain-HTTP LAN loading need `NSAllowsLocalNetworking`?) needs the app running in the simulator. It doesn't block anything, because the HTTPS address works on this network.
+
+Result: 37 tests (35 run, 2 live skipped) pass, 0 warnings, both apps build.
+
+**STOP & COMMIT**: `feat(kit): Plex PIN sign-in, server discovery, keychain account`

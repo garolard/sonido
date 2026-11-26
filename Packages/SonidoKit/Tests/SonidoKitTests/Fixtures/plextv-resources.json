@@ -1,0 +1,192 @@
+[
+  {
+    "name": "Home NAS",
+    "product": "Plex Media Server",
+    "productVersion": "1.43.5.11079-b3b13e506",
+    "platform": "Linux",
+    "platformVersion": "QTS 5.2.8.3359",
+    "device": "NAS",
+    "clientIdentifier": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+    "provides": "server",
+    "ownerId": null,
+    "sourceTitle": null,
+    "publicAddress": "203.0.113.7",
+    "accessToken": "REDACTED-accessToken",
+    "searchEnabled": true,
+    "createdAt": "2023-09-13T22:02:53Z",
+    "lastSeenAt": "2026-11-25T21:20:30Z",
+    "owned": true,
+    "home": false,
+    "synced": false,
+    "relay": true,
+    "presence": true,
+    "httpsRequired": false,
+    "publicAddressMatches": false,
+    "dnsRebindingProtection": false,
+    "natLoopbackSupported": true,
+    "connections": [
+      {
+        "protocol": "https",
+        "address": "172.29.4.1",
+        "port": 32400,
+        "uri": "https://172-29-4-1.0123456789abcdef0123456789abcdef.plex.direct:32400",
+        "local": true,
+        "relay": false,
+        "IPv6": false
+      },
+      {
+        "protocol": "https",
+        "address": "172.29.24.1",
+        "port": 32400,
+        "uri": "https://172-29-24-1.0123456789abcdef0123456789abcdef.plex.direct:32400",
+        "local": true,
+        "relay": false,
+        "IPv6": false
+      },
+      {
+        "protocol": "https",
+        "address": "172.29.40.1",
+        "port": 32400,
+        "uri": "https://172-29-40-1.0123456789abcdef0123456789abcdef.plex.direct:32400",
+        "local": true,
+        "relay": false,
+        "IPv6": false
+      },
+      {
+        "protocol": "https",
+        "address": "192.168.0.10",
+        "port": 32400,
+        "uri": "https://192-168-0-10.0123456789abcdef0123456789abcdef.plex.direct:32400",
+        "local": true,
+        "relay": false,
+        "IPv6": false
+      },
+      {
+        "protocol": "https",
+        "address": "10.0.5.1",
+        "port": 32400,
+        "uri": "https://10-0-5-1.0123456789abcdef0123456789abcdef.plex.direct:32400",
+        "local": true,
+        "relay": false,
+        "IPv6": false
+      },
+      {
+        "protocol": "https",
+        "address": "10.0.3.1",
+        "port": 32400,
+        "uri": "https://10-0-3-1.0123456789abcdef0123456789abcdef.plex.direct:32400",
+        "local": true,
+        "relay": false,
+        "IPv6": false
+      },
+      {
+        "protocol": "https",
+        "address": "10.0.7.1",
+        "port": 32400,
+        "uri": "https://10-0-7-1.0123456789abcdef0123456789abcdef.plex.direct:32400",
+        "local": true,
+        "relay": false,
+        "IPv6": false
+      },
+      {
+        "protocol": "https",
+        "address": "198.51.100.20",
+        "port": 20737,
+        "uri": "https://198-51-100-20.0123456789abcdef0123456789abcdef.plex.direct:20737",
+        "local": false,
+        "relay": false,
+        "IPv6": false
+      },
+      {
+        "protocol": "https",
+        "address": "198.51.100.50",
+        "port": 8443,
+        "uri": "https://198-51-100-50.0123456789abcdef0123456789abcdef.plex.direct:8443",
+        "local": false,
+        "relay": true,
+        "IPv6": false
+      }
+    ]
+  },
+  {
+    "name": "Shared Server",
+    "product": "Plex Media Server",
+    "productVersion": "1.43.5.11079-b3b13e506",
+    "platform": "Linux",
+    "platformVersion": "24.04.5 LTS (Noble Numbat)",
+    "device": "PC",
+    "clientIdentifier": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+    "provides": "server",
+    "ownerId": 1000001,
+    "sourceTitle": "friend-user",
+    "publicAddress": "198.51.100.30",
+    "accessToken": "REDACTED-accessToken",
+    "searchEnabled": true,
+    "createdAt": "2025-10-24T16:51:47Z",
+    "lastSeenAt": "2026-11-26T16:19:33Z",
+    "owned": false,
+    "home": false,
+    "synced": false,
+    "relay": true,
+    "presence": true,
+    "httpsRequired": false,
+    "publicAddressMatches": false,
+    "dnsRebindingProtection": false,
+    "natLoopbackSupported": false,
+    "connections": [
+      {
+        "protocol": "https",
+        "address": "192.168.0.20",
+        "port": 32400,
+        "uri": "https://192-168-0-20.0123456789abcdef0123456789abcdef.plex.direct:32400",
+        "local": true,
+        "relay": false,
+        "IPv6": false
+      },
+      {
+        "protocol": "https",
+        "address": "198.51.100.50",
+        "port": 8443,
+        "uri": "https://198-51-100-50.0123456789abcdef0123456789abcdef.plex.direct:8443",
+        "local": false,
+        "relay": true,
+        "IPv6": false
+      }
+    ]
+  },
+  {
+    "name": "iPhone",
+    "product": "Plexamp",
+    "productVersion": "4.12.4",
+    "platform": "iOS",
+    "platformVersion": "27.2.1",
+    "device": "iOS",
+    "clientIdentifier": "c3c3c3c3-0000-4000-8000-000000000001",
+    "provides": "client,player,pubsub-player",
+    "ownerId": null,
+    "sourceTitle": null,
+    "publicAddress": "198.51.100.40",
+    "accessToken": null,
+    "searchEnabled": false,
+    "createdAt": "2026-06-25T06:01:08Z",
+    "lastSeenAt": "2026-11-26T10:46:01Z",
+    "owned": true,
+    "home": false,
+    "synced": false,
+    "relay": false,
+    "presence": false,
+    "httpsRequired": false,
+    "publicAddressMatches": false,
+    "connections": [
+      {
+        "protocol": "http",
+        "address": "0.0.0.0",
+        "port": 32500,
+        "uri": "http://0.0.0.0:32500",
+        "local": false,
+        "relay": false,
+        "IPv6": false
+      }
+    ]
+  }
+]

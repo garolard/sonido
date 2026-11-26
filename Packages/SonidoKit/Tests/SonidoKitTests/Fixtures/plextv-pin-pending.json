@@ -1,0 +1,26 @@
+{
+  "id": 1069151264,
+  "code": "TRGX",
+  "product": "Sonido",
+  "trusted": false,
+  "qr": "https://plex.tv/api/v2/pins/qr/TRGX",
+  "clientIdentifier": "sonido-dev",
+  "location": {
+    "code": "ES",
+    "european_union_member": true,
+    "continent_code": "EU",
+    "country": "Spain",
+    "city": "Vallehermoso",
+    "time_zone": "Etc/UTC",
+    "postal_code": "28013",
+    "in_privacy_restricted_country": true,
+    "in_privacy_restricted_region": true,
+    "subdivisions": "Madrid, Comunidad de",
+    "coordinates": "40.443233489990234, -3.711606025695801"
+  },
+  "expiresIn": 899,
+  "createdAt": "2026-11-26T17:54:29Z",
+  "expiresAt": "2026-11-26T18:09:29Z",
+  "authToken": null,
+  "newRegistration": null
+}

@@ -14,10 +14,10 @@ struct PlexHTTP: Sendable {
 
     enum Method: String { case get = "GET", post = "POST", put = "PUT" }
 
-    func request(_ method: Method, _ url: URL, token: String?) -> URLRequest {
+    func request(_ method: Method, _ url: URL, token: String?, timeout: TimeInterval = 15) -> URLRequest {
         var request = URLRequest(url: url)
         request.httpMethod = method.rawValue
-        request.timeoutInterval = 15
+        request.timeoutInterval = timeout
         for (field, value) in clientInfo.headers(token: token) {
             request.setValue(value, forHTTPHeaderField: field)
         }
@@ -31,6 +31,10 @@ struct PlexHTTP: Sendable {
         let response: URLResponse
         do {
             (data, response) = try await transport.data(for: request)
+        } catch is CancellationError {
+            throw .cancelled
+        } catch let error as URLError where error.code == .cancelled {
+            throw .cancelled
         } catch {
             throw .unreachable
         }
@@ -42,10 +46,12 @@ struct PlexHTTP: Sendable {
         }
     }
 
-    func decode<T: Decodable>(_ type: T.Type, from request: URLRequest) async throws(PlexError) -> T {
+    func decode<T: Decodable>(
+        _ type: T.Type, from request: URLRequest, decoder: JSONDecoder = JSONDecoder()
+    ) async throws(PlexError) -> T {
         let data = try await send(request)
         do {
-            return try JSONDecoder().decode(T.self, from: data)
+            return try decoder.decode(T.self, from: data)
         } catch {
             throw .decoding(String(describing: error))
         }
