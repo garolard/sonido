@@ -19,6 +19,7 @@
   "files": [
     { "kind": "folder", "path": "Sonido", "target-membership": [ "Sonido" ] },
     { "kind": "folder", "path": "SonidoTV", "target-membership": [ "SonidoTV" ] },
+    { "kind": "folder", "path": "Shared", "target-membership": [ "Sonido", "SonidoTV" ] },
     {
       "kind": "group",
       "name": "Products",
@@ -50,7 +51,9 @@
         "CURRENT_PROJECT_VERSION": "1",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "Config/AppInfo.plist",
         "INFOPLIST_KEY_CFBundleDisplayName": "Sonido",
+        "INFOPLIST_KEY_NSLocalNetworkUsageDescription": "Sonido connects to your Plex server on your local network to play your music.",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UIBackgroundModes": "audio",
@@ -93,7 +96,9 @@
         "CURRENT_PROJECT_VERSION": "1",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "Config/AppInfo.plist",
         "INFOPLIST_KEY_CFBundleDisplayName": "Sonido",
+        "INFOPLIST_KEY_NSLocalNetworkUsageDescription": "Sonido connects to your Plex server on your local network to play your music.",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
         "INFOPLIST_KEY_UIBackgroundModes": "audio",
         "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",
