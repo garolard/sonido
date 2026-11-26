@@ -111,3 +111,28 @@ Result: 37 tests (35 run, 2 live skipped) pass, 0 warnings, both apps build.
 Result: 56 tests pass, 0 warnings, both apps build.
 
 **STOP & COMMIT**: `feat(kit): play queue with shuffle and repeat`
+
+---
+
+## Step 5: Playback engine (SonidoKit)
+
+**Checked live first: changes the plan.** Plex counts a play from timeline reports alone. `playing` → `stopped` near the end incremented Ricochet's `viewCount` 1 → 2 with no scrobble call. So there is **no `/:/scrobble`**; adding it would count every play twice. The reporter only sends timelines.
+
+**SDK change:** iOS/tvOS 27 deprecate `AVAudioSession.interruptionNotification`. Interruptions use the new `didBecomeInactiveNotification` (pause) and `resumptionRecommendationNotification` (`.shouldResume` → resume) instead.
+
+- [x] 5.1 `Playback/AudioPlayer.swift`: the `AudioPlayer` / `AudioPlayerDelegate` seam. One current item and one preloaded next item.
+- [x] 5.2 `Playback/AVQueueAudioPlayer.swift`: AVQueuePlayer (`actionAtItemEnd = .advance`). `load` replaces everything; `replaceNext` swaps only the preloaded item. A 0.5 s time observer, `timeControlStatus` KVO → playing/buffering, end/failure notifications matched against the current item, and item status KVO for load failures.
+- [x] 5.3 `Playback/PlaybackEngine.swift` (@Observable, @MainActor) owns the `PlayQueue`.
+  - Commands: `play(_:at:shuffled:)`, `togglePlayPause`, `resume`, `pause`, `next`, `previous`, `jump(to:)`, `seek(to:)` (clamped), `toggleShuffle`, `cycleRepeat`. Shuffle and repeat changes only swap the preload; they never interrupt the current track.
+  - At the end of the queue (or next on the last track with repeat off) it stays on the last track, reloaded paused at 0.
+  - Failed or unplayable tracks are skipped. After the whole queue fails it gives up and ignores further failures until the user acts. That was a bug the tests caught: the paused reload could fail and restart the loop. Actual playback resets the failure count.
+  - Emits `PlaybackEvent`s (trackChanged / playStateChanged / seeked / tick) to observers.
+- [x] 5.4 `Playback/PlaybackReporter.swift`: `PlaybackReportSink` (PlexClient conforms through the new `reportTimeline(trackID:state:elapsed:duration:)`). On a track change it reports `stopped` for the old track and `playing`/`paused` for the new one. It also reports on play/pause and seeks, and throttles ticks to every 10 s while playing. Sends are chained so they arrive in order. Errors are ignored.
+- [x] 5.5 `Playback/SystemMediaControls.swift`: MPRemoteCommandCenter (play, pause, toggle, next, previous, scrub) → engine. MPNowPlayingInfoCenter is updated on every non-tick event (the system extrapolates elapsed time). `setArtwork(_:for:)` is the hook for the app layer.
+- [x] 5.6 `Playback/AudioSessionController.swift` (iOS/tvOS): `.playback` category with the `.longFormAudio` policy. Activated when playback starts. Handles interruptions with the new API, and pauses when headphones are unplugged (`oldDeviceUnavailable`).
+- [x] 5.7 Tests: `PlaybackEngineTests` (16, fake player covering load+preload, the gapless chain across the whole queue, repeat all/one preloads, shuffle swapping only the preload, next/previous/seek, play state, skipping failures, giving up and recovering, tracks with no stream, empty queue), `PlaybackReporterTests` (4), and a timeline request test.
+- [x] 5.8 **Addition:** a live `LivePlaybackTests` run streams a real favorite through the real `AVQueueAudioPlayer`, muted. Seeking to 2 s before the end makes the preloaded second track take over on its own (passed in 3.9 s). Nothing is reported to Plex.
+
+Result: 75 tests pass (plus 3 live tests, skipped in the normal run, all passing via `scripts/test-live.sh`), 0 warnings (package, iOS, tvOS).
+
+**STOP & COMMIT**: `feat(kit): playback engine, Plex reporting, lock-screen controls`

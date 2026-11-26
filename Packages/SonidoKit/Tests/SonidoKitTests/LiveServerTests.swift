@@ -32,3 +32,60 @@ struct LiveServerTests {
         #expect(favorites.allSatisfy { $0.isFavorite && $0.streamPath != nil })
     }
 }
+
+/// Streams real files from the dev server through the real AVQueuePlayer (muted).
+/// Doesn't report anything to Plex, so play counts are untouched.
+@MainActor
+@Suite("Live playback", .enabled(if: ProcessInfo.processInfo.environment["PLEX_TOKEN"] != nil))
+struct LivePlaybackTests {
+    final class Recorder: AudioPlayerDelegate {
+        var advanced = 0
+        var finished = 0
+        var failed = 0
+        var maxElapsed: TimeInterval = 0
+        var sawPlaying = false
+        func playerDidAdvanceToNext() { advanced += 1 }
+        func playerDidFinishQueue() { finished += 1 }
+        func playerDidUpdate(elapsed: TimeInterval) { maxElapsed = max(maxElapsed, elapsed) }
+        func playerDidChange(isPlaying: Bool, isBuffering: Bool) { if isPlaying && !isBuffering { sawPlaying = true } }
+        func playerDidFailCurrentItem() { failed += 1 }
+    }
+
+    func favorites() async throws -> (PlexClient, [Track]) {
+        let token = ProcessInfo.processInfo.environment["PLEX_TOKEN"] ?? ""
+        let http = PlexHTTP(
+            transport: URLSession.shared, clientInfo: PlexClientInfo(identifier: "sonido-dev", deviceName: "Sonido tests"))
+        let discovery = ServerDiscovery(http: http)
+        let connection = try await discovery.connect(to: discovery.ownedServer(accountToken: token))
+        let client = PlexClient(baseURL: connection.baseURL, token: connection.accessToken, clientInfo: http.clientInfo)
+        let section = try #require(MusicSection.primary(in: try await client.musicSections()))
+        return (client, try await client.favorites(in: section))
+    }
+
+    func waitUntil(_ timeout: Duration = .seconds(15), _ condition: () -> Bool) async {
+        let deadline = ContinuousClock.now + timeout
+        while !condition(), ContinuousClock.now < deadline { try? await Task.sleep(for: .milliseconds(100)) }
+    }
+
+    @Test func streamsAndAdvancesToPreloadedTrack() async throws {
+        let (client, tracks) = try await favorites()
+        let first = try #require(tracks.first), second = try #require(tracks.dropFirst().first)
+        let player = AVQueueAudioPlayer()
+        player.isMuted = true
+        let recorder = Recorder()
+        player.delegate = recorder
+
+        player.load(
+            current: try #require(client.streamURL(for: first)), next: client.streamURL(for: second), autoplay: true)
+        await waitUntil { recorder.sawPlaying && recorder.maxElapsed > 0.5 }
+        #expect(recorder.sawPlaying, "never started playing")
+        #expect(recorder.failed == 0)
+
+        // Jump to 2 s before the end: the preloaded second track should take over by itself.
+        player.seek(to: first.duration - 2)
+        await waitUntil { recorder.advanced > 0 }
+        #expect(recorder.advanced == 1, "did not advance to the preloaded track")
+        #expect(recorder.finished == 0)
+        player.pause()
+    }
+}

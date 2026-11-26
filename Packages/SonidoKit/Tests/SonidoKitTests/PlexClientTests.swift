@@ -102,3 +102,19 @@ struct PlexClientTests {
         #expect(client.streamURL(for: track) == nil)
     }
 }
+
+@Suite("PlexClient timeline")
+struct PlexClientTimelineTests {
+    @Test func timelineSendsMillisecondsAndState() async throws {
+        let transport = StubTransport([.ok(Data())])
+        try await PlexClient.stubbed(transport).reportTimeline(
+            trackID: "10661", state: .playing, elapsed: 12.5, duration: 289.645)
+        let request = try #require(transport.recorded.first)
+        #expect(request.url?.path == "/:/timeline")
+        #expect(request.queryValue("ratingKey") == "10661")
+        #expect(request.queryValue("key") == "/library/metadata/10661")
+        #expect(request.queryValue("state") == "playing")
+        #expect(request.queryValue("time") == "12500")
+        #expect(request.queryValue("duration") == "289645")
+    }
+}

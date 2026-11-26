@@ -62,6 +62,24 @@ public actor PlexClient {
         try await http.send(http.request(.put, url, token: token))
     }
 
+    /// Reports playback progress. Plex counts the play by itself once a track reaches the end
+    /// (checked live: playing → stopped near the end increments `viewCount`), so there's no
+    /// separate scrobble call; sending one would double-count.
+    public func reportTimeline(
+        trackID: String, state: PlaybackReportState, elapsed: TimeInterval, duration: TimeInterval
+    ) async throws(PlexError) {
+        let url = try baseURL.plexURL(
+            path: "/:/timeline",
+            query: [
+                URLQueryItem(name: "ratingKey", value: trackID),
+                URLQueryItem(name: "key", value: "/library/metadata/\(trackID)"),
+                URLQueryItem(name: "state", value: state.rawValue),
+                URLQueryItem(name: "time", value: String(Int(elapsed * 1000))),
+                URLQueryItem(name: "duration", value: String(Int(duration * 1000))),
+            ])
+        try await http.send(http.request(.get, url, token: token))
+    }
+
     /// Direct-play URL for a track. The token rides in the query because AVPlayer can't add headers.
     public nonisolated func streamURL(for track: Track) -> URL? {
         guard let path = track.streamPath else { return nil }
