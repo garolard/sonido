@@ -23,8 +23,8 @@ Music only: library type `artist` (sectionType 8). Ignore movie/show/photo endpo
 | Artwork | `GET /photo/:/transcode?width=600&height=600&minSize=1&upscale=1&url=<thumb path>` → JPEG | ✅ |
 | Stream | `Media[0].Part[0].key` direct play (`?X-Plex-Token=`), supports HTTP Range (206) | ✅ |
 | Favorites (smart playlist) | `GET /playlists/{❤️ Tracks id}/items` (Plex's built-in "❤️ Tracks") | ✅ `favorites-items.json` |
-| Favorites (filter) | `GET /library/sections/3/all?type=10&userRating>>=8` | ✅ `favorite-tracks-filter.json` |
-| Set/clear favorite | `PUT /:/rate?key={ratingKey}&identifier=com.plexapp.plugins.library&rating=10` (`-1` clears) | ☐ |
+| Favorites (filter) | `GET /library/sections/3/all?type=10&userRating>>=4&sort=lastRatedAt:desc`. This is Plex's own ❤️ Tracks rule (`>>=` means strictly greater than), and it returns exactly the 13 tracks | ✅ |
+| Set/clear favorite | `PUT /:/rate?key={ratingKey}&identifier=com.plexapp.plugins.library&rating=10` (`-1` clears) → 200. Tested live: rating set, then restored | ✅ |
 | Track detail | `GET /library/metadata/{id}` (Genre, Mood, Media/Part) | ✅ `track-detail.json` |
 | Artist detail | `GET /library/metadata/{id}?includeStations=1&includeRelated=1` (Similar, Style, Stations) | ✅ `artist-detail.json` |
 | Scrobble / progress | `/:/scrobble`, `/:/timeline` | ☐ |
@@ -33,7 +33,8 @@ Music only: library type `artist` (sectionType 8). Ignore movie/show/photo endpo
 
 ## Findings
 - Server: Plex Media Server 1.43.5 on a QNAP NAS (QTS 5.2.8), Plex Pass active. **No sonic analysis** on this server (`/library/metadata/{id}/nearest` returns 404).
-- Favorite = `userRating` 10 (5 stars). Prefer the userRating filter over the smart playlist: it doesn't depend on the playlist's title or id.
+- Favorite = `userRating > 4` (Plex's ❤️ Tracks rule: `track.userRating>>=4`, sorted by `lastRatedAt`). Hearting sets 10, unhearting sends -1. Use the filter, not the smart playlist: it doesn't depend on the playlist's title or id.
+- Filter operators: `>>=` is **strictly greater than** (`userRating>>=8` excludes 8).
 - Audio: AAC and MP3 only (lossy). Direct play everywhere.
 - Coverage (list endpoint, 981 tracks): thumb 948, parentYear 936, Genre 164, Mood 0. Mood only appears on detail requests.
 - Artist radio (`Stations` on the artist, played via `POST /playQueues?type=audio&uri=server://{machineId}/com.plexapp.plugins.library{stationKey}`) returned only 1 track. Not useful.
