@@ -1,0 +1,97 @@
+import Foundation
+import Observation
+import SonidoKit
+
+/// App-wide state: signed out, signing in, connecting, or ready with a library session.
+@Observable
+@MainActor
+final class AppModel {
+    enum Phase {
+        case launching
+        case signedOut
+        /// Showing a code; waiting for the user to enter it at plex.tv/link.
+        case awaitingCode(PlexPIN)
+        case connecting
+        case ready(LibrarySession)
+        /// Signed in, but the server can't be reached right now.
+        case offline(PlexError)
+    }
+
+    private(set) var phase: Phase = .launching
+    /// Shown on the sign-in screen when something went wrong.
+    private(set) var signInError: PlexError?
+
+    @ObservationIgnored private let sessionService: SessionService
+    @ObservationIgnored private var signInTask: Task<Void, Never>?
+
+    init(deviceName: String, account: AccountStore = AccountStore()) {
+        sessionService = SessionService(account: account, deviceName: deviceName)
+    }
+
+    var session: LibrarySession? {
+        if case .ready(let session) = phase { session } else { nil }
+    }
+
+    /// On launch (and from the offline screen's retry button).
+    func start() async {
+        if !sessionService.account.isSignedIn {
+            phase = .signedOut
+            return
+        }
+        phase = .connecting
+        do {
+            if let server = try await sessionService.restoreSession() {
+                becomeReady(with: server)
+            } else {
+                phase = .signedOut
+            }
+        } catch .unauthorized {
+            sessionService.signOut()
+            phase = .signedOut
+        } catch {
+            phase = .offline(error)
+        }
+    }
+
+    /// Gets a code, shows it, and waits. A new code is fetched automatically when one expires.
+    func beginSignIn() {
+        signInTask?.cancel()
+        signInError = nil
+        signInTask = Task {
+            while !Task.isCancelled {
+                do {
+                    let pin = try await sessionService.startSignIn()
+                    phase = .awaitingCode(pin)
+                    let server = try await sessionService.completeSignIn(pin)
+                    becomeReady(with: server)
+                    return
+                } catch PlexError.pinExpired {
+                    continue
+                } catch PlexError.cancelled {
+                    return
+                } catch {
+                    signInError = error as? PlexError ?? .unreachable
+                    phase = .signedOut
+                    return
+                }
+            }
+        }
+    }
+
+    func cancelSignIn() {
+        signInTask?.cancel()
+        signInTask = nil
+        phase = .signedOut
+    }
+
+    func signOut() {
+        session?.tearDown()
+        sessionService.signOut()
+        phase = .signedOut
+    }
+
+    private func becomeReady(with server: ServerConnection) {
+        signInError = nil
+        phase = .ready(LibrarySession(server: server, client: sessionService.client(for: server)))
+    }
+}

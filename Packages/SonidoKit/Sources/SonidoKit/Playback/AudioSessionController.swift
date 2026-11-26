@@ -15,7 +15,10 @@
             try? session.setCategory(.playback, mode: .default, policy: .longFormAudio)
 
             engine.addObserver { event in
-                if case .playStateChanged(true) = event { try? session.setActive(true) }
+                // setActive does IPC; keep it off the main thread.
+                if case .playStateChanged(true) = event {
+                    Task.detached { try? AVAudioSession.sharedInstance().setActive(true) }
+                }
             }
 
             let center = NotificationCenter.default
@@ -23,20 +26,20 @@
             // (a call, Siri, an alarm) took the audio; the system then recommends whether to resume.
             tokens.append(
                 center.addObserver(forName: AVAudioSession.didBecomeInactiveNotification, object: session, queue: .main) {
-                    [weak self] _ in
+                    @Sendable [weak self] _ in
                     MainActor.assumeIsolated { self?.engine.pause() }
                 })
             tokens.append(
                 center.addObserver(
                     forName: AVAudioSession.resumptionRecommendationNotification, object: session, queue: .main
-                ) { [weak self] note in
+                ) { @Sendable [weak self] note in
                     let context = note.userInfo?[AVAudioSession.resumptionContextKey] as? AVAudioSession.ResumptionContext
                     let shouldResume = context?.recommendation == .shouldResume
                     MainActor.assumeIsolated { if shouldResume { self?.engine.resume() } }
                 })
             tokens.append(
                 center.addObserver(forName: AVAudioSession.routeChangeNotification, object: session, queue: .main) {
-                    [weak self] note in
+                    @Sendable [weak self] note in
                     let reason = (note.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt)
                         .flatMap(AVAudioSession.RouteChangeReason.init)
                     MainActor.assumeIsolated {

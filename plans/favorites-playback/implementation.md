@@ -155,3 +155,28 @@ Result: 75 tests pass (plus 3 live tests, skipped in the normal run, all passing
 Result: 90 tests pass (plus 3 live tests, skipped), 0 warnings, both apps build.
 
 **STOP & COMMIT**: `feat(kit): favorites store and artwork loader`
+
+---
+
+## Step 7: iOS app
+
+- [x] 7.1 `Shared/` (both targets):
+  - `AppModel`: phases launching / signedOut / awaitingCode(PIN) / connecting / ready(LibrarySession) / offline(error). Expired codes are replaced automatically, and a 401 on launch signs out.
+  - `LibrarySession`: builds the client, favorites store, engine, artwork loader, reporter, system controls, audio session and lock-screen artwork bridge.
+  - `NowPlayingArtworkBridge`: loads medium artwork on track change and sets it on `MPMediaItemArtwork`.
+  - `ArtworkView` (+ `\.artworkLoader` environment), `TimeInterval.playbackTime`, `PlexError.message`.
+- [x] 7.2 `Sonido/` (iOS):
+  - `SonidoApp`, `RootView` (phase switch, offline screen with retry and sign out).
+  - `SignInView`: big code, Open plex.tv/link, Copy, waiting spinner, Cancel.
+  - `MainView`: TabView with a Favorites tab, `tabViewBottomAccessory(isEnabled:)` mini player, a zoom transition into the Now Playing sheet, and the tab bar minimizing on scroll.
+  - `FavoritesView`: Play and Shuffle buttons, rows with artwork, a playing indicator and a heart. Pull to refresh, refresh when returning to the app, empty/error/loading states, error banner, toggle-error alert, and an account menu with Sign Out.
+  - `MiniPlayer`: hides artist and Next in the inline, minimized placement.
+  - `NowPlayingView`: blurred-artwork backdrop, artwork that shrinks when paused, title/artist with heart, scrubber (seeks on release), transport controls with a buffering spinner, shuffle, AirPlay picker, repeat.
+- [x] 7.3 Accent colour (coral, `#FF5E57` / `#FF756B` in dark mode) on both targets, plus `ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME` (missing from the template).
+- [x] 7.4 Builds clean (iOS + tvOS). The sign-in screen renders on the iPhone 18 Pro simulator (iOS 27.2).
+- [x] 7.5 Manual checks: the user signed in with a real plex.tv/link code and played songs. **Bug found:** tapping a song stopped the debugger at `BUG IN CLIENT OF LIBDISPATCH: Block was expected to execute on queue [com.apple.main-thread]`. Swift 6's runtime isolation check fired because closures created on the main actor were called by system frameworks on background threads. The trigger was the `MPMediaItemArtwork` request handler. Fix: that handler is built in a `nonisolated static` function with an `@Sendable` closure. The same hardening went into every framework callback: KVO observers (`timeControlStatus`, item status) and notification observers are `@Sendable` and hop to the main actor; remote-command handlers are `@Sendable` and hop to the main actor if they ever arrive off it; `AVAudioSession.setActive` moved off the main thread (the log flagged its IPC). After the fix the user confirmed it "works smoothly".
+- [x] 7.5b The Favorites screen, checked by screenshot, showed non-square artwork overflowing its row. `ArtworkView` now uses a square `Color.clear` frame with the image as a cropped overlay.
+- [x] 7.5c `scripts/build.sh` now ad-hoc signs simulator builds (`CODE_SIGN_IDENTITY=-`). Unsigned builds can't use the Keychain, so reinstalling one looked like being signed out.
+- [x] 7.6 ATS check: a temporary in-app probe loaded `http://192.168.0.10:32400/identity`, and it returned **200 both with and without** `NSAllowsLocalNetworking`. ATS doesn't block raw-IP loads. **Kept the key anyway** until it's confirmed on a real device, since simulator ATS behaviour isn't guaranteed to match. The probe was removed.
+
+**STOP & COMMIT**: `feat(ios): sign-in, favorites, mini player and now playing`

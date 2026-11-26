@@ -25,12 +25,13 @@ public final class SystemMediaControls {
 
     private func registerCommands() {
         let center = MPRemoteCommandCenter.shared()
-        center.playCommand.addTarget { [weak self] _ in self?.run { $0.resume() } ?? .commandFailed }
-        center.pauseCommand.addTarget { [weak self] _ in self?.run { $0.pause() } ?? .commandFailed }
-        center.togglePlayPauseCommand.addTarget { [weak self] _ in self?.run { $0.togglePlayPause() } ?? .commandFailed }
-        center.nextTrackCommand.addTarget { [weak self] _ in self?.run { $0.next() } ?? .commandFailed }
-        center.previousTrackCommand.addTarget { [weak self] _ in self?.run { $0.previous() } ?? .commandFailed }
-        center.changePlaybackPositionCommand.addTarget { [weak self] event in
+        // Handlers are @Sendable: MediaPlayer doesn't promise which thread calls them.
+        center.playCommand.addTarget { @Sendable [weak self] _ in self?.run { $0.resume() } ?? .commandFailed }
+        center.pauseCommand.addTarget { @Sendable [weak self] _ in self?.run { $0.pause() } ?? .commandFailed }
+        center.togglePlayPauseCommand.addTarget { @Sendable [weak self] _ in self?.run { $0.togglePlayPause() } ?? .commandFailed }
+        center.nextTrackCommand.addTarget { @Sendable [weak self] _ in self?.run { $0.next() } ?? .commandFailed }
+        center.previousTrackCommand.addTarget { @Sendable [weak self] _ in self?.run { $0.previous() } ?? .commandFailed }
+        center.changePlaybackPositionCommand.addTarget { @Sendable [weak self] event in
             guard let position = (event as? MPChangePlaybackPositionCommandEvent)?.positionTime else {
                 return .commandFailed
             }
@@ -38,13 +39,22 @@ public final class SystemMediaControls {
         }
     }
 
-    /// Remote command handlers are called on the main thread.
-    private nonisolated func run(_ action: @MainActor (PlaybackEngine) -> Void) -> MPRemoteCommandHandlerStatus {
-        MainActor.assumeIsolated {
-            guard engine.currentTrack != nil else { return .noActionableNowPlayingItem }
-            action(engine)
+    /// Runs a command on the main actor. Handlers normally arrive on the main thread; if one
+    /// doesn't, hop there instead of trapping.
+    private nonisolated func run(_ action: @escaping @MainActor @Sendable (PlaybackEngine) -> Void)
+        -> MPRemoteCommandHandlerStatus
+    {
+        guard Thread.isMainThread else {
+            Task { @MainActor in self.perform(action) }
             return .success
         }
+        return MainActor.assumeIsolated { perform(action) }
+    }
+
+    private func perform(_ action: @MainActor (PlaybackEngine) -> Void) -> MPRemoteCommandHandlerStatus {
+        guard engine.currentTrack != nil else { return .noActionableNowPlayingItem }
+        action(engine)
+        return .success
     }
 
     private func update() {

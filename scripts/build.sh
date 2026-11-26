@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Usage: scripts/build.sh [ios|tv|all]   (default: all)
-# Builds for the simulator without code signing. Output trimmed to errors/warnings.
+# Builds for the simulator, ad-hoc signed ("Sign to Run Locally") so the Keychain works.
+# Output trimmed to errors/warnings.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -10,7 +11,7 @@ build() {
   set +e
   xcodebuild -project Sonido.xcodeproj -scheme "$scheme" \
     -destination "generic/platform=$platform" \
-    -derivedDataPath build/dd build CODE_SIGNING_ALLOWED=NO 2>&1 \
+    -derivedDataPath build/dd build CODE_SIGN_IDENTITY=- 2>&1 \
     | grep -E "error:|warning:|\*\* BUILD" | grep -v appintentsmetadataprocessor | sort -u
   local status=${PIPESTATUS[0]}
   set -e

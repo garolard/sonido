@@ -19,24 +19,26 @@ public final class AVQueueAudioPlayer: AudioPlayer {
 
         timeObserver = player.addPeriodicTimeObserver(
             forInterval: CMTime(seconds: 0.5, preferredTimescale: 600), queue: .main
-        ) { [weak self] time in
+        ) { @Sendable [weak self] time in
             MainActor.assumeIsolated { self?.delegate?.playerDidUpdate(elapsed: time.seconds.isFinite ? time.seconds : 0) }
         }
 
-        statusObservation = player.observe(\.timeControlStatus, options: [.initial, .new]) { [weak self] _, _ in
+        // KVO can fire on any thread: the closure must be @Sendable (not main-actor isolated)
+        // and hop to the main actor itself.
+        statusObservation = player.observe(\.timeControlStatus, options: [.initial, .new]) { @Sendable [weak self] _, _ in
             Task { @MainActor in self?.reportStatus() }
         }
 
         let center = NotificationCenter.default
         notificationTokens.append(
             center.addObserver(forName: AVPlayerItem.didPlayToEndTimeNotification, object: nil, queue: .main) {
-                [weak self] note in
+                @Sendable [weak self] note in
                 let item = (note.object as AnyObject?).map(ObjectIdentifier.init)
                 MainActor.assumeIsolated { self?.itemDidEnd(item) }
             })
         notificationTokens.append(
             center.addObserver(forName: AVPlayerItem.failedToPlayToEndTimeNotification, object: nil, queue: .main) {
-                [weak self] note in
+                @Sendable [weak self] note in
                 let item = (note.object as AnyObject?).map(ObjectIdentifier.init)
                 MainActor.assumeIsolated { self?.itemDidFail(item) }
             })
@@ -101,7 +103,7 @@ public final class AVQueueAudioPlayer: AudioPlayer {
     }
 
     private func observeStatus(of item: AVPlayerItem) {
-        itemStatusObservation = item.observe(\.status, options: [.new]) { [weak self] item, _ in
+        itemStatusObservation = item.observe(\.status, options: [.new]) { @Sendable [weak self] item, _ in
             let failed = item.status == .failed
             let id = ObjectIdentifier(item)
             Task { @MainActor in if failed { self?.itemDidFail(id) } }
