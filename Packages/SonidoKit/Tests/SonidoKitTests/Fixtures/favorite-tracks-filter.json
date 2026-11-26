@@ -1,0 +1,814 @@
+{
+    "MediaContainer": {
+        "size": 12,
+        "allowSync": true,
+        "art": "/:/resources/artist-fanart.jpg",
+        "identifier": "com.plexapp.plugins.library",
+        "librarySectionID": 3,
+        "librarySectionTitle": "M\u00fasica",
+        "librarySectionUUID": "00000000-0000-4000-8000-000000000001",
+        "mediaTagPrefix": "/system/bundle/media/flags/",
+        "mediaTagVersion": 1792751779,
+        "nocache": true,
+        "thumb": "/:/resources/artist.png",
+        "title1": "M\u00fasica",
+        "title2": "All Artists",
+        "viewGroup": "artist",
+        "viewMode": 65592,
+        "Metadata": [
+            {
+                "ratingKey": "15672",
+                "key": "/library/metadata/15672",
+                "parentRatingKey": "15671",
+                "grandparentRatingKey": "15670",
+                "guid": "local://15672",
+                "parentGuid": "local://15671",
+                "grandparentGuid": "local://15670",
+                "type": "track",
+                "title": "Tyla - Water (1980's R&B Version)",
+                "grandparentKey": "/library/metadata/15670",
+                "parentKey": "/library/metadata/15671",
+                "grandparentTitle": "80s Night Fever.",
+                "parentTitle": "80s Night Fever",
+                "summary": "",
+                "parentIndex": 1,
+                "userRating": 10.0,
+                "viewCount": 45,
+                "skipCount": 13,
+                "lastViewedAt": 1780940537,
+                "lastRatedAt": 1765464536,
+                "parentYear": 2025,
+                "thumb": "/library/metadata/15671/thumb/1762997077",
+                "parentThumb": "/library/metadata/15671/thumb/1762997077",
+                "duration": 216083,
+                "addedAt": 1762362729,
+                "Media": [
+                    {
+                        "id": 17510,
+                        "duration": 216083,
+                        "bitrate": 277,
+                        "audioChannels": 2,
+                        "audioCodec": "aac",
+                        "container": "mp4",
+                        "optimizedForStreaming": 1,
+                        "audioProfile": "lc",
+                        "has64bitOffsets": false,
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 17574,
+                                "key": "/library/parts/17574/1762362122/file.m4a",
+                                "duration": 216083,
+                                "file": "/data/media/Music/80s Night Fever/80s Night Fever/Tyla - Water (1980's R&B Version) [YPu2Q7yA_aY].m4a",
+                                "size": 8559281,
+                                "audioProfile": "lc",
+                                "container": "mp4",
+                                "has64bitOffsets": false,
+                                "hasThumbnail": "1",
+                                "optimizedForStreaming": true
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "Tyla - Water (1980's R&B Version)",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/15671/thumb/1762997077"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "15675",
+                "key": "/library/metadata/15675",
+                "parentRatingKey": "15674",
+                "grandparentRatingKey": "15673",
+                "guid": "local://15675",
+                "parentGuid": "local://15674",
+                "grandparentGuid": "local://15673",
+                "type": "track",
+                "title": "Saja boys - Your idol (Jazz version AI cover) | K-pop Demon Hunters",
+                "grandparentKey": "/library/metadata/15673",
+                "parentKey": "/library/metadata/15674",
+                "grandparentTitle": "Austin D",
+                "parentTitle": "Austin D",
+                "summary": "",
+                "parentIndex": 1,
+                "userRating": 10.0,
+                "viewCount": 109,
+                "skipCount": 1,
+                "lastViewedAt": 1779646147,
+                "lastRatedAt": 1769092498,
+                "parentYear": 2025,
+                "thumb": "/library/metadata/15674/thumb/1762997078",
+                "parentThumb": "/library/metadata/15674/thumb/1762997078",
+                "duration": 180951,
+                "addedAt": 1762362732,
+                "Media": [
+                    {
+                        "id": 17511,
+                        "duration": 180951,
+                        "bitrate": 314,
+                        "audioChannels": 2,
+                        "audioCodec": "aac",
+                        "container": "mp4",
+                        "optimizedForStreaming": 1,
+                        "audioProfile": "lc",
+                        "has64bitOffsets": false,
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 17575,
+                                "key": "/library/parts/17575/1762362143/file.m4a",
+                                "duration": 180951,
+                                "file": "/data/media/Music/Austin D/Austin D/Saja boys - Your idol (Jazz version AI cover) \uff5c K-pop Demon Hunters [D1CVIThucZM].m4a",
+                                "size": 7610175,
+                                "audioProfile": "lc",
+                                "container": "mp4",
+                                "has64bitOffsets": false,
+                                "hasThumbnail": "1",
+                                "optimizedForStreaming": true
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "Saja boys - Your idol (Jazz version AI cover) | K-pop Demon Hunters",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/15674/thumb/1762997078"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "15923",
+                "key": "/library/metadata/15923",
+                "parentRatingKey": "15920",
+                "grandparentRatingKey": "15873",
+                "guid": "local://15923",
+                "parentGuid": "local://15920",
+                "grandparentGuid": "plex://artist/6945b28d1d4f98cc11a93ed6",
+                "type": "track",
+                "title": "Echoes of Old Mistakes",
+                "grandparentKey": "/library/metadata/15873",
+                "parentKey": "/library/metadata/15920",
+                "grandparentTitle": "Hyperbolic Club",
+                "parentTitle": "Learned The Hard Way",
+                "summary": "",
+                "index": 11,
+                "parentIndex": 1,
+                "userRating": 10.0,
+                "viewCount": 6,
+                "lastViewedAt": 1770627720,
+                "lastRatedAt": 1768495690,
+                "parentYear": 2025,
+                "thumb": "/library/metadata/15920/thumb/1768478288",
+                "art": "/library/metadata/15873/art/1769136862",
+                "parentThumb": "/library/metadata/15920/thumb/1768478288",
+                "grandparentThumb": "/library/metadata/15873/thumb/1769136862",
+                "grandparentArt": "/library/metadata/15873/art/1769136862",
+                "duration": 185013,
+                "addedAt": 1768478276,
+                "Media": [
+                    {
+                        "id": 17843,
+                        "duration": 185013,
+                        "bitrate": 48,
+                        "audioChannels": 2,
+                        "audioCodec": "aac",
+                        "container": "mp4",
+                        "optimizedForStreaming": 1,
+                        "audioProfile": "he-aac",
+                        "has64bitOffsets": false,
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 17907,
+                                "key": "/library/parts/17907/1768478216/file.m4a",
+                                "duration": 185013,
+                                "file": "/data/media/Music/Hyperbolic Club/Learned The Hard Way/Hyperbolic Club - Echoes of Old Mistakes.m4a",
+                                "size": 1223356,
+                                "audioProfile": "he-aac",
+                                "container": "mp4",
+                                "has64bitOffsets": false,
+                                "hasThumbnail": "1",
+                                "optimizedForStreaming": true
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "Echoes of Old Mistakes",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/15873/thumb/1769136862"
+                    },
+                    {
+                        "alt": "Echoes of Old Mistakes",
+                        "type": "background",
+                        "url": "/library/metadata/15873/art/1769136862"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "15925",
+                "key": "/library/metadata/15925",
+                "parentRatingKey": "15920",
+                "grandparentRatingKey": "15873",
+                "guid": "local://15925",
+                "parentGuid": "local://15920",
+                "grandparentGuid": "plex://artist/6945b28d1d4f98cc11a93ed6",
+                "type": "track",
+                "title": "Let It Leave",
+                "grandparentKey": "/library/metadata/15873",
+                "parentKey": "/library/metadata/15920",
+                "grandparentTitle": "Hyperbolic Club",
+                "parentTitle": "Learned The Hard Way",
+                "summary": "",
+                "index": 12,
+                "parentIndex": 1,
+                "userRating": 10.0,
+                "viewCount": 4,
+                "lastViewedAt": 1770636967,
+                "lastRatedAt": 1768495978,
+                "parentYear": 2025,
+                "thumb": "/library/metadata/15920/thumb/1768478288",
+                "art": "/library/metadata/15873/art/1769136862",
+                "parentThumb": "/library/metadata/15920/thumb/1768478288",
+                "grandparentThumb": "/library/metadata/15873/thumb/1769136862",
+                "grandparentArt": "/library/metadata/15873/art/1769136862",
+                "duration": 186234,
+                "addedAt": 1768478277,
+                "Media": [
+                    {
+                        "id": 17845,
+                        "duration": 186234,
+                        "bitrate": 48,
+                        "audioChannels": 2,
+                        "audioCodec": "aac",
+                        "container": "mp4",
+                        "optimizedForStreaming": 1,
+                        "audioProfile": "he-aac",
+                        "has64bitOffsets": false,
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 17909,
+                                "key": "/library/parts/17909/1768478218/file.m4a",
+                                "duration": 186234,
+                                "file": "/data/media/Music/Hyperbolic Club/Learned The Hard Way/Hyperbolic Club - Let It Leave.m4a",
+                                "size": 1231459,
+                                "audioProfile": "he-aac",
+                                "container": "mp4",
+                                "has64bitOffsets": false,
+                                "hasThumbnail": "1",
+                                "optimizedForStreaming": true
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "Let It Leave",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/15873/thumb/1769136862"
+                    },
+                    {
+                        "alt": "Let It Leave",
+                        "type": "background",
+                        "url": "/library/metadata/15873/art/1769136862"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "15928",
+                "key": "/library/metadata/15928",
+                "parentRatingKey": "15920",
+                "grandparentRatingKey": "15873",
+                "guid": "local://15928",
+                "parentGuid": "local://15920",
+                "grandparentGuid": "plex://artist/6945b28d1d4f98cc11a93ed6",
+                "type": "track",
+                "title": "Spoke When I Shouldn't",
+                "grandparentKey": "/library/metadata/15873",
+                "parentKey": "/library/metadata/15920",
+                "grandparentTitle": "Hyperbolic Club",
+                "parentTitle": "Learned The Hard Way",
+                "summary": "",
+                "index": 14,
+                "parentIndex": 1,
+                "userRating": 10.0,
+                "viewCount": 1,
+                "lastViewedAt": 1770620010,
+                "lastRatedAt": 1768496456,
+                "parentYear": 2025,
+                "thumb": "/library/metadata/15920/thumb/1768478288",
+                "art": "/library/metadata/15873/art/1769136862",
+                "parentThumb": "/library/metadata/15920/thumb/1768478288",
+                "grandparentThumb": "/library/metadata/15873/thumb/1769136862",
+                "grandparentArt": "/library/metadata/15873/art/1769136862",
+                "duration": 245034,
+                "addedAt": 1768478277,
+                "Media": [
+                    {
+                        "id": 17848,
+                        "duration": 245034,
+                        "bitrate": 48,
+                        "audioChannels": 2,
+                        "audioCodec": "aac",
+                        "container": "mp4",
+                        "optimizedForStreaming": 1,
+                        "audioProfile": "he-aac",
+                        "has64bitOffsets": false,
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 17912,
+                                "key": "/library/parts/17912/1768478222/file.m4a",
+                                "duration": 245034,
+                                "file": "/data/media/Music/Hyperbolic Club/Learned The Hard Way/Hyperbolic Club - Spoke When I Shouldn't.m4a",
+                                "size": 1589541,
+                                "audioProfile": "he-aac",
+                                "container": "mp4",
+                                "has64bitOffsets": false,
+                                "hasThumbnail": "1",
+                                "optimizedForStreaming": true
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "Spoke When I Shouldn't",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/15873/thumb/1769136862"
+                    },
+                    {
+                        "alt": "Spoke When I Shouldn't",
+                        "type": "background",
+                        "url": "/library/metadata/15873/art/1769136862"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "15878",
+                "key": "/library/metadata/15878",
+                "parentRatingKey": "15874",
+                "grandparentRatingKey": "15873",
+                "guid": "plex://track/6945c0a11d4f98cc11ac9e53",
+                "parentGuid": "plex://album/6945c0a01d4f98cc11ac9de5",
+                "grandparentGuid": "plex://artist/6945b28d1d4f98cc11a93ed6",
+                "parentStudio": "Hyperbolic Club",
+                "type": "track",
+                "title": "Heavy Turns to Still",
+                "grandparentKey": "/library/metadata/15873",
+                "parentKey": "/library/metadata/15874",
+                "grandparentTitle": "Hyperbolic Club",
+                "parentTitle": "What's Left Is Enough",
+                "summary": "",
+                "index": 6,
+                "parentIndex": 1,
+                "ratingCount": 1,
+                "userRating": 10.0,
+                "viewCount": 2,
+                "lastViewedAt": 1770652828,
+                "lastRatedAt": 1770652719,
+                "parentYear": 2025,
+                "thumb": "/library/metadata/15874/thumb/1769136873",
+                "art": "/library/metadata/15873/art/1769136862",
+                "parentThumb": "/library/metadata/15874/thumb/1769136873",
+                "grandparentThumb": "/library/metadata/15873/thumb/1769136862",
+                "grandparentArt": "/library/metadata/15873/art/1769136862",
+                "duration": 205034,
+                "addedAt": 1768394662,
+                "updatedAt": 1768394679,
+                "Media": [
+                    {
+                        "id": 17801,
+                        "duration": 205034,
+                        "bitrate": 48,
+                        "audioChannels": 2,
+                        "audioCodec": "aac",
+                        "container": "mp4",
+                        "optimizedForStreaming": 1,
+                        "audioProfile": "he-aac",
+                        "has64bitOffsets": false,
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 17865,
+                                "key": "/library/parts/17865/1768394351/file.m4a",
+                                "duration": 205034,
+                                "file": "/data/media/Music/Hyperbolic Club/What's Left Is Enough/Hyperbolic Club - Heavy Turns to Still.m4a",
+                                "size": 1374916,
+                                "audioProfile": "he-aac",
+                                "container": "mp4",
+                                "has64bitOffsets": false,
+                                "hasThumbnail": "1",
+                                "optimizedForStreaming": true
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "Heavy Turns to Still",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/15873/thumb/1769136862"
+                    },
+                    {
+                        "alt": "Heavy Turns to Still",
+                        "type": "background",
+                        "url": "/library/metadata/15873/art/1769136862"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "10661",
+                "key": "/library/metadata/10661",
+                "parentRatingKey": "10652",
+                "grandparentRatingKey": "10651",
+                "guid": "plex://track/5d07cdb6403c640290f510fd",
+                "parentGuid": "plex://album/5d07c404403c6402909bf6a1",
+                "grandparentGuid": "plex://artist/5d07bbfd403c6402904a63cf",
+                "parentStudio": "WEA Latina",
+                "type": "track",
+                "title": "Suave",
+                "grandparentKey": "/library/metadata/10651",
+                "parentKey": "/library/metadata/10652",
+                "grandparentTitle": "Luis Miguel",
+                "parentTitle": "Aries",
+                "summary": "",
+                "index": 1,
+                "parentIndex": 1,
+                "ratingCount": 93834,
+                "userRating": 10.0,
+                "viewCount": 2,
+                "lastViewedAt": 1765373256,
+                "lastRatedAt": 1735070494,
+                "parentYear": 1995,
+                "thumb": "/library/metadata/10652/thumb/1793761300",
+                "art": "/library/metadata/10651/art/1792892799",
+                "parentThumb": "/library/metadata/10652/thumb/1793761300",
+                "grandparentThumb": "/library/metadata/10651/thumb/1792892799",
+                "grandparentArt": "/library/metadata/10651/art/1792892799",
+                "duration": 289645,
+                "addedAt": 1735070146,
+                "updatedAt": 1792205628,
+                "Media": [
+                    {
+                        "id": 12669,
+                        "duration": 289645,
+                        "bitrate": 320,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 12728,
+                                "key": "/library/parts/12728/1735069902/file.mp3",
+                                "duration": 289645,
+                                "file": "/data/media/Music/Luis Miguel/Aries/Luis Miguel - Suave.mp3",
+                                "size": 11705086,
+                                "container": "mp3",
+                                "hasThumbnail": "1"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "Suave",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/10651/thumb/1792892799"
+                    },
+                    {
+                        "alt": "Suave",
+                        "type": "background",
+                        "url": "/library/metadata/10651/art/1792892799"
+                    }
+                ],
+                "Genre": [
+                    {
+                        "tag": "Latin"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "12882",
+                "key": "/library/metadata/12882",
+                "parentRatingKey": "12881",
+                "grandparentRatingKey": "12880",
+                "guid": "local://12882",
+                "parentGuid": "local://12881",
+                "grandparentGuid": "plex://artist/69baf9f38f516e88ce83a260",
+                "type": "track",
+                "title": "Y Qu\u00e9",
+                "titleSort": "Y Que",
+                "grandparentKey": "/library/metadata/12880",
+                "parentKey": "/library/metadata/12881",
+                "grandparentTitle": "Martox",
+                "parentTitle": "Y Qu\u00e9",
+                "summary": "",
+                "index": 1,
+                "parentIndex": 1,
+                "userRating": 10.0,
+                "viewCount": 10,
+                "lastViewedAt": 1760951982,
+                "lastRatedAt": 1755259135,
+                "parentYear": 2024,
+                "thumb": "/library/metadata/12881/thumb/1755258636",
+                "parentThumb": "/library/metadata/12881/thumb/1755258636",
+                "grandparentThumb": "/library/metadata/12880/thumb/1792205567",
+                "duration": 169018,
+                "addedAt": 1755258633,
+                "Media": [
+                    {
+                        "id": 15095,
+                        "duration": 169018,
+                        "bitrate": 256,
+                        "audioChannels": 2,
+                        "audioCodec": "aac",
+                        "container": "mp4",
+                        "optimizedForStreaming": 1,
+                        "audioProfile": "lc",
+                        "has64bitOffsets": false,
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 15159,
+                                "key": "/library/parts/15159/1755446471/file.m4a",
+                                "duration": 169018,
+                                "file": "/data/media/Music/Martox/Y Qu\u00e9/Martox, Lena Dardelet - Y Qu\u00e9.m4a",
+                                "size": 5548616,
+                                "audioProfile": "lc",
+                                "container": "mp4",
+                                "has64bitOffsets": false,
+                                "hasThumbnail": "1",
+                                "optimizedForStreaming": true
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "Y Qu\u00e9",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/12880/thumb/1792205567"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "16007",
+                "key": "/library/metadata/16007",
+                "parentRatingKey": "16006",
+                "grandparentRatingKey": "16001",
+                "guid": "local://16007",
+                "parentGuid": "local://16006",
+                "grandparentGuid": "plex://artist/5d07bd75403c6402905ea74b",
+                "type": "track",
+                "title": "Whitney Houston - I Have Nothing (1988's Like a Boyz II Men AI Cover)",
+                "grandparentKey": "/library/metadata/16001",
+                "parentKey": "/library/metadata/16006",
+                "grandparentTitle": "Mindwave",
+                "parentTitle": "I Have Nothing",
+                "summary": "",
+                "index": 1,
+                "parentIndex": 1,
+                "userRating": 10.0,
+                "viewCount": 8,
+                "skipCount": 1,
+                "lastViewedAt": 1780938930,
+                "lastRatedAt": 1770205222,
+                "parentYear": 2026,
+                "thumb": "/library/metadata/16006/thumb/1770197153",
+                "parentThumb": "/library/metadata/16006/thumb/1770197153",
+                "grandparentThumb": "/library/metadata/16001/thumb/1793761579",
+                "duration": 297640,
+                "addedAt": 1770197149,
+                "Media": [
+                    {
+                        "id": 17969,
+                        "duration": 297640,
+                        "bitrate": 130,
+                        "audioChannels": 2,
+                        "audioCodec": "opus",
+                        "container": "ogg",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 18033,
+                                "key": "/library/parts/18033/1770196901/file.opus",
+                                "duration": 297640,
+                                "file": "/data/media/Music/Mindwave/Whitney Houston - I Have Nothing (1988's Like a Boyz II Men AI Cover) - Mindwave.opus",
+                                "size": 5691360,
+                                "container": "ogg",
+                                "hasThumbnail": "1"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "Whitney Houston - I Have Nothing (1988's Like a Boyz II Men AI Cover)",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/16001/thumb/1793761579"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "15678",
+                "key": "/library/metadata/15678",
+                "parentRatingKey": "15677",
+                "grandparentRatingKey": "15676",
+                "guid": "local://15678",
+                "parentGuid": "local://15677",
+                "grandparentGuid": "local://15676",
+                "type": "track",
+                "title": "50 Cent - Position Of Power (80's Disco-Funk AI Cover)",
+                "grandparentKey": "/library/metadata/15676",
+                "parentKey": "/library/metadata/15677",
+                "grandparentTitle": "Realish",
+                "parentTitle": "Realish",
+                "summary": "",
+                "parentIndex": 1,
+                "userRating": 10.0,
+                "viewCount": 109,
+                "lastViewedAt": 1781078874,
+                "lastRatedAt": 1770391806,
+                "parentYear": 2025,
+                "thumb": "/library/metadata/15677/thumb/1762997079",
+                "parentThumb": "/library/metadata/15677/thumb/1762997079",
+                "duration": 215548,
+                "addedAt": 1762362735,
+                "Media": [
+                    {
+                        "id": 17512,
+                        "duration": 215548,
+                        "bitrate": 317,
+                        "audioChannels": 2,
+                        "audioCodec": "aac",
+                        "container": "mp4",
+                        "optimizedForStreaming": 1,
+                        "audioProfile": "lc",
+                        "has64bitOffsets": false,
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 17576,
+                                "key": "/library/parts/17576/1762362163/file.m4a",
+                                "duration": 215548,
+                                "file": "/data/media/Music/Realish/Realish/50 Cent - Position Of Power (80's Disco-Funk AI Cover) [DXFwkDmSVO8].m4a",
+                                "size": 9312755,
+                                "audioProfile": "lc",
+                                "container": "mp4",
+                                "has64bitOffsets": false,
+                                "hasThumbnail": "1",
+                                "optimizedForStreaming": true
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "50 Cent - Position Of Power (80's Disco-Funk AI Cover)",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/15677/thumb/1762997079"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "15682",
+                "key": "/library/metadata/15682",
+                "parentRatingKey": "15677",
+                "grandparentRatingKey": "15676",
+                "guid": "local://15682",
+                "parentGuid": "local://15677",
+                "grandparentGuid": "local://15676",
+                "type": "track",
+                "title": "Usher - U Got It Bad (1980's Disco AI Cover)",
+                "grandparentKey": "/library/metadata/15676",
+                "parentKey": "/library/metadata/15677",
+                "grandparentTitle": "Realish",
+                "parentTitle": "Realish",
+                "summary": "",
+                "parentIndex": 1,
+                "userRating": 10.0,
+                "viewCount": 48,
+                "skipCount": 2,
+                "lastViewedAt": 1780940268,
+                "lastRatedAt": 1767808362,
+                "parentYear": 2025,
+                "thumb": "/library/metadata/15677/thumb/1762997079",
+                "parentThumb": "/library/metadata/15677/thumb/1762997079",
+                "duration": 231872,
+                "addedAt": 1762362735,
+                "Media": [
+                    {
+                        "id": 17516,
+                        "duration": 231872,
+                        "bitrate": 298,
+                        "audioChannels": 2,
+                        "audioCodec": "aac",
+                        "container": "mp4",
+                        "optimizedForStreaming": 1,
+                        "audioProfile": "lc",
+                        "has64bitOffsets": false,
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 17580,
+                                "key": "/library/parts/17580/1762362199/file.m4a",
+                                "duration": 231872,
+                                "file": "/data/media/Music/Realish/Realish/Usher - U Got It Bad (1980's Disco AI Cover) [gssJNcmPThQ].m4a",
+                                "size": 9297435,
+                                "audioProfile": "lc",
+                                "container": "mp4",
+                                "has64bitOffsets": false,
+                                "hasThumbnail": "1",
+                                "optimizedForStreaming": true
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "Usher - U Got It Bad (1980's Disco AI Cover)",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/15677/thumb/1762997079"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "14315",
+                "key": "/library/metadata/14315",
+                "parentRatingKey": "14314",
+                "grandparentRatingKey": "12102",
+                "guid": "local://14315",
+                "parentGuid": "local://14314",
+                "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5ec9",
+                "type": "track",
+                "title": "Scarface (Push It To The Limit)",
+                "grandparentKey": "/library/metadata/12102",
+                "parentKey": "/library/metadata/14314",
+                "grandparentTitle": "Various Artists",
+                "parentTitle": "Scarface (Soundtrack)",
+                "originalTitle": "Paul Engemann",
+                "summary": "",
+                "index": 1,
+                "parentIndex": 1,
+                "userRating": 10.0,
+                "lastRatedAt": 1758831543,
+                "parentYear": 1990,
+                "thumb": "/library/metadata/14314/thumb/1756571260",
+                "art": "/library/metadata/12102/art/1753367936",
+                "parentThumb": "/library/metadata/14314/thumb/1756571260",
+                "grandparentThumb": "/library/metadata/12102/thumb/1753367936",
+                "grandparentArt": "/library/metadata/12102/art/1753367936",
+                "duration": 178538,
+                "addedAt": 1756571258,
+                "Media": [
+                    {
+                        "id": 15806,
+                        "duration": 178538,
+                        "bitrate": 256,
+                        "audioChannels": 2,
+                        "audioCodec": "aac",
+                        "container": "mp4",
+                        "optimizedForStreaming": 1,
+                        "audioProfile": "lc",
+                        "has64bitOffsets": false,
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 15870,
+                                "key": "/library/parts/15870/1756570438/file.m4a",
+                                "duration": 178538,
+                                "file": "/data/media/Music/Paul Engemann/Scarface (Soundtrack)/Paul Engemann - Scarface (Push It To The Limit).m4a",
+                                "size": 5810069,
+                                "audioProfile": "lc",
+                                "container": "mp4",
+                                "has64bitOffsets": false,
+                                "hasThumbnail": "1",
+                                "optimizedForStreaming": true
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "Scarface (Push It To The Limit)",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/12102/thumb/1753367936"
+                    },
+                    {
+                        "alt": "Scarface (Push It To The Limit)",
+                        "type": "background",
+                        "url": "/library/metadata/12102/art/1753367936"
+                    }
+                ]
+            }
+        ]
+    }
+}

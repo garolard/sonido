@@ -1,0 +1,400 @@
+{
+    "MediaContainer": {
+        "size": 1,
+        "allowSync": true,
+        "identifier": "com.plexapp.plugins.library",
+        "librarySectionID": 3,
+        "librarySectionTitle": "M\u00fasica",
+        "librarySectionUUID": "00000000-0000-4000-8000-000000000001",
+        "mediaTagPrefix": "/system/bundle/media/flags/",
+        "mediaTagVersion": 1792751779,
+        "Metadata": [
+            {
+                "ratingKey": "10651",
+                "key": "/library/metadata/10651/children",
+                "guid": "plex://artist/5d07bbfd403c6402904a63cf",
+                "type": "artist",
+                "title": "Luis Miguel",
+                "librarySectionTitle": "M\u00fasica",
+                "librarySectionID": 3,
+                "librarySectionKey": "/library/sections/3",
+                "summary": "Mexican performer Luis Miguel is an international star who is loved for his well-produced albums and strong live performances. Since 1990, he has been one of the most popular performers in Latin America; beloved enough to be referred to as \"El Sol de M\u00e9xico\" (\"The sun of Mexico\"). In the United States, he was the first Latino artist to have two Spanish-language albums, Romance and Segundo Romance, go platinum. The latter release won him one of his five Grammys; it also earned a total of 34 platinum records throughout South and Central America. Miguel's international stardom was heavily recognized in 2000, when he took home two awards -- for Male Pop Vocal Performance and Best Pop Album -- at the first annual Latin Grammy Awards. Another accolade came in 2003, when he was nominated in the Favorite Latin Artist category of the American Music Awards. Other highlights throughout his discography include Amarte Es un Placer (1999), the tour for which broke his previous record for the highest-grossing Latin artist tour; M\u00e9xico en la Piel (2004), which sold three million copies worldwide; Complices (2008), an overdue collaboration with Manuel Alejandro that peaked at number three on the Top 200; and a self-titled album (2010) that marked his 40th birthday. The latter peaked at 45 on the Top 200, but topped the Latin Albums and Airplay charts. That same year, the Latino Awards in New York City named him \"Artist of the Century.\" His supporting tour in 2011 and 2012 was named one of the top three \"Hot Tours\" by Billboard and ranked at number five of the highest-grossing tours of 2011 in North America. He was also noted for the accomplishing the feat of most accumulated chart hits on the Hot Latin Songs chart during its quarter-century history. After that tour, Miguel laid low for more than five years. While he still played live internationally on occasion, he did not release another recording until November 2017's iM\u00e9xico por Siempre!, his 20th studio album. It was his second -- after 2004's Mexico en la Piel -- to be comprised strictly of ranchera and mariachi music. ~ Sandra Brennan",
+                "index": 1,
+                "viewCount": 23,
+                "skipCount": 1,
+                "lastViewedAt": 1765375612,
+                "thumb": "/library/metadata/10651/thumb/1792892799",
+                "art": "/library/metadata/10651/art/1792892799",
+                "addedAt": 1735070142,
+                "updatedAt": 1792892799,
+                "Image": [
+                    {
+                        "alt": "Luis Miguel",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/10651/thumb/1792892799"
+                    },
+                    {
+                        "alt": "Luis Miguel",
+                        "type": "background",
+                        "url": "/library/metadata/10651/art/1792892799"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "022869",
+                    "topRight": "173560",
+                    "bottomRight": "163b66",
+                    "bottomLeft": "2053a9"
+                },
+                "Genre": [
+                    {
+                        "id": 26689,
+                        "filter": "genre=26689",
+                        "tag": "Latin"
+                    },
+                    {
+                        "id": 15302,
+                        "filter": "genre=15302",
+                        "tag": "Pop/Rock"
+                    },
+                    {
+                        "id": 26690,
+                        "filter": "genre=26690",
+                        "tag": "International"
+                    }
+                ],
+                "Country": [
+                    {
+                        "id": 26691,
+                        "filter": "country=26691",
+                        "tag": "Mexico"
+                    }
+                ],
+                "Style": [
+                    {
+                        "id": 26695,
+                        "filter": "style=26695",
+                        "tag": "Latin Pop"
+                    },
+                    {
+                        "id": 26696,
+                        "filter": "style=26696",
+                        "tag": "Bolero"
+                    },
+                    {
+                        "id": 26697,
+                        "filter": "style=26697",
+                        "tag": "Tejano"
+                    },
+                    {
+                        "id": 26698,
+                        "filter": "style=26698",
+                        "tag": "Adult Contemporary"
+                    },
+                    {
+                        "id": 26699,
+                        "filter": "style=26699",
+                        "tag": "Mexican Traditions"
+                    },
+                    {
+                        "id": 26700,
+                        "filter": "style=26700",
+                        "tag": "Western European Traditions"
+                    }
+                ],
+                "Guid": [
+                    {
+                        "id": "mbid://90270118-8ed0-4446-bf97-8a09b3f9e8f3"
+                    }
+                ],
+                "Similar": [
+                    {
+                        "id": 59419,
+                        "filter": "similar=59419",
+                        "tag": "Braulio"
+                    },
+                    {
+                        "id": 59420,
+                        "filter": "similar=59420",
+                        "tag": "Los Fugitivos"
+                    },
+                    {
+                        "id": 59421,
+                        "filter": "similar=59421",
+                        "tag": "David Lee Garza"
+                    },
+                    {
+                        "id": 59422,
+                        "filter": "similar=59422",
+                        "tag": "El Chicano"
+                    },
+                    {
+                        "id": 59423,
+                        "filter": "similar=59423",
+                        "tag": "Graciela Beltr\u00e1n"
+                    },
+                    {
+                        "id": 59424,
+                        "filter": "similar=59424",
+                        "tag": "Saylor And Fultz"
+                    },
+                    {
+                        "id": 59425,
+                        "filter": "similar=59425",
+                        "tag": "Orquesta Rev\u00e9"
+                    },
+                    {
+                        "id": 37512,
+                        "filter": "similar=37512",
+                        "tag": "Gilberto Santa Rosa"
+                    },
+                    {
+                        "id": 26702,
+                        "filter": "similar=26702",
+                        "tag": "Alejandro Fern\u00e1ndez"
+                    },
+                    {
+                        "id": 59426,
+                        "filter": "similar=59426",
+                        "tag": "Banda Maguey"
+                    },
+                    {
+                        "id": 59427,
+                        "filter": "similar=59427",
+                        "tag": "Enrique Iglesias"
+                    },
+                    {
+                        "id": 59428,
+                        "filter": "similar=59428",
+                        "tag": "Banda Machos"
+                    },
+                    {
+                        "id": 59429,
+                        "filter": "similar=59429",
+                        "tag": "Vicente Fern\u00e1ndez"
+                    },
+                    {
+                        "id": 59430,
+                        "filter": "similar=59430",
+                        "tag": "Chico Buarque"
+                    },
+                    {
+                        "id": 59431,
+                        "filter": "similar=59431",
+                        "tag": "Zafra Negra"
+                    },
+                    {
+                        "id": 59432,
+                        "filter": "similar=59432",
+                        "tag": "Los Huracanes del Norte"
+                    },
+                    {
+                        "id": 59433,
+                        "filter": "similar=59433",
+                        "tag": "Jos\u00e9 Javier Sol\u00eds"
+                    },
+                    {
+                        "id": 59434,
+                        "filter": "similar=59434",
+                        "tag": "Selena"
+                    },
+                    {
+                        "id": 59435,
+                        "filter": "similar=59435",
+                        "tag": "Los Temerarios"
+                    },
+                    {
+                        "id": 59436,
+                        "filter": "similar=59436",
+                        "tag": "Yolandita Monge"
+                    },
+                    {
+                        "id": 26715,
+                        "filter": "similar=26715",
+                        "tag": "Aleks Syntek"
+                    },
+                    {
+                        "id": 59437,
+                        "filter": "similar=59437",
+                        "tag": "Emilio"
+                    },
+                    {
+                        "id": 59438,
+                        "filter": "similar=59438",
+                        "tag": "Thal\u00eda"
+                    },
+                    {
+                        "id": 59439,
+                        "filter": "similar=59439",
+                        "tag": "Il Volo"
+                    },
+                    {
+                        "id": 59440,
+                        "filter": "similar=59440",
+                        "tag": "Alerta Zero"
+                    },
+                    {
+                        "id": 59441,
+                        "filter": "similar=59441",
+                        "tag": "CNCO"
+                    },
+                    {
+                        "id": 59442,
+                        "filter": "similar=59442",
+                        "tag": "Jos\u00e9 Mar\u00eda Napole\u00f3n"
+                    },
+                    {
+                        "id": 26727,
+                        "filter": "similar=26727",
+                        "tag": "Ricky Martin"
+                    },
+                    {
+                        "id": 59443,
+                        "filter": "similar=59443",
+                        "tag": "Yashua"
+                    }
+                ],
+                "Mood": [
+                    {
+                        "id": 15443,
+                        "filter": "mood=15443",
+                        "tag": "Yearning"
+                    },
+                    {
+                        "id": 15376,
+                        "filter": "mood=15376",
+                        "tag": "Sensual"
+                    },
+                    {
+                        "id": 15386,
+                        "filter": "mood=15386",
+                        "tag": "Romantic"
+                    },
+                    {
+                        "id": 26692,
+                        "filter": "mood=26692",
+                        "tag": "Confident"
+                    },
+                    {
+                        "id": 15312,
+                        "filter": "mood=15312",
+                        "tag": "Sentimental"
+                    },
+                    {
+                        "id": 26639,
+                        "filter": "mood=26639",
+                        "tag": "Stylish"
+                    },
+                    {
+                        "id": 15384,
+                        "filter": "mood=15384",
+                        "tag": "Earnest"
+                    },
+                    {
+                        "id": 26693,
+                        "filter": "mood=26693",
+                        "tag": "Amiable/Good-Natured"
+                    },
+                    {
+                        "id": 26694,
+                        "filter": "mood=26694",
+                        "tag": "Sweet"
+                    },
+                    {
+                        "id": 26597,
+                        "filter": "mood=26597",
+                        "tag": "Earthy"
+                    }
+                ],
+                "Location": [
+                    {
+                        "path": "/data/media/Music/Luis Miguel"
+                    }
+                ],
+                "Related": {
+                    "Hub": [
+                        {
+                            "key": "/library/sections/3/all?artist.id=10651&type=9&format=EP,Single&resolveTags=1&sort=year:desc,originallyAvailableAt:desc,artist.titleSort:desc,album.titleSort,album.index,album.id,album.originallyAvailableAt",
+                            "title": "Singles & EPs",
+                            "type": "album",
+                            "hubIdentifier": "artist.albums.singles",
+                            "context": "hub.artist.albums.singles",
+                            "size": 0,
+                            "more": false,
+                            "style": "shelf"
+                        },
+                        {
+                            "key": "/library/sections/3/all?artist.id=10651&type=9&format!=EP,Single&subformat=Live&resolveTags=1&sort=year:desc,originallyAvailableAt:desc,artist.titleSort:desc,album.titleSort,album.index,album.id,album.originallyAvailableAt",
+                            "title": "Live Albums",
+                            "type": "album",
+                            "hubIdentifier": "artist.albums.live",
+                            "context": "hub.artist.albums.live",
+                            "size": 0,
+                            "more": false,
+                            "style": "shelf"
+                        },
+                        {
+                            "key": "/library/sections/3/all?artist.id=10651&type=9&format!=EP,Single&subformat=Soundtrack&subformat!=Live&resolveTags=1&sort=year:desc,originallyAvailableAt:desc,artist.titleSort:desc,album.titleSort,album.index,album.id,album.originallyAvailableAt",
+                            "title": "Soundtracks",
+                            "type": "album",
+                            "hubIdentifier": "artist.albums.soundtrack",
+                            "context": "hub.artist.albums.soundtrack",
+                            "size": 0,
+                            "more": false,
+                            "style": "shelf"
+                        },
+                        {
+                            "key": "/library/sections/3/all?artist.id=10651&type=9&format!=EP,Single&subformat=Compilation&subformat!=Live,Soundtrack&resolveTags=1&sort=year:desc,originallyAvailableAt:desc,artist.titleSort:desc,album.titleSort,album.index,album.id,album.originallyAvailableAt",
+                            "title": "Compilations",
+                            "type": "album",
+                            "hubIdentifier": "artist.albums.compilation",
+                            "context": "hub.artist.albums.compilation",
+                            "size": 0,
+                            "more": false,
+                            "style": "shelf"
+                        },
+                        {
+                            "key": "/library/sections/3/all?artist.id=10651&type=9&format!=EP,Single&subformat=Demo&subformat!=Live,Soundtrack,Compilation&resolveTags=1&sort=year:desc,originallyAvailableAt:desc,artist.titleSort:desc,album.titleSort,album.index,album.id,album.originallyAvailableAt",
+                            "title": "Demos",
+                            "type": "album",
+                            "hubIdentifier": "artist.albums.demo",
+                            "context": "hub.artist.albums.demo",
+                            "size": 0,
+                            "more": false,
+                            "style": "shelf"
+                        },
+                        {
+                            "key": "/library/sections/3/all?artist.id=10651&type=9&format!=EP,Single&subformat=Remix&subformat!=Live,Soundtrack,Compilation,Demo&resolveTags=1&sort=year:desc,originallyAvailableAt:desc,artist.titleSort:desc,album.titleSort,album.index,album.id,album.originallyAvailableAt",
+                            "title": "Remixes",
+                            "type": "album",
+                            "hubIdentifier": "artist.albums.remix",
+                            "context": "hub.artist.albums.remix",
+                            "size": 0,
+                            "more": false,
+                            "style": "shelf"
+                        }
+                    ]
+                },
+                "Stations": {
+                    "size": 1,
+                    "Metadata": [
+                        {
+                            "key": "/library/metadata/10651/station/bf1d4283-f5b7-484c-8e71-bf5acc700df4?type=10",
+                            "guid": "",
+                            "type": "playlist",
+                            "title": "Luis Miguel Radio",
+                            "librarySectionTitle": "M\u00fasica",
+                            "librarySectionID": 3,
+                            "librarySectionKey": "/library/sections/3",
+                            "summary": "",
+                            "smart": true,
+                            "playlistType": "audio",
+                            "leafCount": 0,
+                            "icon": "playlist://image.radio",
+                            "radio": "1"
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

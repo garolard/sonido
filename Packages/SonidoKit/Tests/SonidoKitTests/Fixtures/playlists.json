@@ -1,0 +1,416 @@
+{
+    "MediaContainer": {
+        "size": 16,
+        "Metadata": [
+            {
+                "ratingKey": "3158",
+                "key": "/playlists/3158/items",
+                "guid": "com.plexapp.agents.none://287b783b-5b39-42c9-ad5d-208bee6aa2d3",
+                "type": "playlist",
+                "title": "\u2764\ufe0f Tracks",
+                "titleSort": "\ufe0f Tracks",
+                "summary": "All your highly rated tracks, in one convenient place.",
+                "smart": true,
+                "playlistType": "audio",
+                "composite": "/playlists/3158/composite/1782367294",
+                "icon": "playlist://image.smart",
+                "viewCount": 1,
+                "lastViewedAt": 1728864119,
+                "duration": 2832000,
+                "leafCount": 13,
+                "addedAt": 1728864119,
+                "updatedAt": 1782367294
+            },
+            {
+                "ratingKey": "3159",
+                "key": "/playlists/3159/items",
+                "guid": "com.plexapp.agents.none://92093609-8a35-41f5-90fe-ddba3691f23d",
+                "type": "playlist",
+                "title": "All Music",
+                "summary": "The easiest way to play or shuffle your entire collection.",
+                "smart": true,
+                "playlistType": "audio",
+                "composite": "/playlists/3159/composite/1795602318",
+                "icon": "playlist://image.smart",
+                "viewCount": 1,
+                "lastViewedAt": 1728864119,
+                "duration": 209875000,
+                "leafCount": 978,
+                "addedAt": 1728864119,
+                "updatedAt": 1795602318
+            },
+            {
+                "ratingKey": "3162",
+                "key": "/playlists/3162/items",
+                "guid": "com.plexapp.agents.none://95aa3ff7-efc7-4d2e-b87b-fb46328b9dbb",
+                "type": "playlist",
+                "title": "Fresh \u2764\ufe0f",
+                "summary": "Tracks you love but haven't heard lately.",
+                "smart": true,
+                "playlistType": "audio",
+                "composite": "/playlists/3162/composite/1782367294",
+                "icon": "playlist://image.smart",
+                "viewCount": 1,
+                "lastViewedAt": 1728864119,
+                "duration": 1873000,
+                "leafCount": 9,
+                "addedAt": 1728864119,
+                "updatedAt": 1782367294
+            },
+            {
+                "ratingKey": "3161",
+                "key": "/playlists/3161/items",
+                "guid": "com.plexapp.agents.none://822cb71e-3249-4eb5-9673-eb157ff58b90",
+                "type": "playlist",
+                "title": "Recently Added",
+                "summary": "Music added to your library recently.",
+                "smart": true,
+                "playlistType": "audio",
+                "icon": "playlist://image.smart",
+                "viewCount": 1,
+                "lastViewedAt": 1728864119,
+                "leafCount": 0,
+                "addedAt": 1728864119,
+                "updatedAt": 1782367294
+            },
+            {
+                "ratingKey": "3160",
+                "key": "/playlists/3160/items",
+                "guid": "com.plexapp.agents.none://8c36cf8d-dc70-466c-93af-5b93c050f547",
+                "type": "playlist",
+                "title": "Recently Played",
+                "summary": "Tracks you've listened to lately.",
+                "smart": true,
+                "playlistType": "audio",
+                "composite": "/playlists/3160/composite/1782367294",
+                "icon": "playlist://image.smart",
+                "viewCount": 1,
+                "lastViewedAt": 1728864119,
+                "duration": 818000,
+                "leafCount": 3,
+                "addedAt": 1728864119,
+                "updatedAt": 1782367294
+            },
+            {
+                "ratingKey": "13410",
+                "key": "/playlists/13410/items",
+                "guid": "com.plexapp.agents.none://85a39bfe-0ba0-4087-8dca-4e844416a20e",
+                "type": "playlist",
+                "title": "94.7 Zmooth R&B",
+                "summary": "Playlist converted by Soundiiz from another music platform! https://soundiiz.com",
+                "smart": false,
+                "playlistType": "audio",
+                "composite": "/playlists/13410/composite/1781558527",
+                "viewCount": 9,
+                "lastViewedAt": 1765225147,
+                "thumb": "/library/metadata/13410/thumb/1781558527",
+                "duration": 19574000,
+                "leafCount": 72,
+                "addedAt": 1756056594,
+                "updatedAt": 1781558527,
+                "Image": [
+                    {
+                        "alt": "94.7 Zmooth R&B",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/13410/thumb/1781558527"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "551213",
+                    "topRight": "5d141b",
+                    "bottomRight": "7b2124",
+                    "bottomLeft": "59141b"
+                }
+            },
+            {
+                "ratingKey": "15003",
+                "key": "/playlists/15003/items",
+                "guid": "com.plexapp.agents.none://3cf80ca4-68ab-41ff-9b13-2e5b134c5d07",
+                "type": "playlist",
+                "title": "98.5 Sound of Nature",
+                "summary": "Playlist converted by Soundiiz from another music platform! https://soundiiz.com",
+                "smart": false,
+                "playlistType": "audio",
+                "composite": "/playlists/15003/composite/1794489466",
+                "viewCount": 4,
+                "lastViewedAt": 1761498878,
+                "thumb": "/library/metadata/15003/thumb/1794489466",
+                "duration": 22984000,
+                "leafCount": 135,
+                "addedAt": 1758556041,
+                "updatedAt": 1794489466,
+                "Image": [
+                    {
+                        "alt": "98.5 Sound of Nature",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/15003/thumb/1794489466"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "1b3517",
+                    "topRight": "476837",
+                    "bottomRight": "325b2b",
+                    "bottomLeft": "44693a"
+                }
+            },
+            {
+                "ratingKey": "12883",
+                "key": "/playlists/12883/items",
+                "guid": "com.plexapp.agents.none://8f5ff589-e7c6-4048-ab13-617d4b560e4b",
+                "type": "playlist",
+                "title": "101.9 Isla FM",
+                "summary": "101.9 Isla FM\r\nTu compa\u00f1era de viaje por la Rep\u00fablica Dominicana, con una selecci\u00f3n vibrante de ritmos tropicales, merengue, bachata y sonidos latinos contempor\u00e1neos. Ideal para sentir la brisa del mar y el calor caribe\u00f1o en cada canci\u00f3n.",
+                "smart": false,
+                "playlistType": "audio",
+                "composite": "/playlists/12883/composite/1773614535",
+                "viewCount": 13,
+                "lastViewedAt": 1760951104,
+                "thumb": "/library/metadata/12883/thumb/1773614535",
+                "duration": 1202000,
+                "leafCount": 6,
+                "addedAt": 1755258697,
+                "updatedAt": 1773614535,
+                "Image": [
+                    {
+                        "alt": "101.9 Isla FM",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/12883/thumb/1773614535"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "14361a",
+                    "topRight": "166d57",
+                    "bottomRight": "1e5224",
+                    "bottomLeft": "256e3e"
+                }
+            },
+            {
+                "ratingKey": "12944",
+                "key": "/playlists/12944/items",
+                "guid": "com.plexapp.agents.none://7ed42ce5-d19d-43b9-a3da-b8e3fd30266c",
+                "type": "playlist",
+                "title": "105.3 K-Pop FM",
+                "summary": "105.3 K-Pop FM\r\nLa estaci\u00f3n donde el K-pop moderno se encuentra con la energ\u00eda de los beats electr\u00f3nicos m\u00e1s adictivos. Desde los hits m\u00e1s virales hasta joyas escondidas, ofrece una mezcla explosiva que mantiene el ritmo siempre en lo m\u00e1s alto.",
+                "smart": false,
+                "playlistType": "audio",
+                "composite": "/playlists/12944/composite/1781558528",
+                "viewCount": 27,
+                "lastViewedAt": 1758628120,
+                "thumb": "/library/metadata/12944/thumb/1781558528",
+                "duration": 4441000,
+                "leafCount": 25,
+                "addedAt": 1755261862,
+                "updatedAt": 1781558528,
+                "Image": [
+                    {
+                        "alt": "105.3 K-Pop FM",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/12944/thumb/1781558528"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "301c64",
+                    "topRight": "3a3c92",
+                    "bottomRight": "321d6c",
+                    "bottomLeft": "3b3b91"
+                }
+            },
+            {
+                "ratingKey": "14494",
+                "key": "/playlists/14494/items",
+                "guid": "com.plexapp.agents.none://12ada566-aed3-4b17-9fae-acf01cf7b632",
+                "type": "playlist",
+                "title": "107.7 Vice Rock FM",
+                "summary": "Playlist converted by Soundiiz from another music platform! https://soundiiz.com",
+                "smart": false,
+                "playlistType": "audio",
+                "composite": "/playlists/14494/composite/1770749702",
+                "viewCount": 10,
+                "lastViewedAt": 1770749703,
+                "thumb": "/library/metadata/14494/thumb/1770749702",
+                "duration": 26305000,
+                "leafCount": 100,
+                "addedAt": 1756630261,
+                "updatedAt": 1770749702,
+                "Image": [
+                    {
+                        "alt": "107.7 Vice Rock FM",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/14494/thumb/1770749702"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "551205",
+                    "topRight": "a52c13",
+                    "bottomRight": "a42d13",
+                    "bottomLeft": "a23013"
+                }
+            },
+            {
+                "ratingKey": "12860",
+                "key": "/playlists/12860/items",
+                "guid": "com.plexapp.agents.none://5bedd849-38ae-4183-a999-36e572c261e4",
+                "type": "playlist",
+                "title": ".977 The Hitz Channel",
+                "titleSort": "977 The Hitz Channel",
+                "summary": ".977 The Hitz Channel\r\nLa emisora definitiva para revivir los \u00e9xitos m\u00e1s ic\u00f3nicos de los a\u00f1os 80. Con un estilo inspirado en el glam y la energ\u00eda de la era Vice City, combina pop, rock y synthwave en una experiencia sonora cargada de nostalgia y neones.",
+                "smart": false,
+                "playlistType": "audio",
+                "composite": "/playlists/12860/composite/1773614529",
+                "viewCount": 8,
+                "lastViewedAt": 1769958785,
+                "thumb": "/library/metadata/12860/thumb/1773614529",
+                "duration": 10567000,
+                "leafCount": 38,
+                "addedAt": 1755257589,
+                "updatedAt": 1773614529,
+                "Image": [
+                    {
+                        "alt": ".977 The Hitz Channel",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/12860/thumb/1773614529"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "140538",
+                    "topRight": "15104d",
+                    "bottomRight": "580772",
+                    "bottomLeft": "11094b"
+                }
+            },
+            {
+                "ratingKey": "16264",
+                "key": "/playlists/16264/items",
+                "guid": "com.plexapp.agents.none://7290ce7f-a7a2-42ae-9ff2-9f5d881f362d",
+                "type": "playlist",
+                "title": "Coffee Table Jazz",
+                "summary": "",
+                "smart": false,
+                "playlistType": "audio",
+                "composite": "/playlists/16264/composite/1790860607",
+                "viewCount": 3,
+                "lastViewedAt": 1773613730,
+                "duration": 8139000,
+                "leafCount": 29,
+                "addedAt": 1773607251,
+                "updatedAt": 1790860607
+            },
+            {
+                "ratingKey": "15685",
+                "key": "/playlists/15685/items",
+                "guid": "com.plexapp.agents.none://55e7e1b8-9e5d-48d7-8b91-4dae460877ec",
+                "type": "playlist",
+                "title": "Fantasy Disco Funk & RnB",
+                "summary": "",
+                "smart": false,
+                "playlistType": "audio",
+                "composite": "/playlists/15685/composite/1781078749",
+                "viewCount": 47,
+                "lastViewedAt": 1781078752,
+                "duration": 1915000,
+                "leafCount": 8,
+                "addedAt": 1762363264,
+                "updatedAt": 1781078749
+            },
+            {
+                "ratingKey": "13840",
+                "key": "/playlists/13840/items",
+                "guid": "com.plexapp.agents.none://82f9f852-ee50-4d85-a00b-5cdddac1c8ab",
+                "type": "playlist",
+                "title": "Peaceful Guitar",
+                "summary": "Playlist converted by Soundiiz from another music platform! https://soundiiz.com",
+                "smart": false,
+                "playlistType": "audio",
+                "composite": "/playlists/13840/composite/1795616543",
+                "viewCount": 3,
+                "lastViewedAt": 1758651511,
+                "thumb": "/library/metadata/13840/thumb/1795616543",
+                "duration": 23008000,
+                "leafCount": 147,
+                "addedAt": 1756383688,
+                "updatedAt": 1795616543,
+                "Image": [
+                    {
+                        "alt": "Peaceful Guitar",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/13840/thumb/1795616543"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "262f35",
+                    "topRight": "9d362c",
+                    "bottomRight": "a52a24",
+                    "bottomLeft": "805220"
+                }
+            },
+            {
+                "ratingKey": "12265",
+                "key": "/playlists/12265/items",
+                "guid": "com.plexapp.agents.none://4355ab1b-a221-410b-b5b3-6c8d7f2bc2d7",
+                "type": "playlist",
+                "title": "Vaporwave",
+                "summary": "",
+                "smart": false,
+                "playlistType": "audio",
+                "composite": "/playlists/12265/composite/1759778457",
+                "viewCount": 4,
+                "lastViewedAt": 1753396077,
+                "thumb": "/library/metadata/12265/thumb/1759778457",
+                "art": "/library/metadata/12265/art/1759778457",
+                "duration": 14739000,
+                "leafCount": 71,
+                "addedAt": 1753375064,
+                "updatedAt": 1759778457,
+                "Image": [
+                    {
+                        "alt": "Vaporwave",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/12265/thumb/1759778457"
+                    },
+                    {
+                        "alt": "Vaporwave",
+                        "type": "background",
+                        "url": "/library/metadata/12265/art/1759778457"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "310e62",
+                    "topRight": "1f3e9a",
+                    "bottomRight": "262e78",
+                    "bottomLeft": "582799"
+                }
+            },
+            {
+                "ratingKey": "14270",
+                "key": "/playlists/14270/items",
+                "guid": "com.plexapp.agents.none://0bea9419-c1e4-4760-9838-769f9114b6ad",
+                "type": "playlist",
+                "title": "Yoga & Meditation",
+                "summary": "Playlist converted by Soundiiz from another music platform! https://soundiiz.com",
+                "smart": false,
+                "playlistType": "audio",
+                "composite": "/playlists/14270/composite/1795096970",
+                "viewCount": 1,
+                "lastViewedAt": 1756493344,
+                "thumb": "/library/metadata/14270/thumb/1795096970",
+                "duration": 24379000,
+                "leafCount": 145,
+                "addedAt": 1756493344,
+                "updatedAt": 1795096970,
+                "Image": [
+                    {
+                        "alt": "Yoga & Meditation",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/14270/thumb/1795096970"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "123144",
+                    "topRight": "323e7c",
+                    "bottomRight": "210808",
+                    "bottomLeft": "080a20"
+                }
+            }
+        ]
+    }
+}

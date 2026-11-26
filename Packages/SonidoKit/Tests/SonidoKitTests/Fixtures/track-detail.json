@@ -1,0 +1,148 @@
+{
+    "MediaContainer": {
+        "size": 1,
+        "allowSync": true,
+        "identifier": "com.plexapp.plugins.library",
+        "librarySectionID": 3,
+        "librarySectionTitle": "M\u00fasica",
+        "librarySectionUUID": "00000000-0000-4000-8000-000000000001",
+        "mediaTagPrefix": "/system/bundle/media/flags/",
+        "mediaTagVersion": 1792751779,
+        "Metadata": [
+            {
+                "ratingKey": "10661",
+                "key": "/library/metadata/10661",
+                "parentRatingKey": "10652",
+                "grandparentRatingKey": "10651",
+                "guid": "plex://track/5d07cdb6403c640290f510fd",
+                "parentGuid": "plex://album/5d07c404403c6402909bf6a1",
+                "grandparentGuid": "plex://artist/5d07bbfd403c6402904a63cf",
+                "parentStudio": "WEA Latina",
+                "type": "track",
+                "title": "Suave",
+                "grandparentKey": "/library/metadata/10651",
+                "parentKey": "/library/metadata/10652",
+                "librarySectionTitle": "M\u00fasica",
+                "librarySectionID": 3,
+                "librarySectionKey": "/library/sections/3",
+                "grandparentTitle": "Luis Miguel",
+                "parentTitle": "Aries",
+                "summary": "",
+                "index": 1,
+                "parentIndex": 1,
+                "ratingCount": 93834,
+                "userRating": 10.0,
+                "viewCount": 2,
+                "lastViewedAt": 1765373256,
+                "lastRatedAt": 1735070494,
+                "parentYear": 1995,
+                "thumb": "/library/metadata/10652/thumb/1793761300",
+                "art": "/library/metadata/10651/art/1792892799",
+                "parentThumb": "/library/metadata/10652/thumb/1793761300",
+                "grandparentThumb": "/library/metadata/10651/thumb/1792892799",
+                "grandparentArt": "/library/metadata/10651/art/1792892799",
+                "duration": 289645,
+                "addedAt": 1735070146,
+                "updatedAt": 1792205628,
+                "Media": [
+                    {
+                        "id": 12669,
+                        "duration": 289645,
+                        "bitrate": 320,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 12728,
+                                "key": "/library/parts/12728/1735069902/file.mp3",
+                                "duration": 289645,
+                                "file": "/data/media/Music/Luis Miguel/Aries/Luis Miguel - Suave.mp3",
+                                "size": 11705086,
+                                "container": "mp3",
+                                "hasThumbnail": "1",
+                                "Stream": [
+                                    {
+                                        "id": 21341,
+                                        "streamType": 2,
+                                        "canNormalizeLoudness": false,
+                                        "selected": true,
+                                        "codec": "mp3",
+                                        "index": 0,
+                                        "channels": 2,
+                                        "bitrate": 320,
+                                        "albumGain": "-7.45",
+                                        "albumPeak": "1.000000",
+                                        "albumRange": "8.906428",
+                                        "audioChannelLayout": "stereo",
+                                        "gain": "-7.45",
+                                        "loudness": "-11.62",
+                                        "lra": "6.75",
+                                        "peak": "0.999969",
+                                        "samplingRate": 44100,
+                                        "displayTitle": "MP3 (Stereo)",
+                                        "extendedDisplayTitle": "MP3 (Stereo)"
+                                    },
+                                    {
+                                        "id": 21360,
+                                        "key": "/library/streams/21360",
+                                        "streamType": 4,
+                                        "codec": "lrc",
+                                        "format": "lrc",
+                                        "minLines": "3",
+                                        "provider": "com.plexapp.agents.lyricfind",
+                                        "timed": "1",
+                                        "displayTitle": "LRC",
+                                        "extendedDisplayTitle": "LRC (External)"
+                                    },
+                                    {
+                                        "id": 21361,
+                                        "key": "/library/streams/21361",
+                                        "streamType": 4,
+                                        "codec": "txt",
+                                        "format": "txt",
+                                        "provider": "com.plexapp.agents.lyricfind",
+                                        "displayTitle": "TXT",
+                                        "extendedDisplayTitle": "TXT (External)"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "Suave",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/10651/thumb/1792892799"
+                    },
+                    {
+                        "alt": "Suave",
+                        "type": "background",
+                        "url": "/library/metadata/10651/art/1792892799"
+                    }
+                ],
+                "Genre": [
+                    {
+                        "id": 26689,
+                        "filter": "genre=26689",
+                        "tag": "Latin"
+                    }
+                ],
+                "Guid": [
+                    {
+                        "id": "mbid://1aa77621-ed63-4a85-8cb5-bcc2809c7f79"
+                    }
+                ],
+                "Mood": [
+                    {
+                        "id": 15386,
+                        "filter": "mood=15386",
+                        "tag": "Romantic"
+                    }
+                ]
+            }
+        ]
+    }
+}

@@ -15,13 +15,26 @@ Music only: library type `artist` (sectionType 8). Ignore movie/show/photo endpo
 ## Endpoints (fill in as we verify them against the real server)
 | Purpose | Endpoint | Verified |
 |---|---|---|
-| Music libraries | `GET /library/sections` (filter `type == "artist"`) | ☐ |
+| Music libraries | `GET /library/sections` (filter `type == "artist"`; use "Música" id 3, ignore "Audiolibros" id 5) | ✅ `sections.json` |
 | Artists | `GET /library/sections/{id}/all?type=8` | ☐ |
 | Albums | `GET /library/sections/{id}/all?type=9` | ☐ |
 | Tracks of album | `GET /library/metadata/{albumId}/children` | ☐ |
-| Playlists | `GET /playlists?playlistType=audio` | ☐ |
-| Artwork | `GET /photo/:/transcode?url=…&width=…&height=…` | ☐ |
-| Stream | `Part.key` direct play, or `/music/:/transcode/universal/start.m3u8` | ☐ |
+| Playlists | `GET /playlists?playlistType=audio` | ✅ `playlists.json` |
+| Artwork | `GET /photo/:/transcode?width=600&height=600&minSize=1&upscale=1&url=<thumb path>` → JPEG | ✅ |
+| Stream | `Media[0].Part[0].key` direct play (`?X-Plex-Token=`), supports HTTP Range (206) | ✅ |
+| Favorites (smart playlist) | `GET /playlists/{❤️ Tracks id}/items` (Plex's built-in "❤️ Tracks") | ✅ `favorites-items.json` |
+| Favorites (filter) | `GET /library/sections/3/all?type=10&userRating>>=8` | ✅ `favorite-tracks-filter.json` |
+| Set/clear favorite | `PUT /:/rate?key={ratingKey}&identifier=com.plexapp.plugins.library&rating=10` (`-1` clears) | ☐ |
+| Track detail | `GET /library/metadata/{id}` (Genre, Mood, Media/Part) | ✅ `track-detail.json` |
+| Artist detail | `GET /library/metadata/{id}?includeStations=1&includeRelated=1` (Similar, Style, Stations) | ✅ `artist-detail.json` |
 | Scrobble / progress | `/:/scrobble`, `/:/timeline` | ☐ |
 | Auth (PIN flow) | `POST https://plex.tv/api/v2/pins`, poll `GET /api/v2/pins/{id}` | ☐ |
 | Server discovery | `GET https://plex.tv/api/v2/resources?includeHttps=1` | ☐ |
+
+## Findings
+- Server: Plex Media Server 1.43.5 on a QNAP NAS (QTS 5.2.8), Plex Pass active. **No sonic analysis** on this server (`/library/metadata/{id}/nearest` returns 404).
+- Favorite = `userRating` 10 (5 stars). Prefer the userRating filter over the smart playlist: it doesn't depend on the playlist's title or id.
+- Audio: AAC and MP3 only (lossy). Direct play everywhere.
+- Coverage (list endpoint, 981 tracks): thumb 948, parentYear 936, Genre 164, Mood 0. Mood only appears on detail requests.
+- Artist radio (`Stations` on the artist, played via `POST /playQueues?type=audio&uri=server://{machineId}/com.plexapp.plugins.library{stationKey}`) returned only 1 track. Not useful.
+- Responses are paged with `X-Plex-Container-Start` / `X-Plex-Container-Size`. Use `Size=0` to get just `totalSize`.

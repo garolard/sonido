@@ -1,0 +1,172 @@
+{
+    "MediaContainer": {
+        "size": 6,
+        "allowSync": false,
+        "title1": "Plex Library",
+        "Directory": [
+            {
+                "allowSync": true,
+                "filters": true,
+                "refreshing": false,
+                "key": "1",
+                "type": "movie",
+                "title": "Pel\u00edculas",
+                "agent": "tv.plex.agents.movie",
+                "scanner": "Plex Movie",
+                "language": "es-ES",
+                "uuid": "00000000-0000-4000-8000-000000000002",
+                "updatedAt": 1795021711,
+                "createdAt": 1694642624,
+                "scannedAt": 1760987407,
+                "content": true,
+                "directory": true,
+                "contentChangedAt": 1407671,
+                "hidden": 0,
+                "Location": [
+                    {
+                        "id": 9,
+                        "path": "/data/media/movies"
+                    },
+                    {
+                        "id": 1,
+                        "path": "/data/media/Movies"
+                    }
+                ]
+            },
+            {
+                "allowSync": true,
+                "filters": true,
+                "refreshing": false,
+                "key": "6",
+                "type": "show",
+                "title": "Anime",
+                "agent": "tv.plex.agents.series",
+                "scanner": "Plex TV Series",
+                "language": "es-ES",
+                "metadataAgentProviderGroupId": 2,
+                "uuid": "00000000-0000-4000-8000-000000000006",
+                "updatedAt": 1790058147,
+                "createdAt": 1755699187,
+                "scannedAt": 1785088481,
+                "content": true,
+                "directory": true,
+                "contentChangedAt": 1346336,
+                "hidden": 0,
+                "Location": [
+                    {
+                        "id": 8,
+                        "path": "/data/media/Anime"
+                    }
+                ]
+            },
+            {
+                "allowSync": true,
+                "filters": true,
+                "refreshing": false,
+                "key": "2",
+                "type": "show",
+                "title": "Series",
+                "agent": "tv.plex.agents.series",
+                "scanner": "Plex TV Series",
+                "language": "es-ES",
+                "uuid": "00000000-0000-4000-8000-000000000005",
+                "updatedAt": 1795021711,
+                "createdAt": 1694642638,
+                "scannedAt": 1761055496,
+                "content": true,
+                "directory": true,
+                "contentChangedAt": 1408929,
+                "hidden": 0,
+                "Location": [
+                    {
+                        "id": 10,
+                        "path": "/data/media/tvshows"
+                    },
+                    {
+                        "id": 2,
+                        "path": "/data/media/Shows"
+                    }
+                ]
+            },
+            {
+                "allowSync": true,
+                "filters": true,
+                "refreshing": false,
+                "key": "5",
+                "type": "artist",
+                "title": "Audiolibros",
+                "agent": "tv.plex.agents.music",
+                "scanner": "Plex Music",
+                "language": "es-ES",
+                "uuid": "00000000-0000-4000-8000-000000000003",
+                "updatedAt": 1779145940,
+                "createdAt": 1753306246,
+                "scannedAt": 1753309924,
+                "content": true,
+                "directory": true,
+                "contentChangedAt": 594962,
+                "hidden": 0,
+                "Location": [
+                    {
+                        "id": 7,
+                        "path": "/data/media/Audiobooks"
+                    }
+                ]
+            },
+            {
+                "allowSync": true,
+                "filters": true,
+                "refreshing": false,
+                "key": "3",
+                "type": "artist",
+                "title": "M\u00fasica",
+                "agent": "tv.plex.agents.music",
+                "scanner": "Plex Music",
+                "language": "es-ES",
+                "uuid": "00000000-0000-4000-8000-000000000001",
+                "updatedAt": 1795650323,
+                "createdAt": 1694642655,
+                "scannedAt": 1795650267,
+                "content": true,
+                "directory": true,
+                "contentChangedAt": 1414361,
+                "hidden": 0,
+                "Location": [
+                    {
+                        "id": 11,
+                        "path": "/data/media/music"
+                    },
+                    {
+                        "id": 3,
+                        "path": "/data/media/Music"
+                    }
+                ]
+            },
+            {
+                "allowSync": true,
+                "filters": true,
+                "refreshing": false,
+                "key": "4",
+                "type": "photo",
+                "title": "Fotos",
+                "agent": "tv.plex.agents.none",
+                "scanner": "Plex Photo Scanner",
+                "language": "es-ES",
+                "uuid": "00000000-0000-4000-8000-000000000004",
+                "updatedAt": 1784851770,
+                "createdAt": 1728890119,
+                "scannedAt": 1728891044,
+                "content": true,
+                "directory": true,
+                "contentChangedAt": 1291083,
+                "hidden": 0,
+                "Location": [
+                    {
+                        "id": 4,
+                        "path": "/data/media/Fotos"
+                    }
+                ]
+            }
+        ]
+    }
+}
