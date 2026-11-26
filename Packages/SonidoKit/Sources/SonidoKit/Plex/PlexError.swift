@@ -16,6 +16,8 @@ public enum PlexError: Error, Equatable, Sendable {
     case pinExpired
     /// The account has no Plex Media Server of its own.
     case noServer
+    /// The server has no music library (other than excluded ones like Audiobooks).
+    case noMusicLibrary
     /// None of the server's advertised addresses answered.
     case serverUnreachable
     /// The operation was cancelled (e.g. the user backed out of sign-in).

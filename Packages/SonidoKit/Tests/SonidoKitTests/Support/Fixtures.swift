@@ -2,8 +2,8 @@ import Foundation
 
 /// Real Plex responses captured with `scripts/plex.sh` (tokens redacted).
 enum Fixture {
-    static func data(_ name: String) throws -> Data {
-        guard let url = Bundle.module.url(forResource: name, withExtension: "json", subdirectory: "Fixtures")
+    static func data(_ name: String, extension ext: String = "json") throws -> Data {
+        guard let url = Bundle.module.url(forResource: name, withExtension: ext, subdirectory: "Fixtures")
         else { throw CocoaError(.fileNoSuchFile, userInfo: [NSFilePathErrorKey: name]) }
         return try Data(contentsOf: url)
     }

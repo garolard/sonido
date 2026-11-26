@@ -136,3 +136,22 @@ Result: 56 tests pass, 0 warnings, both apps build.
 Result: 75 tests pass (plus 3 live tests, skipped in the normal run, all passing via `scripts/test-live.sh`), 0 warnings (package, iOS, tvOS).
 
 **STOP & COMMIT**: `feat(kit): playback engine, Plex reporting, lock-screen controls`
+
+---
+
+## Step 6: Favorites store and artwork (SonidoKit)
+
+**Design change from plan:** the plan's "optimistic toggle with per-track overrides" left stale hearts. After you unheart a song and the list refreshes, Now Playing (which holds an older `Track` copy) would still show it hearted. The store now keeps **`favoriteIDs: Set<String>`** as the single source of truth for every heart in the app. That works because the favorites request returns *all* hearted tracks in the library.
+
+- [x] 6.1 `PlexError.noMusicLibrary`. `Library/LibraryService.swift`: protocol (musicSections, favorites, setFavorite) with PlexClient conforming, plus `LoadState` (idle/loading/loaded/failed).
+- [x] 6.2 `Library/FavoritesStore.swift` (@Observable, @MainActor):
+  - `refresh()`: resolves the music section once, then loads. It shows `.loading` only when the list is empty, so pull-to-refresh keeps the rows on screen. On failure it keeps the existing rows and sets `.failed`.
+  - `isFavorite(_:)` reads `favoriteIDs`.
+  - `toggleFavorite(_:)` updates the heart immediately, calls Plex, and rolls back and sets `toggleError` on failure. Unhearted rows stay until the next refresh.
+- [x] 6.3 `Artwork/ArtworkLoader.swift` (actor): size buckets small 160 / medium 600 / large 1200 px. In-memory `NSCache` of decoded `CGImage`s (300 items), an on-disk `URLCache` (200 MB, `Caches/Artwork`) through `ArtworkLoader.cachingSession`, and shared in-flight downloads. Decoding happens immediately off the main thread (`kCGImageSourceShouldCacheImmediately`). Failures return `nil` and aren't cached.
+- [x] 6.4 Fixture `artwork-120.jpg` (real 120×120 server artwork, 4 KB).
+- [x] 6.5 Tests: `FavoritesStoreTests` (10: load real favorites, empty, no music library, section resolved once, failed refresh keeps rows, unheart keeps the row, rollback, stale copies follow the server, track hearted elsewhere, heart outside the list) and `ArtworkLoaderTests` (5: decodes real JPEG, memory cache, 10 concurrent requests → 1 download, nil/broken/404 → nil, failures not cached).
+
+Result: 90 tests pass (plus 3 live tests, skipped), 0 warnings, both apps build.
+
+**STOP & COMMIT**: `feat(kit): favorites store and artwork loader`
