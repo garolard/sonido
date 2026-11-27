@@ -58,7 +58,7 @@ SonidoKit
 ├── Lyrics/  LRCLIBClient (actor: URLSession, User-Agent + App-Id, Retry-After back-off)
 │            LRCLIBCache (actor, files in Caches) · Lyrics.source
 │            FallbackLyricsService: Plex → LRCLIB (conforms to LyricsService)
-└── Library/ LyricsStore unchanged except its error type (LyricsError wraps PlexError)
+└── Library/ LyricsStore unchanged (an LRCLIB failure surfaces as PlexError.unreachable, not cached)
 Shared/      LibrarySession builds the fallback service; LyricsScroller / PlainLyricsView get the
              source line
 ```

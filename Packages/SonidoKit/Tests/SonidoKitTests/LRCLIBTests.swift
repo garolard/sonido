@@ -138,3 +138,76 @@ struct LRCLIBCacheTests {
         #expect(await cache.answer(server: "s", trackID: "2") == .lyrics("x"))  // found lyrics stay
     }
 }
+
+@Suite("Lyrics fallback")
+struct FallbackLyricsTests {
+    static let track = Track(
+        id: "77", title: "Still Alive", artist: "Jonathan Coulton", album: "Portal", duration: 176.48,
+        artworkPath: nil, streamPath: nil, isFavorite: false)
+
+    static func service(plex: StubLyrics, lrclib transport: StubTransport, cache: LRCLIBCache? = nil)
+        -> FallbackLyricsService
+    {
+        FallbackLyricsService(
+            plex: plex, lrclib: LRCLIBTests.client(transport), cache: cache ?? LRCLIBCache(directory: LRCLIBCacheTests.directory()),
+            server: "server-a")
+    }
+
+    @Test func plexWins() async throws {
+        let plex = StubLyrics()
+        await plex.set("77", .success(LRCParser.parse("[00:01.00]From the NAS")))
+        let transport = StubTransport([])
+        let lyrics = try await Self.service(plex: plex, lrclib: transport).lyrics(for: Self.track)
+        #expect(lyrics?.source == .plex)
+        #expect(transport.recorded.isEmpty)
+    }
+
+    @Test func lrclibWhenPlexHasNone() async throws {
+        let transport = StubTransport([.ok(try LRCLIBTests.record())])
+        let lyrics = try #require(try await Self.service(plex: StubLyrics(), lrclib: transport).lyrics(for: Self.track))
+        #expect(lyrics.source == .lrclib)
+        #expect(lyrics.kind == .lineSynced)
+        #expect(lyrics.lines.first?.text == "This was a triumph")
+    }
+
+    @Test func plexFailureDoesNotAskLRCLIB() async {
+        let plex = StubLyrics()
+        await plex.set("77", .failure(.unreachable))
+        let transport = StubTransport([])
+        await #expect(throws: PlexError.unreachable) {
+            try await Self.service(plex: plex, lrclib: transport).lyrics(for: Self.track)
+        }
+        #expect(transport.recorded.isEmpty)
+    }
+
+    @Test func theCacheSkipsTheNetwork() async throws {
+        let cache = LRCLIBCache(directory: LRCLIBCacheTests.directory())
+        let first = StubTransport([.ok(try LRCLIBTests.record())])
+        _ = try await Self.service(plex: StubLyrics(), lrclib: first, cache: cache).lyrics(for: Self.track)
+        let second = StubTransport([])
+        let lyrics = try await Self.service(plex: StubLyrics(), lrclib: second, cache: cache).lyrics(for: Self.track)
+        #expect(lyrics?.source == .lrclib)
+        #expect(second.recorded.isEmpty)
+    }
+
+    @Test func missesAreCachedFailuresAreNot() async throws {
+        let cache = LRCLIBCache(directory: LRCLIBCacheTests.directory())
+        let offline = StubTransport([.failure(.notConnectedToInternet)])
+        await #expect(throws: PlexError.unreachable) {
+            try await Self.service(plex: StubLyrics(), lrclib: offline, cache: cache).lyrics(for: Self.track)
+        }
+        #expect(await cache.answer(server: "server-a", trackID: "77") == nil)
+
+        let missing = StubTransport([.status(404)])
+        #expect(try await Self.service(plex: StubLyrics(), lrclib: missing, cache: cache).lyrics(for: Self.track) == nil)
+        #expect(await cache.answer(server: "server-a", trackID: "77") == LRCLIBAnswer.none)
+    }
+
+    @Test func tracksLRCLIBCannotMatchAreNotLookedUp() async throws {
+        let transport = StubTransport([])
+        let untitled = Track(
+            id: "78", title: "Intro", artist: "", album: "", duration: 30, artworkPath: nil, streamPath: nil, isFavorite: false)
+        #expect(try await Self.service(plex: StubLyrics(), lrclib: transport).lyrics(for: untitled) == nil)
+        #expect(transport.recorded.isEmpty)
+    }
+}

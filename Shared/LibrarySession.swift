@@ -28,7 +28,12 @@ final class LibrarySession {
         favorites = FavoritesStore(library: client)
         search = SearchStore(library: client, recents: RecentSearches())
         library = LibraryStore(library: client)
-        lyrics = LyricsStore(service: client)
+        lyrics = LyricsStore(
+            service: FallbackLyricsService(
+                plex: client,
+                lrclib: LRCLIBClient(
+                    configuration: .init(appID: Bundle.main.object(forInfoDictionaryKey: "LRCLIBAppID") as? String)),
+                cache: LRCLIBCache(), server: server.machineIdentifier))
         engine = PlaybackEngine(player: AVQueueAudioPlayer()) { client.streamURL(for: $0) }
         artwork = ArtworkLoader { client.artworkURL(path: $0, size: $1) }
         palettes = PaletteStore(artwork: artwork)

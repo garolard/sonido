@@ -11,13 +11,21 @@ public struct Lyrics: Sendable, Hashable {
         case plain
     }
 
+    /// Where the lyrics came from: the Plex server (a sidecar `.lrc` or Plex Pass), or LRCLIB.
+    public enum Source: Sendable, Hashable {
+        case plex
+        case lrclib
+    }
+
     public let kind: Kind
     /// Main lines in time order (gaps included). Backing vocals hang off their main line.
     public let lines: [LyricLine]
+    public var source: Source
 
-    public init(kind: Kind, lines: [LyricLine]) {
+    public init(kind: Kind, lines: [LyricLine], source: Source = .plex) {
         self.kind = kind
         self.lines = lines
+        self.source = source
     }
 
     public var isSynced: Bool { kind != .plain }

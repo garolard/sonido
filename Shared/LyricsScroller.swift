@@ -59,6 +59,7 @@ struct LyricsScroller: View {
                                 .animation(Motion.lyricsSpring.delay(cascadeDelay(index)), value: followShift)
                                 .id(index)
                             }
+                            LyricsSourceNote(source: lyrics.source)
                         }
                         .coordinateSpace(.named(Self.column))
                         .padding(.top, geometry.size.height * style.anchor)
@@ -357,9 +358,24 @@ struct PlainLyricsView: View {
                             .focusable(allowsLineFocus)
                     }
                 }
+                LyricsSourceNote(source: lyrics.source)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .scrollIndicators(.hidden)
+    }
+}
+
+/// Credits LRCLIB under its lyrics; Plex lyrics (the user's own files, Plex Pass) need no note.
+private struct LyricsSourceNote: View {
+    let source: Lyrics.Source
+
+    var body: some View {
+        if source == .lrclib {
+            Text("Lyrics from LRCLIB")
+                .sonidoText(.caption)
+                .foregroundStyle(SonidoColor.textTertiary)
+                .padding(.top, Spacing.lg)
+        }
     }
 }
