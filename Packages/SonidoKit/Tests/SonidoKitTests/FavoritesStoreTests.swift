@@ -2,36 +2,6 @@ import Foundation
 import Testing
 @testable import SonidoKit
 
-/// Library stub backed by the real fixtures.
-actor StubLibrary: LibraryService {
-    var favoritesResult: Result<[Track], PlexError>
-    var sectionsResult: Result<[MusicSection], PlexError> = .success([MusicSection(id: "3", title: "Música")])
-    var setFavoriteError: PlexError?
-    private(set) var setFavoriteCalls: [(Bool, String)] = []
-    private(set) var sectionCalls = 0
-
-    init(favorites: Result<[Track], PlexError>) { favoritesResult = favorites }
-
-    static func realFavorites() throws -> [Track] {
-        try JSONDecoder().decode(PlexResponse<PlexTrackDTO>.self, from: Fixture.data("favorites-items"))
-            .container.items.map(Track.init)
-    }
-
-    func musicSections() async throws(PlexError) -> [MusicSection] {
-        sectionCalls += 1
-        return try sectionsResult.get()
-    }
-    func favorites(in section: MusicSection) async throws(PlexError) -> [Track] { try favoritesResult.get() }
-    func setFavorite(_ isFavorite: Bool, trackID: String) async throws(PlexError) {
-        setFavoriteCalls.append((isFavorite, trackID))
-        if let setFavoriteError { throw setFavoriteError }
-    }
-
-    func set(favorites: Result<[Track], PlexError>) { favoritesResult = favorites }
-    func set(sections: Result<[MusicSection], PlexError>) { sectionsResult = sections }
-    func failToggles(with error: PlexError?) { setFavoriteError = error }
-}
-
 @MainActor
 @Suite("Favorites store")
 struct FavoritesStoreTests {

@@ -67,6 +67,8 @@ extension URL {
         else { throw .invalidURL }
         if !query.isEmpty {
             components.queryItems = (components.queryItems ?? []) + query
+            // URLComponents leaves `+` alone, and servers read it as a space.
+            components.percentEncodedQuery = components.percentEncodedQuery?.replacing("+", with: "%2B")
         }
         guard let url = components.url else { throw .invalidURL }
         return url

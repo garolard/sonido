@@ -27,6 +27,10 @@ Music only: library type `artist` (sectionType 8). Ignore movie/show/photo endpo
 | Set/clear favorite | `PUT /:/rate?key={ratingKey}&identifier=com.plexapp.plugins.library&rating=10` (`-1` clears) → 200. Tested live: rating set, then restored | ✅ |
 | Track detail | `GET /library/metadata/{id}` (Genre, Mood, Media/Part) | ✅ `track-detail.json` |
 | Artist detail | `GET /library/metadata/{id}?includeStations=1&includeRelated=1` (Similar, Style, Stations) | ✅ `artist-detail.json` |
+| Search | `GET /hubs/search?query={q}&limit={n}` → one hub per type. `sectionId` is **ignored** (returns movies, shows, actors… from every library): keep hubs `artist`/`album`/`track` and items with `librarySectionID` = the music section. Word matching on titles, accent/case-insensitive, typo-tolerant | ✅ `hubs-search.json` |
+| Artist's tracks | `GET /library/sections/{id}/all?type=10&artist.id={artistId}&sort=viewCount:desc` | ✅ `artist-tracks.json` |
+| Album's tracks | `GET /library/metadata/{albumId}/children` (album order) | ✅ `album-children.json` |
+| ~~Section search~~ | `GET /library/sections/{id}/search?type=10&query=…` returns nothing: don't use | ✅ |
 | Scrobble / progress | `/:/scrobble`, `/:/timeline` | ☐ |
 | Auth (PIN flow) | `POST https://plex.tv/api/v2/pins`, poll `GET /api/v2/pins/{id}` | ☐ |
 | Server discovery | `GET https://plex.tv/api/v2/resources?includeHttps=1` | ☐ |
@@ -38,4 +42,5 @@ Music only: library type `artist` (sectionType 8). Ignore movie/show/photo endpo
 - Audio: AAC and MP3 only (lossy). Direct play everywhere.
 - Coverage (list endpoint, 981 tracks): thumb 948, parentYear 936, Genre 164, Mood 0. Mood only appears on detail requests.
 - Artist radio (`Stations` on the artist, played via `POST /playQueues?type=audio&uri=server://{machineId}/com.plexapp.plugins.library{stationKey}`) returned only 1 track. Not useful.
+- Search matches words in titles only: searching an artist's name returns the artist but none of their tracks (open the artist). `+` in a query must be sent as `%2B`.
 - Responses are paged with `X-Plex-Container-Start` / `X-Plex-Container-Size`. Use `Size=0` to get just `totalSize`.

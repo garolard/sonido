@@ -1,0 +1,836 @@
+{
+    "MediaContainer": {
+        "size": 12,
+        "allowSync": true,
+        "art": "/:/resources/artist-fanart.jpg",
+        "identifier": "com.plexapp.plugins.library",
+        "librarySectionID": 3,
+        "librarySectionTitle": "M\u00fasica",
+        "librarySectionUUID": "00000000-0000-4000-8000-000000000001",
+        "mediaTagPrefix": "/system/bundle/media/flags/",
+        "mediaTagVersion": 1792751779,
+        "nocache": true,
+        "thumb": "/:/resources/artist.png",
+        "title1": "M\u00fasica",
+        "title2": "All Artists",
+        "viewGroup": "artist",
+        "viewMode": 65592,
+        "Metadata": [
+            {
+                "ratingKey": "10656",
+                "key": "/library/metadata/10656",
+                "parentRatingKey": "10652",
+                "grandparentRatingKey": "10651",
+                "guid": "plex://track/5d07cdb6403c640290f512d9",
+                "parentGuid": "plex://album/5d07c404403c6402909bf6a1",
+                "grandparentGuid": "plex://artist/5d07bbfd403c6402904a63cf",
+                "parentStudio": "WEA Latina",
+                "type": "track",
+                "title": "Hasta Que Me Olvides",
+                "grandparentKey": "/library/metadata/10651",
+                "parentKey": "/library/metadata/10652",
+                "grandparentTitle": "Luis Miguel",
+                "parentTitle": "Aries",
+                "summary": "",
+                "index": 9,
+                "parentIndex": 1,
+                "ratingCount": 144496,
+                "viewCount": 3,
+                "lastViewedAt": 1765375366,
+                "parentYear": 1995,
+                "thumb": "/library/metadata/10652/thumb/1793761300",
+                "art": "/library/metadata/10651/art/1792892799",
+                "parentThumb": "/library/metadata/10652/thumb/1793761300",
+                "grandparentThumb": "/library/metadata/10651/thumb/1792892799",
+                "grandparentArt": "/library/metadata/10651/art/1792892799",
+                "duration": 281051,
+                "addedAt": 1735070146,
+                "updatedAt": 1792205628,
+                "Media": [
+                    {
+                        "id": 12664,
+                        "duration": 281051,
+                        "bitrate": 320,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 12723,
+                                "key": "/library/parts/12723/1735070019/file.mp3",
+                                "duration": 281051,
+                                "file": "/data/media/Luis Miguel/Aries/Luis Miguel - Hasta Que Me Olvides.mp3",
+                                "size": 11431339,
+                                "container": "mp3",
+                                "hasThumbnail": "1"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "Hasta Que Me Olvides",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/10651/thumb/1792892799"
+                    },
+                    {
+                        "alt": "Hasta Que Me Olvides",
+                        "type": "background",
+                        "url": "/library/metadata/10651/art/1792892799"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "10661",
+                "key": "/library/metadata/10661",
+                "parentRatingKey": "10652",
+                "grandparentRatingKey": "10651",
+                "guid": "plex://track/5d07cdb6403c640290f510fd",
+                "parentGuid": "plex://album/5d07c404403c6402909bf6a1",
+                "grandparentGuid": "plex://artist/5d07bbfd403c6402904a63cf",
+                "parentStudio": "WEA Latina",
+                "type": "track",
+                "title": "Suave",
+                "grandparentKey": "/library/metadata/10651",
+                "parentKey": "/library/metadata/10652",
+                "grandparentTitle": "Luis Miguel",
+                "parentTitle": "Aries",
+                "summary": "",
+                "index": 1,
+                "parentIndex": 1,
+                "ratingCount": 93834,
+                "userRating": 10.0,
+                "viewCount": 2,
+                "lastViewedAt": 1765373256,
+                "lastRatedAt": 1735070494,
+                "parentYear": 1995,
+                "thumb": "/library/metadata/10652/thumb/1793761300",
+                "art": "/library/metadata/10651/art/1792892799",
+                "parentThumb": "/library/metadata/10652/thumb/1793761300",
+                "grandparentThumb": "/library/metadata/10651/thumb/1792892799",
+                "grandparentArt": "/library/metadata/10651/art/1792892799",
+                "duration": 289645,
+                "addedAt": 1735070146,
+                "updatedAt": 1792205628,
+                "Media": [
+                    {
+                        "id": 12669,
+                        "duration": 289645,
+                        "bitrate": 320,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 12728,
+                                "key": "/library/parts/12728/1735069902/file.mp3",
+                                "duration": 289645,
+                                "file": "/data/media/Luis Miguel/Aries/Luis Miguel - Suave.mp3",
+                                "size": 11705086,
+                                "container": "mp3",
+                                "hasThumbnail": "1"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "Suave",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/10651/thumb/1792892799"
+                    },
+                    {
+                        "alt": "Suave",
+                        "type": "background",
+                        "url": "/library/metadata/10651/art/1792892799"
+                    }
+                ],
+                "Genre": [
+                    {
+                        "tag": "Latin"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "10658",
+                "key": "/library/metadata/10658",
+                "parentRatingKey": "10652",
+                "grandparentRatingKey": "10651",
+                "guid": "plex://track/5d07cdb6403c640290f510ff",
+                "parentGuid": "plex://album/5d07c404403c6402909bf6a1",
+                "grandparentGuid": "plex://artist/5d07bbfd403c6402904a63cf",
+                "parentStudio": "WEA Latina",
+                "type": "track",
+                "title": "Me Niego Estar Solo",
+                "grandparentKey": "/library/metadata/10651",
+                "parentKey": "/library/metadata/10652",
+                "grandparentTitle": "Luis Miguel",
+                "parentTitle": "Aries",
+                "summary": "",
+                "index": 2,
+                "parentIndex": 1,
+                "ratingCount": 9667,
+                "viewCount": 2,
+                "lastViewedAt": 1765373530,
+                "parentYear": 1995,
+                "thumb": "/library/metadata/10652/thumb/1793761300",
+                "art": "/library/metadata/10651/art/1792892799",
+                "parentThumb": "/library/metadata/10652/thumb/1793761300",
+                "grandparentThumb": "/library/metadata/10651/thumb/1792892799",
+                "grandparentArt": "/library/metadata/10651/art/1792892799",
+                "duration": 258847,
+                "addedAt": 1735070146,
+                "updatedAt": 1792205628,
+                "Media": [
+                    {
+                        "id": 12666,
+                        "duration": 258847,
+                        "bitrate": 320,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 12725,
+                                "key": "/library/parts/12725/1735069949/file.mp3",
+                                "duration": 258847,
+                                "file": "/data/media/Luis Miguel/Aries/Luis Miguel - Me Niego Estar Solo.mp3",
+                                "size": 10542272,
+                                "container": "mp3",
+                                "hasThumbnail": "1"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "Me Niego Estar Solo",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/10651/thumb/1792892799"
+                    },
+                    {
+                        "alt": "Me Niego Estar Solo",
+                        "type": "background",
+                        "url": "/library/metadata/10651/art/1792892799"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "10657",
+                "key": "/library/metadata/10657",
+                "parentRatingKey": "10652",
+                "grandparentRatingKey": "10651",
+                "guid": "plex://track/5d07cdb6403c640290f51101",
+                "parentGuid": "plex://album/5d07c404403c6402909bf6a1",
+                "grandparentGuid": "plex://artist/5d07bbfd403c6402904a63cf",
+                "parentStudio": "WEA Latina",
+                "type": "track",
+                "title": "Luz Verde",
+                "grandparentKey": "/library/metadata/10651",
+                "parentKey": "/library/metadata/10652",
+                "grandparentTitle": "Luis Miguel",
+                "parentTitle": "Aries",
+                "summary": "",
+                "index": 3,
+                "parentIndex": 1,
+                "ratingCount": 14151,
+                "viewCount": 2,
+                "lastViewedAt": 1765373809,
+                "parentYear": 1995,
+                "thumb": "/library/metadata/10652/thumb/1793761300",
+                "art": "/library/metadata/10651/art/1792892799",
+                "parentThumb": "/library/metadata/10652/thumb/1793761300",
+                "grandparentThumb": "/library/metadata/10651/thumb/1792892799",
+                "grandparentArt": "/library/metadata/10651/art/1792892799",
+                "duration": 301975,
+                "addedAt": 1735070146,
+                "updatedAt": 1792205628,
+                "Media": [
+                    {
+                        "id": 12665,
+                        "duration": 301975,
+                        "bitrate": 320,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 12724,
+                                "key": "/library/parts/12724/1735069954/file.mp3",
+                                "duration": 301975,
+                                "file": "/data/media/Luis Miguel/Aries/Luis Miguel - Luz Verde.mp3",
+                                "size": 12366754,
+                                "container": "mp3",
+                                "hasThumbnail": "1"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "Luz Verde",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/10651/thumb/1792892799"
+                    },
+                    {
+                        "alt": "Luz Verde",
+                        "type": "background",
+                        "url": "/library/metadata/10651/art/1792892799"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "10655",
+                "key": "/library/metadata/10655",
+                "parentRatingKey": "10652",
+                "grandparentRatingKey": "10651",
+                "guid": "plex://track/5d07cdb6403c640290f51103",
+                "parentGuid": "plex://album/5d07c404403c6402909bf6a1",
+                "grandparentGuid": "plex://artist/5d07bbfd403c6402904a63cf",
+                "parentStudio": "WEA Latina",
+                "type": "track",
+                "title": "Hasta El Fin",
+                "grandparentKey": "/library/metadata/10651",
+                "parentKey": "/library/metadata/10652",
+                "grandparentTitle": "Luis Miguel",
+                "parentTitle": "Aries",
+                "summary": "",
+                "index": 4,
+                "parentIndex": 1,
+                "ratingCount": 7775,
+                "viewCount": 2,
+                "lastViewedAt": 1765374106,
+                "parentYear": 1995,
+                "thumb": "/library/metadata/10652/thumb/1793761300",
+                "art": "/library/metadata/10651/art/1792892799",
+                "parentThumb": "/library/metadata/10652/thumb/1793761300",
+                "grandparentThumb": "/library/metadata/10651/thumb/1792892799",
+                "grandparentArt": "/library/metadata/10651/art/1792892799",
+                "duration": 290115,
+                "addedAt": 1735070146,
+                "updatedAt": 1792205628,
+                "Media": [
+                    {
+                        "id": 12663,
+                        "duration": 290115,
+                        "bitrate": 320,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 12722,
+                                "key": "/library/parts/12722/1735069965/file.mp3",
+                                "duration": 290115,
+                                "file": "/data/media/Luis Miguel/Aries/Luis Miguel - Hasta El Fin.mp3",
+                                "size": 11794256,
+                                "container": "mp3",
+                                "hasThumbnail": "1"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "Hasta El Fin",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/10651/thumb/1792892799"
+                    },
+                    {
+                        "alt": "Hasta El Fin",
+                        "type": "background",
+                        "url": "/library/metadata/10651/art/1792892799"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "10653",
+                "key": "/library/metadata/10653",
+                "parentRatingKey": "10652",
+                "grandparentRatingKey": "10651",
+                "guid": "plex://track/5d07cdb6403c640290f51106",
+                "parentGuid": "plex://album/5d07c404403c6402909bf6a1",
+                "grandparentGuid": "plex://artist/5d07bbfd403c6402904a63cf",
+                "parentStudio": "WEA Latina",
+                "type": "track",
+                "title": "Ayer",
+                "grandparentKey": "/library/metadata/10651",
+                "parentKey": "/library/metadata/10652",
+                "grandparentTitle": "Luis Miguel",
+                "parentTitle": "Aries",
+                "summary": "",
+                "index": 5,
+                "parentIndex": 1,
+                "ratingCount": 20845,
+                "viewCount": 2,
+                "lastViewedAt": 1765374355,
+                "parentYear": 1995,
+                "thumb": "/library/metadata/10652/thumb/1793761300",
+                "art": "/library/metadata/10651/art/1792892799",
+                "parentThumb": "/library/metadata/10652/thumb/1793761300",
+                "grandparentThumb": "/library/metadata/10651/thumb/1792892799",
+                "grandparentArt": "/library/metadata/10651/art/1792892799",
+                "duration": 207386,
+                "addedAt": 1735070142,
+                "updatedAt": 1792205627,
+                "Media": [
+                    {
+                        "id": 12661,
+                        "duration": 207386,
+                        "bitrate": 320,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 12720,
+                                "key": "/library/parts/12720/1735069974/file.mp3",
+                                "duration": 207386,
+                                "file": "/data/media/Luis Miguel/Aries/Luis Miguel - Ayer.mp3",
+                                "size": 8481918,
+                                "container": "mp3",
+                                "hasThumbnail": "1"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "Ayer",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/10651/thumb/1792892799"
+                    },
+                    {
+                        "alt": "Ayer",
+                        "type": "background",
+                        "url": "/library/metadata/10651/art/1792892799"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "10660",
+                "key": "/library/metadata/10660",
+                "parentRatingKey": "10652",
+                "grandparentRatingKey": "10651",
+                "guid": "plex://track/5d07cdb6403c640290f51108",
+                "parentGuid": "plex://album/5d07c404403c6402909bf6a1",
+                "grandparentGuid": "plex://artist/5d07bbfd403c6402904a63cf",
+                "parentStudio": "WEA Latina",
+                "type": "track",
+                "title": "Qu\u00e9 Nivel De Mujer",
+                "titleSort": "Que Nivel De Mujer",
+                "grandparentKey": "/library/metadata/10651",
+                "parentKey": "/library/metadata/10652",
+                "grandparentTitle": "Luis Miguel",
+                "parentTitle": "Aries",
+                "summary": "",
+                "index": 6,
+                "parentIndex": 1,
+                "ratingCount": 21326,
+                "viewCount": 2,
+                "lastViewedAt": 1765374593,
+                "parentYear": 1995,
+                "thumb": "/library/metadata/10652/thumb/1793761300",
+                "art": "/library/metadata/10651/art/1792892799",
+                "parentThumb": "/library/metadata/10652/thumb/1793761300",
+                "grandparentThumb": "/library/metadata/10651/thumb/1792892799",
+                "grandparentArt": "/library/metadata/10651/art/1792892799",
+                "duration": 268512,
+                "addedAt": 1735070146,
+                "updatedAt": 1792205628,
+                "Media": [
+                    {
+                        "id": 12668,
+                        "duration": 268512,
+                        "bitrate": 320,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 12727,
+                                "key": "/library/parts/12727/1735069985/file.mp3",
+                                "duration": 268512,
+                                "file": "/data/media/Luis Miguel/Aries/Luis Miguel - Qu\u00e9 Nivel De Mujer.mp3",
+                                "size": 10929374,
+                                "container": "mp3",
+                                "hasThumbnail": "1"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "Qu\u00e9 Nivel De Mujer",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/10651/thumb/1792892799"
+                    },
+                    {
+                        "alt": "Qu\u00e9 Nivel De Mujer",
+                        "type": "background",
+                        "url": "/library/metadata/10651/art/1792892799"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "10659",
+                "key": "/library/metadata/10659",
+                "parentRatingKey": "10652",
+                "grandparentRatingKey": "10651",
+                "guid": "plex://track/5d07cdb6403c640290f512a2",
+                "parentGuid": "plex://album/5d07c404403c6402909bf6a1",
+                "grandparentGuid": "plex://artist/5d07bbfd403c6402904a63cf",
+                "parentStudio": "WEA Latina",
+                "type": "track",
+                "title": "Pensar En Ti",
+                "grandparentKey": "/library/metadata/10651",
+                "parentKey": "/library/metadata/10652",
+                "grandparentTitle": "Luis Miguel",
+                "parentTitle": "Aries",
+                "summary": "",
+                "index": 7,
+                "parentIndex": 1,
+                "ratingCount": 13141,
+                "viewCount": 2,
+                "lastViewedAt": 1765374856,
+                "parentYear": 1995,
+                "thumb": "/library/metadata/10652/thumb/1793761300",
+                "art": "/library/metadata/10651/art/1792892799",
+                "parentThumb": "/library/metadata/10652/thumb/1793761300",
+                "grandparentThumb": "/library/metadata/10651/thumb/1792892799",
+                "grandparentArt": "/library/metadata/10651/art/1792892799",
+                "duration": 257410,
+                "addedAt": 1735070146,
+                "updatedAt": 1792205628,
+                "Media": [
+                    {
+                        "id": 12667,
+                        "duration": 257410,
+                        "bitrate": 320,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 12726,
+                                "key": "/library/parts/12726/1735069997/file.mp3",
+                                "duration": 257410,
+                                "file": "/data/media/Luis Miguel/Aries/Luis Miguel - Pensar En Ti.mp3",
+                                "size": 10414403,
+                                "container": "mp3",
+                                "hasThumbnail": "1"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "Pensar En Ti",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/10651/thumb/1792892799"
+                    },
+                    {
+                        "alt": "Pensar En Ti",
+                        "type": "background",
+                        "url": "/library/metadata/10651/art/1792892799"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "10654",
+                "key": "/library/metadata/10654",
+                "parentRatingKey": "10652",
+                "grandparentRatingKey": "10651",
+                "guid": "plex://track/5d07cdb6403c640290f5144b",
+                "parentGuid": "plex://album/5d07c404403c6402909bf6a1",
+                "grandparentGuid": "plex://artist/5d07bbfd403c6402904a63cf",
+                "parentStudio": "WEA Latina",
+                "type": "track",
+                "title": "Dame Tu Amor",
+                "grandparentKey": "/library/metadata/10651",
+                "parentKey": "/library/metadata/10652",
+                "grandparentTitle": "Luis Miguel",
+                "parentTitle": "Aries",
+                "summary": "",
+                "index": 8,
+                "parentIndex": 1,
+                "ratingCount": 10150,
+                "viewCount": 2,
+                "lastViewedAt": 1765375103,
+                "parentYear": 1995,
+                "thumb": "/library/metadata/10652/thumb/1793761300",
+                "art": "/library/metadata/10651/art/1792892799",
+                "parentThumb": "/library/metadata/10652/thumb/1793761300",
+                "grandparentThumb": "/library/metadata/10651/thumb/1792892799",
+                "grandparentArt": "/library/metadata/10651/art/1792892799",
+                "duration": 242337,
+                "addedAt": 1735070144,
+                "updatedAt": 1792205628,
+                "Media": [
+                    {
+                        "id": 12662,
+                        "duration": 242337,
+                        "bitrate": 320,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 12721,
+                                "key": "/library/parts/12721/1735070008/file.mp3",
+                                "duration": 242337,
+                                "file": "/data/media/Luis Miguel/Aries/Luis Miguel - Dame Tu Amor.mp3",
+                                "size": 9979426,
+                                "container": "mp3",
+                                "hasThumbnail": "1"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "Dame Tu Amor",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/10651/thumb/1792892799"
+                    },
+                    {
+                        "alt": "Dame Tu Amor",
+                        "type": "background",
+                        "url": "/library/metadata/10651/art/1792892799"
+                    }
+                ],
+                "Genre": [
+                    {
+                        "tag": "Latin"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "13229",
+                "key": "/library/metadata/13229",
+                "parentRatingKey": "13228",
+                "grandparentRatingKey": "10651",
+                "guid": "plex://track/5d080169403c640290e431a3",
+                "parentGuid": "plex://album/5d07cbc8403c640290e1d811",
+                "grandparentGuid": "plex://artist/5d07bbfd403c6402904a63cf",
+                "parentStudio": "Warner Music Latina",
+                "type": "track",
+                "title": "Llamarada",
+                "grandparentKey": "/library/metadata/10651",
+                "parentKey": "/library/metadata/13228",
+                "grandparentTitle": "Luis Miguel",
+                "parentTitle": "\u00a1M\u00c9XICO Por Siempre!",
+                "summary": "",
+                "index": 3,
+                "parentIndex": 1,
+                "ratingCount": 31500,
+                "viewCount": 2,
+                "lastViewedAt": 1765372676,
+                "parentYear": 2017,
+                "thumb": "/library/metadata/13228/thumb/1755806361",
+                "art": "/library/metadata/10651/art/1792892799",
+                "parentThumb": "/library/metadata/13228/thumb/1755806361",
+                "grandparentThumb": "/library/metadata/10651/thumb/1792892799",
+                "grandparentArt": "/library/metadata/10651/art/1792892799",
+                "duration": 204591,
+                "addedAt": 1755806359,
+                "updatedAt": 1793761302,
+                "Media": [
+                    {
+                        "id": 15370,
+                        "duration": 204591,
+                        "bitrate": 256,
+                        "audioChannels": 2,
+                        "audioCodec": "aac",
+                        "container": "mp4",
+                        "optimizedForStreaming": 1,
+                        "audioProfile": "lc",
+                        "has64bitOffsets": false,
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 15434,
+                                "key": "/library/parts/15434/1755805154/file.m4a",
+                                "duration": 204591,
+                                "file": "/data/media/Luis Miguel/\u00a1M\u00c9XICO Por Siempre!/Luis Miguel - Llamarada.m4a",
+                                "size": 6673334,
+                                "audioProfile": "lc",
+                                "container": "mp4",
+                                "has64bitOffsets": false,
+                                "hasThumbnail": "1",
+                                "optimizedForStreaming": true
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "Llamarada",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/10651/thumb/1792892799"
+                    },
+                    {
+                        "alt": "Llamarada",
+                        "type": "background",
+                        "url": "/library/metadata/10651/art/1792892799"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "10662",
+                "key": "/library/metadata/10662",
+                "parentRatingKey": "10652",
+                "grandparentRatingKey": "10651",
+                "guid": "plex://track/5d07cdb6403c640290f512a3",
+                "parentGuid": "plex://album/5d07c404403c6402909bf6a1",
+                "grandparentGuid": "plex://artist/5d07bbfd403c6402904a63cf",
+                "parentStudio": "WEA Latina",
+                "type": "track",
+                "title": "T\u00fa Y Yo",
+                "titleSort": "Tu Y Yo",
+                "grandparentKey": "/library/metadata/10651",
+                "parentKey": "/library/metadata/10652",
+                "grandparentTitle": "Luis Miguel",
+                "parentTitle": "Aries",
+                "summary": "",
+                "index": 10,
+                "parentIndex": 1,
+                "ratingCount": 9146,
+                "viewCount": 1,
+                "skipCount": 1,
+                "lastViewedAt": 1765375612,
+                "parentYear": 1995,
+                "thumb": "/library/metadata/10652/thumb/1793761300",
+                "art": "/library/metadata/10651/art/1792892799",
+                "parentThumb": "/library/metadata/10652/thumb/1793761300",
+                "grandparentThumb": "/library/metadata/10651/thumb/1792892799",
+                "grandparentArt": "/library/metadata/10651/art/1792892799",
+                "duration": 212662,
+                "addedAt": 1735070146,
+                "updatedAt": 1792205628,
+                "Media": [
+                    {
+                        "id": 12670,
+                        "duration": 212662,
+                        "bitrate": 438,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 12729,
+                                "key": "/library/parts/12729/1735070029/file.mp3",
+                                "duration": 212662,
+                                "file": "/data/media/Luis Miguel/Aries/Luis Miguel - T\u00fa Y Yo.mp3",
+                                "size": 11841366,
+                                "container": "mp3",
+                                "hasThumbnail": "1"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "T\u00fa Y Yo",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/10651/thumb/1792892799"
+                    },
+                    {
+                        "alt": "T\u00fa Y Yo",
+                        "type": "background",
+                        "url": "/library/metadata/10651/art/1792892799"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "13227",
+                "key": "/library/metadata/13227",
+                "parentRatingKey": "13226",
+                "grandparentRatingKey": "10651",
+                "guid": "plex://track/5d07ce0b403c640290fd2739",
+                "parentGuid": "plex://album/5d07c405403c6402909bfdf9",
+                "grandparentGuid": "plex://artist/5d07bbfd403c6402904a63cf",
+                "parentStudio": "Warner Music Benelux",
+                "type": "track",
+                "title": "Sabor a Mi",
+                "grandparentKey": "/library/metadata/10651",
+                "parentKey": "/library/metadata/13226",
+                "grandparentTitle": "Luis Miguel",
+                "parentTitle": "Romances",
+                "summary": "",
+                "index": 2,
+                "parentIndex": 1,
+                "ratingCount": 5172,
+                "viewCount": 1,
+                "lastViewedAt": 1765372935,
+                "parentYear": 1997,
+                "thumb": "/library/metadata/13226/thumb/1785285460",
+                "art": "/library/metadata/10651/art/1792892799",
+                "parentThumb": "/library/metadata/13226/thumb/1785285460",
+                "grandparentThumb": "/library/metadata/10651/thumb/1792892799",
+                "grandparentArt": "/library/metadata/10651/art/1792892799",
+                "duration": 185086,
+                "addedAt": 1755806357,
+                "updatedAt": 1792892803,
+                "Media": [
+                    {
+                        "id": 15369,
+                        "duration": 185086,
+                        "bitrate": 256,
+                        "audioChannels": 2,
+                        "audioCodec": "aac",
+                        "container": "mp4",
+                        "optimizedForStreaming": 1,
+                        "audioProfile": "lc",
+                        "has64bitOffsets": false,
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 15433,
+                                "key": "/library/parts/15433/1755805169/file.m4a",
+                                "duration": 185086,
+                                "file": "/data/media/Luis Miguel/Romances/Luis Miguel - Sabor a Mi.m4a",
+                                "size": 6088513,
+                                "audioProfile": "lc",
+                                "container": "mp4",
+                                "has64bitOffsets": false,
+                                "hasThumbnail": "1",
+                                "optimizedForStreaming": true
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "Sabor a Mi",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/10651/thumb/1792892799"
+                    },
+                    {
+                        "alt": "Sabor a Mi",
+                        "type": "background",
+                        "url": "/library/metadata/10651/art/1792892799"
+                    }
+                ],
+                "Genre": [
+                    {
+                        "tag": "Latin"
+                    },
+                    {
+                        "tag": "International"
+                    }
+                ]
+            }
+        ]
+    }
+}

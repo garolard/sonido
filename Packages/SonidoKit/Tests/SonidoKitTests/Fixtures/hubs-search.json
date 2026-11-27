@@ -1,0 +1,965 @@
+{
+    "MediaContainer": {
+        "size": 17,
+        "Hub": [
+            {
+                "title": "Artists",
+                "type": "artist",
+                "hubIdentifier": "artist",
+                "context": "",
+                "size": 1,
+                "more": false,
+                "style": "shelf",
+                "Metadata": [
+                    {
+                        "childCount": 1,
+                        "librarySectionTitle": "M\u00fasica",
+                        "score": "0.72000",
+                        "ratingKey": "14302",
+                        "key": "/library/metadata/14302/children",
+                        "guid": "plex://artist/5d07bbfc403c6402904a5efa",
+                        "type": "artist",
+                        "title": "Blue \u00d6yster Cult",
+                        "titleSort": "Blue Oyster Cult",
+                        "librarySectionID": 3,
+                        "librarySectionKey": "/library/sections/3",
+                        "summary": "Since emerging in the early '70s, Blue \u00d6yster Cult have sold more than 25 million records, and released a handful of singles that became classic rock radio standards, among them \"Don't Fear the Reaper,\" \"Burnin' for You,\" and \"Godzilla.\" Lyrics that crisscrossed science fiction, the occult, and horror films; their layered, three-guitar attack; expansive vocal harmonies; and almost inimitable balance between crunchy riffs and infectious hooks resulted in the most listenable metal of the '70s. They headlined arenas and scored platinum albums throughout that decade, and continued into the '80s with their 1981 gold album Fire of Unknown Origin and its smash single \"Burnin' for You.\" B\u00d6C's lineup fragmented during the late '80s, leaving the creative core of Donald Roeser (aka \"Buck Dharma\") and lead vocalist/guitarist/keyboardist Eric Bloom at the helm of its revolving cast of players. There were only two studio outings during the '90s, with 2001's Curse of the Hidden Mirror their last studio date for two decades before the 2020 release of The Symbol Remains. In 2024, the band released Ghost Stories, and album that put the finishing touches on unreleased studio material from various points in their half-century of work.\r\nThe group first assembled in 1967 as Soft White Underbelly in a communal house at Stony Brook University on Long Island. Rock critic and poet Sandy Pearlman overheard a jam session involving his fellow classmate Donald Roeser and friends. Impressed by what he'd heard, Pearlman offered to manage their group and become a creative partner and lyricist. The original lineup consisted of guitarist Roeser, drummer Albert Bouchard, keyboardist/guitarist Allen Lanier, singers Jeff Kagel (aka Krishna Das) and Les Bronstein, and bassist Andrew Winters. Pearlman's vision for the group was to make them the American equivalent of Black Sabbath. He was tireless in his efforts. He got Soft White Underbelly paying gigs and eventually scored them a recording contract with Elektra. His strange, arcane poetry provided the lyrics for many of their songs, while he also enlisted another classmate, writer Richard Meltzer, to write lyrics. Initially without a lead singer, they added Les Bronstein on vocals. This quintet signed to Elektra Records and recorded an album that was never released (the band had dropped Bronstein and replaced him with Eric Bloom, their road manager and sound engineer). Pearlman changed their name to Oaxaca and then Stalk-Forrest Group. As the latter they cut a second Elektra album that also went unreleased, though the single \"What Is Quicksand?\"/\"Arthur Comics\" was issued in 1970.\r\nCut loose by Elektra, the band changed their name again, this time to Blue \u00d6yster Cult. Thanks to Pearlman's tireless energy and canny pitching skills, he badgered Clive Davis with demos and live tapes until he signed them to Columbia Records in late 1971. The lineup on their 1972 self-titled label debut included Roeser, Bloom, Lanier, and Albert and Joe Bouchard. Buoyed by radio play on the East Coast, the record reached the lower rungs of the charts. Columbia sent a promotional EP, Live Bootleg, to radio stations in October, and followed with B\u00d6C's second album, Tyranny & Mutation, in February 1973, with the singles \"Hot Rails to Hell,\" and future concert classics such as \"OD'ed on Life Itself,\" and \"7 Screaming Dizbusters.\" Another song on the album, \"Baby Ice Dog,\" featured lyrics by Patti Smith. Their third album, Secret Treaties, was released in April 1974 and became their first to break into the Top 100 on its way to being certified gold. Its single \"Career of Evil\" also featured lyrics by Smith. They toured with Britain's Wishbone Ash, who jumped ship after a slew of dates due to B\u00d6C's incendiary live show and careening lights and faux-occult/sci-fi imagery.\r\nGiven the acclaim of their concerts, which were raved about by rock critics, media personalities, and disc jockeys, Pearlman convinced Columbia to release the live double-album On Your Feet or on Your Knees in February of 1975; the set was certified gold and reached number 22 on the Top 200. B\u00d6C was well established as a top-tier recording and touring act. They achieved a global breakthrough with 1976's Agents of Fortune, their fourth album. It included the Top 10 hit single \"(Don't Fear) The Reaper\" (featured in director John Carpenter's seminal horror film Halloween), which was certified platinum and peaked inside the Top 30. Smith contributed vocals to the track \"The Revenge of Vera Gemini,\" one of two she co-wrote with Albert Bouchard. Jazz duo the Brecker Brothers also contributed horns to several cuts.\r\nSpectres, the band's sixth overall album, was issued in October 1977. Led by \"Godzilla,\" a tongue-in-cheek tribute to the popular movie monster of the same name, it didn't chart but did become an early concert favorite and later a sleeper hit. Despite peaking just outside the Top 40, the album was certified gold in January 1978. That September, the live album Some Enchanted Evening netted the band their second million-seller, and was followed by the studio album Mirrors in June 1979. That set peaked at 43 and featured the track \"The Great Sun Jester,\" co-written by Bloom and science fiction/fantasy author Michael Moorcock (already well known to rock audiences for his appearances with Hawkwind). Mirrors marked the band's first outing without either production or songwriting credits from Pearlman (he had been busy the previous year producing the Clash's second long-player Give 'Em Enough Rope and other projects). In 1980, B\u00d6C released Cultosaurus Erectus. It charted well inside the Top 40 as the band sold out arenas across the globe. That same year they accompanied Black Sabbath on the co-headlining Black and Blue tour.\r\nBlue \u00d6yster Cult returned to gold-selling status in the summer of 1981 with Fire of Unknown Origin, thanks in large part to the Top 20 hit single \"Burnin' for You.\" With producer Martin Birch they had been recording songs for inclusion in the animated film Heavy Metal, but none were used save for \"Veteran of the Psychic Wars\" (ironically not written for the film), co-written by Bloom and Moorcock. The title track featured lyrics from Smith -- by this time a gold-certified recording artist in her own right -- while Meltzer and Pearlman also contributed lyrics.\r\nIn the summer of 1981, drummer Albert Bouchard was replaced by the band's tour manager and lighting designer Rick Downey. B\u00d6C's third live album, Extraterrestrial Live, was released in April 1982. With Pearlman returning as producer, the show included set staples and a cover of the Doors' \"Roadhouse Blues\" with a guest appearance by Doors' guitarist Robby Krieger. Released as a single, it peaked at 24, while the album reached number 29 in the U.S. In October of 1983, B\u00d6C released the studio outing The Revolution by Night, produced by Birch. The album only reached number 93, their worst showing in a decade -- that said, it didn't hurt their touring revenues a bit. Downey left in 1984 and was replaced in 1985 by Jimmy Wilcox. The same year, Lanier left temporarily and was replaced by Tommy Zvoncheck.\r\nB\u00d6C released its 13th album, Club Ninja, in January 1986. Produced by Pearlman, the set fared better commercially. It peaked at 63 and included songs co-written with science fiction author Eric Van Lustbader and poet/rocker Jim Carroll. Bassist Joe Bouchard left after its release and was replaced by Jon Rogers. In 1987, Lanier returned to the group, and Ron Riddle replaced Wilcox on drums. B\u00d6C's 14th album, the concept recording Imaginos, became their final studio album for Columbia Records in 1988. Its concept and characters were based on The Soft Doctrines of Imaginos, a collection of poems and scripts penned by Pearlman as a college student during the mid-'60s. He combined historical and cultural references from elements of gothic literature, conspiracy theory, and speculative fiction, and developed a secret history about the origins of both world wars. It was initially deemed a collaboration between Pearlman and Albert Bouchard as the first of a trilogy of solo albums by the keyboardist, but was abandoned when he left the group. It took a total of eight years to complete, and was the final B\u00d6C album to chart, reaching 122 on the albums list. Their world tour was sold out.\r\nB\u00d6C scored the movie Bad Channels in 1992, by which time Chuck Burgi had replaced Ron Riddle on drums. In 1994, Blue \u00d6yster Cult released Cult Classic, an album of re-recorded favorites, in connection with the use of their music in the TV mini-series of horror novelist Stephen King's The Stand. Numerous lineup changes ensued throughout the '90s (as the band kept on touring the world) and in 1995, were the subject of a double-disc Columbia anthology, Workshop of the Telescopes.\r\nBy the late '90s, B\u00d6C had signed with the CMC label, resulting in their first album of all-new studio material in ten years, 1998's Heaven Forbid, and three years later The Curse of the Hidden Mirror. The group's music reached a whole new generation of hard rock fans when Metallica covered the B\u00d6C classic \"Astronomy\" for their best-selling Garage Inc. album in 1998, and a few other best-of collections surfaced around the same time -- Super Hits and Don't Fear the Reaper: The Best Of. In 2001, Columbia/Legacy reissued B\u00d6C's first four releases with newly remastered sound and added bonus tracks, while Rhino issued St. Cecilia: The Elektra Recordings made by the Stalk-Forrest Group. The Roeser/Bloom B\u00d6C continued to tour and release live records. In 2012 Sony Legacy released the box set The Complete Columbia Albums Collecti\u00f6n. In 2017 and 2018, respectively, they released two numbered archival volumes entitled Rarities.\r\nAt the beginning of 2020, B\u00d6C re-released their CMC studio outings -- Heaven Forbid and Curse of the Hidden Mirror -- as well four live records including 40th Anniversary Agents of Fortune: Live 2016 and 45th Anniversary Live in London. The latter served as a precursor to the announcement that the band had signed to Frontiers Music to issue their first new studio material in 19 years. The Symbol Remains was released in October. Its title was derived from a lyric in \"Shadow of California\" off The Revolution by Night. Planned for years, recording was initially delayed by Lanier's death in 2013 and then again upon Pearlman's passing in 2016. Co-produced by Roeser, Bloom, and new vocalist/multi-instrumentalist Richie Castellano, the lineup also included new members Danny Miranda on bass and Jules Radino on drums, and featured a guest appearance from Albert Bouchard on the opening track \"That Was Me.\" Its track list included a songwriting appearance from Meltzer, as well as several selections with lyrics by science fiction author John Shirley. In April of 2024, the band released Ghost Stories, an album of unreleased material they had recorded between 1978 and 1983, as well as one song from 2016. The album included covers of the Animals' \"We Gotta Get Out of This Place\" and the MC5's signature anthem \"Kick Out the Jams,\" as well as ten B\u00d6C originals. ~ William Ruhlmann & Thom Jurek",
+                        "index": 1,
+                        "thumb": "/library/metadata/14302/thumb/1793760994",
+                        "art": "/library/metadata/14302/art/1793760994",
+                        "addedAt": 1756571248,
+                        "updatedAt": 1793760994,
+                        "Image": [
+                            {
+                                "alt": "Blue \u00d6yster Cult",
+                                "type": "coverPoster",
+                                "url": "/library/metadata/14302/thumb/1793760994"
+                            },
+                            {
+                                "alt": "Blue \u00d6yster Cult",
+                                "type": "background",
+                                "url": "/library/metadata/14302/art/1793760994"
+                            }
+                        ],
+                        "UltraBlurColors": {
+                            "topLeft": "26245d",
+                            "topRight": "4d2866",
+                            "bottomRight": "2a1f4f",
+                            "bottomLeft": "29262a"
+                        },
+                        "Genre": [
+                            {
+                                "tag": "Pop/Rock"
+                            }
+                        ],
+                        "Country": [
+                            {
+                                "tag": "United States of America"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "title": "Genres",
+                "type": "genre",
+                "hubIdentifier": "genre",
+                "context": "",
+                "size": 2,
+                "more": false,
+                "style": "shelf",
+                "Directory": [
+                    {
+                        "key": "/library/sections/3/all?genre=33513",
+                        "librarySectionID": 3,
+                        "librarySectionKey": "/library/sections/3",
+                        "librarySectionTitle": "M\u00fasica",
+                        "librarySectionType": 8,
+                        "reason": "section",
+                        "reasonID": 3,
+                        "reasonTitle": "M\u00fasica",
+                        "score": "0.52000",
+                        "type": "tag",
+                        "id": 33513,
+                        "filter": "genre=33513",
+                        "tag": "Blues",
+                        "tagType": 1,
+                        "count": 5
+                    },
+                    {
+                        "key": "/library/sections/3/all?genre=23268",
+                        "librarySectionID": 3,
+                        "librarySectionKey": "/library/sections/3",
+                        "librarySectionTitle": "M\u00fasica",
+                        "librarySectionType": 8,
+                        "reason": "section",
+                        "reasonID": 3,
+                        "reasonTitle": "M\u00fasica",
+                        "score": "0.32000",
+                        "type": "tag",
+                        "id": 23268,
+                        "filter": "genre=23268",
+                        "tag": "Rythm & Blues",
+                        "tagType": 1,
+                        "count": 1
+                    }
+                ]
+            },
+            {
+                "title": "Shows",
+                "type": "show",
+                "hubIdentifier": "show",
+                "context": "",
+                "size": 1,
+                "more": false,
+                "style": "shelf",
+                "Metadata": [
+                    {
+                        "librarySectionID": 2,
+                        "librarySectionKey": "/library/sections/2",
+                        "librarySectionTitle": "Series",
+                        "reason": "actor",
+                        "reasonID": 26053,
+                        "reasonTitle": "Rigel Blue",
+                        "score": "0.33079",
+                        "ratingKey": "10335",
+                        "key": "/library/metadata/10335/children",
+                        "guid": "plex://show/5d9c086c3c3f87001f34f630",
+                        "slug": "modern-family",
+                        "studio": "Levitan Lloyd Productions",
+                        "type": "show",
+                        "title": "Modern Family",
+                        "contentRating": "es/13",
+                        "contentRatingAge": 13,
+                        "summary": "Narrada desde la perspectiva de un documental, la serie ofrece un panorama honesto y divertido sobre la vida de varias familias, en donde se presentan la relaci\u00f3n entre padres e hijos, diferencias generacionales y culturales.",
+                        "index": 1,
+                        "audienceRating": 7.9,
+                        "year": 2009,
+                        "tagline": "Una gran (heterosexual, gay, multicultural, tradicional) familia feliz.",
+                        "thumb": "/library/metadata/10335/thumb/1791856523",
+                        "art": "/library/metadata/10335/art/1791856523",
+                        "theme": "/library/metadata/10335/theme/1791856523",
+                        "duration": 1320000,
+                        "originallyAvailableAt": "2009-09-23",
+                        "leafCount": 24,
+                        "viewedLeafCount": 0,
+                        "childCount": 1,
+                        "addedAt": 1733566174,
+                        "updatedAt": 1791856523,
+                        "audienceRatingImage": "themoviedb://image.rating",
+                        "Image": [
+                            {
+                                "alt": "Modern Family",
+                                "type": "coverPoster",
+                                "url": "/library/metadata/10335/thumb/1791856523"
+                            },
+                            {
+                                "alt": "Modern Family",
+                                "type": "background",
+                                "url": "/library/metadata/10335/art/1791856523"
+                            },
+                            {
+                                "alt": "Modern Family",
+                                "type": "clearLogo",
+                                "url": "/library/metadata/10335/clearLogo/1791856523"
+                            },
+                            {
+                                "alt": "Modern Family",
+                                "type": "backgroundSquare",
+                                "url": "/library/metadata/10335/squareArt/1791856523"
+                            }
+                        ],
+                        "UltraBlurColors": {
+                            "topLeft": "442510",
+                            "topRight": "3b1f0e",
+                            "bottomRight": "744203",
+                            "bottomLeft": "82502b"
+                        },
+                        "Genre": [
+                            {
+                                "tag": "Comedia"
+                            },
+                            {
+                                "tag": "Drama"
+                            }
+                        ],
+                        "Country": [
+                            {
+                                "tag": "United States of America"
+                            }
+                        ],
+                        "Role": [
+                            {
+                                "tag": "Ed O'Neill"
+                            },
+                            {
+                                "tag": "Sof\u00eda Vergara"
+                            },
+                            {
+                                "tag": "Julie Bowen"
+                            }
+                        ],
+                        "Location": [
+                            {
+                                "path": "/data/media/Modern Family"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "title": "Albums",
+                "type": "album",
+                "hubIdentifier": "album",
+                "context": "",
+                "size": 2,
+                "more": false,
+                "style": "shelf",
+                "Metadata": [
+                    {
+                        "librarySectionTitle": "M\u00fasica",
+                        "score": "0.32000",
+                        "ratingKey": "12841",
+                        "key": "/library/metadata/12841/children",
+                        "parentRatingKey": "12840",
+                        "guid": "plex://album/5d07c180403c64029084d60f",
+                        "parentGuid": "plex://artist/5d07bbfd403c6402904a64cc",
+                        "studio": "A&M Records",
+                        "type": "album",
+                        "title": "The Dream Of The Blue Turtles",
+                        "titleSort": "Dream Of The Blue Turtles",
+                        "parentKey": "/library/metadata/12840",
+                        "librarySectionID": 3,
+                        "librarySectionKey": "/library/sections/3",
+                        "parentTitle": "Sting",
+                        "summary": "The Police never really broke up, they just stopped working together -- largely because they just couldn't stand playing together anymore and partially because Sting was itching to establish himself as a serious musician/songwriter on his own terms. Anxious to shed the mantle of pop star, he camped out at Eddy Grant's studio, picked up the guitar, and raided Wynton Marsalis' band for his new combo -- thereby instantly consigning his solo debut, The Dream of the Blue Turtles, to the critical shorthand of Sting's jazz record. Which is partially true (that's probably the best name for the meandering instrumental title track), but that gives the impression that this is really risky music, when he did, after all, rely on musicians who, at that stage, were revivalists just developing their own style, and then had them jam on mock-jazz grooves -- or, in the case of Branford Marsalis, layer soprano sax lines on top of pop songs. This, however, is just the beginning of the pretensions layered throughout The Dream of the Blue Turtles. Only twice does he delve into straightforward love songs -- the lovely measured \"Consider Me Gone\" and the mournful closer, \"Fortress Around Your Heart\" -- preferring to consider love in the abstract (\"If You Love Somebody Set Them Free,\" one of his greatest solo singles, and the childish, faux-reggae singalong \"Love Is the Seventh Wave\"), write about children in war and in coal mines, revive a Police tune about heroin, ponder whether \"Russians love their children too,\" and wander the streets of New Orleans as the vampire Lestat. This is a serious-minded album, but it's undercut by its very approach -- the glossy fusion that coats the entire album, the occasional grabs at worldbeat, and studious lyrics seem less pretentious largely because they're overshadowed by such bewilderingly showy moves as adapting Prokofiev for \"Russians\" and calling upon Anne Rice for inspiration. And that's the problem with the record: with every measure, every verse, Sting cries out for the respect of a composer, not a pop star, and it gets to be a little overwhelming when taken as a whole. As a handful of individual cuts -- \"Fortress,\" \"Consider Me Gone,\" \"If You Love Somebody,\" \"Children's Crusade\" -- he proves that he's subtler and craftier than his peers, but only when he reins in his desire to show the class how much he's learned. ~ Stephen Thomas Erlewine",
+                        "index": 1,
+                        "rating": 8.0,
+                        "year": 1985,
+                        "thumb": "/library/metadata/12841/thumb/1755257461",
+                        "art": "/library/metadata/12840/art/1793761186",
+                        "parentThumb": "/library/metadata/12840/thumb/1793761186",
+                        "originallyAvailableAt": "1985-01-01",
+                        "addedAt": 1755257433,
+                        "updatedAt": 1755257461,
+                        "loudnessAnalysisVersion": "2",
+                        "Image": [
+                            {
+                                "alt": "The Dream Of The Blue Turtles",
+                                "type": "coverPoster",
+                                "url": "/library/metadata/12841/thumb/1755257461"
+                            },
+                            {
+                                "alt": "The Dream Of The Blue Turtles",
+                                "type": "background",
+                                "url": "/library/metadata/12840/art/1793761186"
+                            }
+                        ],
+                        "UltraBlurColors": {
+                            "topLeft": "0f223e",
+                            "topRight": "030416",
+                            "bottomRight": "030f26",
+                            "bottomLeft": "040314"
+                        },
+                        "Genre": [
+                            {
+                                "tag": "Pop/Rock"
+                            }
+                        ]
+                    },
+                    {
+                        "librarySectionTitle": "M\u00fasica",
+                        "score": "0.32000",
+                        "ratingKey": "14303",
+                        "key": "/library/metadata/14303/children",
+                        "parentRatingKey": "14302",
+                        "guid": "plex://album/5d07c170403c640290845202",
+                        "parentGuid": "plex://artist/5d07bbfc403c6402904a5efa",
+                        "studio": "Columbia",
+                        "type": "album",
+                        "title": "Agents of Fortune",
+                        "parentKey": "/library/metadata/14302",
+                        "librarySectionID": 3,
+                        "librarySectionKey": "/library/sections/3",
+                        "parentTitle": "Blue \u00d6yster Cult",
+                        "summary": "If ever there were a manifesto for 1970s rock, one that prefigured both the decadence of the decade's burgeoning heavy metal and prog rock excesses and the rage of punk rock, \"This Ain't the Summer of Love,\" the opening track from Agents of Fortune, Blue \u00d6yster Cult's fourth album, was it. The irony was that while the cut itself came down firmly on the hard rock side of the fence, most of the rest of the album didn't. Agents of Fortune was co-produced by longtime Cult record boss Sandy Pearlman, Murray Krugman, and newcomer David Lucas, and in addition, the band's lyric writing was being done internally with help from poet-cum-rocker Patti Smith (who also sings on \"The Revenge of Vera Gemini\"). Pearlman, a major contributor to the band's songwriting output, received a solitary credit while critic Richard Meltzer, whose words were prevalent on the Cult's previous outings, was absent. The album yielded the band's biggest single with \"(Don't Fear) The Reaper,\" a multi-textured, deeply melodic soft rock song with psychedelic overtones, written by guitarist Donald \"Buck Dharma\" Roeser. The rest of the album is ambitious in that it all but tosses aside the Cult's proto-metal stance and instead recontextualizes their entire stance. It's still dark, mysterious, and creepy, and perhaps even more so, it's still rooted in rock posturing and excess, but gone is the nihilistic biker boogie in favor of a more tempered -- indeed, nearly pop arena rock -- sound that gave Allen Lanier's keyboards parity with Dharma's guitar roar, as evidenced by \"E.T.I.,\" \"Debbie Denise,\" and \"True Confessions.\" This is not to say that the Cult abandoned their adrenaline rock sound entirely. Cuts like \"Tattoo Vampire\" and \"Sinful Love\" have plenty of feral wail in them. Ultimately, Agents of Fortune is a solid record, albeit a startling one for fans of the band's earlier sound. It also sounds like one of restless inspiration, which is, in fact, what it turned out to be given the recordings that came after. It turned out to be the Cult's last consistent effort until they released Fire of Unknown Origin in 1981. ~ Thom Jurek",
+                        "index": 1,
+                        "rating": 9.0,
+                        "year": 1976,
+                        "thumb": "/library/metadata/14303/thumb/1756571254",
+                        "art": "/library/metadata/14302/art/1793760994",
+                        "parentThumb": "/library/metadata/14302/thumb/1793760994",
+                        "originallyAvailableAt": "1976-01-01",
+                        "addedAt": 1756571248,
+                        "updatedAt": 1756571254,
+                        "loudnessAnalysisVersion": "2",
+                        "Image": [
+                            {
+                                "alt": "Agents of Fortune",
+                                "type": "coverPoster",
+                                "url": "/library/metadata/14303/thumb/1756571254"
+                            },
+                            {
+                                "alt": "Agents of Fortune",
+                                "type": "background",
+                                "url": "/library/metadata/14302/art/1793760994"
+                            }
+                        ],
+                        "UltraBlurColors": {
+                            "topLeft": "242758",
+                            "topRight": "403d41",
+                            "bottomRight": "131414",
+                            "bottomLeft": "403476"
+                        },
+                        "Genre": [
+                            {
+                                "tag": "Pop/Rock"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "title": "Episodes",
+                "type": "episode",
+                "hubIdentifier": "episode",
+                "context": "",
+                "size": 0,
+                "more": false,
+                "style": "shelf"
+            },
+            {
+                "title": "Movies",
+                "type": "movie",
+                "hubIdentifier": "movie",
+                "context": "",
+                "size": 2,
+                "more": false,
+                "style": "shelf",
+                "Metadata": [
+                    {
+                        "librarySectionID": 1,
+                        "librarySectionKey": "/library/sections/1",
+                        "librarySectionTitle": "Pel\u00edculas",
+                        "reason": "actor",
+                        "reasonID": 6940,
+                        "reasonTitle": "Verona Blue",
+                        "score": "0.33087",
+                        "ratingKey": "750",
+                        "key": "/library/metadata/750",
+                        "guid": "plex://movie/5d776b85594b2b001e6dc647",
+                        "slug": "rogue-one-a-star-wars-story",
+                        "studio": "Lucasfilm Ltd.",
+                        "type": "movie",
+                        "title": "Rogue One: Una historia de Star Wars",
+                        "originalTitle": "Rogue One",
+                        "contentRating": "es/7",
+                        "contentRatingAge": 11,
+                        "summary": "El Imperio Gal\u00e1ctico ha terminado de construir el arma m\u00e1s poderosa de todas, la Estrella de la muerte, pero un grupo de rebeldes decide realizar una misi\u00f3n de muy alto riesgo: robar los planos de dicha estaci\u00f3n antes de que entre en operaciones, mientras se enfrentan tambi\u00e9n al poderoso Lord Sith conocido como Darth Vader, disc\u00edpulo del despiadado Emperador Palpatine.",
+                        "rating": 8.4,
+                        "audienceRating": 8.7,
+                        "viewCount": 1,
+                        "lastViewedAt": 1513629124,
+                        "year": 2016,
+                        "tagline": "Una rebeli\u00f3n construida sobre la esperanza.",
+                        "thumb": "/library/metadata/750/thumb/1791077013",
+                        "art": "/library/metadata/750/art/1791077013",
+                        "duration": 8051200,
+                        "originallyAvailableAt": "2016-12-14",
+                        "addedAt": 1501187411,
+                        "updatedAt": 1791077013,
+                        "audienceRatingImage": "rottentomatoes://image.rating.upright",
+                        "loudnessAnalysisVersion": "0.02",
+                        "primaryExtraKey": "/library/metadata/758",
+                        "ratingImage": "rottentomatoes://image.rating.ripe",
+                        "Media": [
+                            {
+                                "id": 1635,
+                                "duration": 8051200,
+                                "bitrate": 5189,
+                                "width": 1920,
+                                "height": 800,
+                                "aspectRatio": 2.35,
+                                "audioChannels": 6,
+                                "audioCodec": "ac3",
+                                "videoCodec": "h264",
+                                "videoResolution": "1080",
+                                "container": "mkv",
+                                "videoFrameRate": "24p",
+                                "videoProfile": "high",
+                                "hasVoiceActivity": false,
+                                "Part": [
+                                    {
+                                        "id": 1635,
+                                        "key": "/library/parts/1635/1501187411/file.mkv",
+                                        "duration": 8051200,
+                                        "file": "/data/media/MediaLibrary/Movies/Rogue One Star Wars Story (2016).mkv",
+                                        "size": 5222587971,
+                                        "container": "mkv",
+                                        "videoProfile": "high"
+                                    }
+                                ]
+                            }
+                        ],
+                        "Image": [
+                            {
+                                "alt": "Rogue One: Una historia de Star Wars",
+                                "type": "coverPoster",
+                                "url": "/library/metadata/750/thumb/1791077013"
+                            },
+                            {
+                                "alt": "Rogue One: Una historia de Star Wars",
+                                "type": "background",
+                                "url": "/library/metadata/750/art/1791077013"
+                            },
+                            {
+                                "alt": "Rogue One: Una historia de Star Wars",
+                                "type": "clearLogo",
+                                "url": "/library/metadata/750/clearLogo/1791077013"
+                            },
+                            {
+                                "alt": "Rogue One: Una historia de Star Wars",
+                                "type": "backgroundSquare",
+                                "url": "/library/metadata/750/squareArt/1791077013"
+                            }
+                        ],
+                        "UltraBlurColors": {
+                            "topLeft": "0a0317",
+                            "topRight": "081529",
+                            "bottomRight": "1f4567",
+                            "bottomLeft": "2d6480"
+                        },
+                        "Genre": [
+                            {
+                                "tag": "Action"
+                            },
+                            {
+                                "tag": "Adventure"
+                            }
+                        ],
+                        "Country": [
+                            {
+                                "tag": "United States of America"
+                            }
+                        ],
+                        "Director": [
+                            {
+                                "tag": "Gareth Edwards"
+                            }
+                        ],
+                        "Writer": [
+                            {
+                                "tag": "Chris Weitz"
+                            },
+                            {
+                                "tag": "John Knoll"
+                            }
+                        ],
+                        "Role": [
+                            {
+                                "tag": "Felicity Jones"
+                            },
+                            {
+                                "tag": "Diego Luna"
+                            },
+                            {
+                                "tag": "Alan Tudyk"
+                            }
+                        ]
+                    },
+                    {
+                        "librarySectionID": 1,
+                        "librarySectionKey": "/library/sections/1",
+                        "librarySectionTitle": "Pel\u00edculas",
+                        "reason": "actor",
+                        "reasonID": 6940,
+                        "reasonTitle": "Verona Blue",
+                        "score": "0.33084",
+                        "ratingKey": "822",
+                        "key": "/library/metadata/822",
+                        "guid": "plex://movie/5d7769a9594b2b001e6a6b7e",
+                        "slug": "star-wars-episode-vii-the-force-awakens",
+                        "studio": "Lucasfilm Ltd.",
+                        "type": "movie",
+                        "title": "Star Wars: El despertar de la fuerza",
+                        "originalTitle": "Star Wars: Episode VII - The Force Awakens",
+                        "contentRating": "es/7",
+                        "contentRatingAge": 10,
+                        "summary": "Treinta a\u00f1os despu\u00e9s de la victoria de la Alianza Rebelde sobre la segunda Estrella de la Muerte, la galaxia est\u00e1 todav\u00eda en guerra. Una nueva Rep\u00fablica se ha constituido, pero una siniestra organizaci\u00f3n, la Primera Orden, ha resurgido de las cenizas del Imperio Gal\u00e1ctico. A los h\u00e9roes de anta\u00f1o, que luchan ahora en la Resistencia, se suman nuevos h\u00e9roes: Poe Dameron, un piloto de caza, Finn, un desertor de la Primera Orden, Rey, una joven chatarrera, y BB-8, un androide rodante. Todos ellos luchan contra las fuerzas del Mal: el Capit\u00e1n Phasma, de la Primera Orden, y Kylo Ren, un temible y misterioso personaje que empu\u00f1a un sable de luz roja.",
+                        "rating": 9.3,
+                        "audienceRating": 8.4,
+                        "year": 2015,
+                        "tagline": "La Fuerza te est\u00e1 llamando. S\u00f3lo d\u00e9jala entrar.",
+                        "thumb": "/library/metadata/822/thumb/1791077019",
+                        "art": "/library/metadata/822/art/1791077019",
+                        "duration": 8304878,
+                        "originallyAvailableAt": "2015-12-16",
+                        "addedAt": 1514038756,
+                        "updatedAt": 1791077019,
+                        "audienceRatingImage": "rottentomatoes://image.rating.upright",
+                        "loudnessAnalysisVersion": "0.02",
+                        "primaryExtraKey": "/library/metadata/838",
+                        "ratingImage": "rottentomatoes://image.rating.ripe",
+                        "Media": [
+                            {
+                                "id": 1793,
+                                "duration": 8304878,
+                                "bitrate": 3942,
+                                "width": 1280,
+                                "height": 528,
+                                "aspectRatio": 2.35,
+                                "audioChannels": 6,
+                                "audioCodec": "ac3",
+                                "videoCodec": "h264",
+                                "videoResolution": "720",
+                                "container": "mkv",
+                                "videoFrameRate": "24p",
+                                "videoProfile": "main",
+                                "hasVoiceActivity": false,
+                                "Part": [
+                                    {
+                                        "id": 1793,
+                                        "key": "/library/parts/1793/1514038756/file.mkv",
+                                        "duration": 8304878,
+                                        "file": "/data/media/MediaLibrary/Movies/Star.Wars.VII-.El.despertar.de.la.fuerza.mkv",
+                                        "size": 4092381844,
+                                        "container": "mkv",
+                                        "videoProfile": "main"
+                                    }
+                                ]
+                            }
+                        ],
+                        "Image": [
+                            {
+                                "alt": "Star Wars: El despertar de la fuerza",
+                                "type": "coverPoster",
+                                "url": "/library/metadata/822/thumb/1791077019"
+                            },
+                            {
+                                "alt": "Star Wars: El despertar de la fuerza",
+                                "type": "background",
+                                "url": "/library/metadata/822/art/1791077019"
+                            },
+                            {
+                                "alt": "Star Wars: El despertar de la fuerza",
+                                "type": "clearLogo",
+                                "url": "/library/metadata/822/clearLogo/1791077019"
+                            },
+                            {
+                                "alt": "Star Wars: El despertar de la fuerza",
+                                "type": "backgroundSquare",
+                                "url": "/library/metadata/822/squareArt/1791077019"
+                            }
+                        ],
+                        "UltraBlurColors": {
+                            "topLeft": "320e03",
+                            "topRight": "501e0f",
+                            "bottomRight": "4a1404",
+                            "bottomLeft": "8d2d05"
+                        },
+                        "Genre": [
+                            {
+                                "tag": "Action"
+                            },
+                            {
+                                "tag": "Adventure"
+                            }
+                        ],
+                        "Country": [
+                            {
+                                "tag": "United States of America"
+                            }
+                        ],
+                        "Director": [
+                            {
+                                "tag": "J.J. Abrams"
+                            }
+                        ],
+                        "Writer": [
+                            {
+                                "tag": "Michael Arndt"
+                            },
+                            {
+                                "tag": "Lawrence Kasdan"
+                            }
+                        ],
+                        "Role": [
+                            {
+                                "tag": "Daisy Ridley"
+                            },
+                            {
+                                "tag": "John Boyega"
+                            },
+                            {
+                                "tag": "Oscar Isaac"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "title": "Tracks",
+                "type": "track",
+                "hubIdentifier": "track",
+                "context": "",
+                "size": 3,
+                "more": false,
+                "style": "shelf",
+                "Metadata": [
+                    {
+                        "librarySectionTitle": "M\u00fasica",
+                        "score": "0.31000",
+                        "ratingKey": "15907",
+                        "key": "/library/metadata/15907",
+                        "parentRatingKey": "15906",
+                        "grandparentRatingKey": "15873",
+                        "guid": "local://15907",
+                        "parentGuid": "local://15906",
+                        "grandparentGuid": "plex://artist/6945b28d1d4f98cc11a93ed6",
+                        "type": "track",
+                        "title": "Bitten Tongue Blues",
+                        "grandparentKey": "/library/metadata/15873",
+                        "parentKey": "/library/metadata/15906",
+                        "librarySectionID": 3,
+                        "librarySectionKey": "/library/sections/3",
+                        "grandparentTitle": "Hyperbolic Club",
+                        "parentTitle": "Good Guys Bleed Quietly",
+                        "summary": "",
+                        "index": 12,
+                        "parentIndex": 1,
+                        "viewCount": 2,
+                        "lastViewedAt": 1768832271,
+                        "parentYear": 2026,
+                        "thumb": "/library/metadata/15906/thumb/1768394678",
+                        "art": "/library/metadata/15873/art/1769136862",
+                        "parentThumb": "/library/metadata/15906/thumb/1768394678",
+                        "grandparentThumb": "/library/metadata/15873/thumb/1769136862",
+                        "grandparentArt": "/library/metadata/15873/art/1769136862",
+                        "duration": 257585,
+                        "addedAt": 1768394671,
+                        "Media": [
+                            {
+                                "id": 17828,
+                                "duration": 257585,
+                                "bitrate": 48,
+                                "audioChannels": 2,
+                                "audioCodec": "aac",
+                                "container": "mp4",
+                                "optimizedForStreaming": 1,
+                                "audioProfile": "he-aac",
+                                "has64bitOffsets": false,
+                                "hasVoiceActivity": false,
+                                "Part": [
+                                    {
+                                        "id": 17892,
+                                        "key": "/library/parts/17892/1768394139/file.m4a",
+                                        "duration": 257585,
+                                        "file": "/data/media/Hyperbolic Club/Good Guys Bleed Quietly/Hyperbolic Club - Bitten Tongue Blues.m4a",
+                                        "size": 1670764,
+                                        "audioProfile": "he-aac",
+                                        "container": "mp4",
+                                        "has64bitOffsets": false,
+                                        "hasThumbnail": "1",
+                                        "optimizedForStreaming": true
+                                    }
+                                ]
+                            }
+                        ],
+                        "Image": [
+                            {
+                                "alt": "Bitten Tongue Blues",
+                                "type": "coverPoster",
+                                "url": "/library/metadata/15873/thumb/1769136862"
+                            },
+                            {
+                                "alt": "Bitten Tongue Blues",
+                                "type": "background",
+                                "url": "/library/metadata/15873/art/1769136862"
+                            }
+                        ]
+                    },
+                    {
+                        "librarySectionTitle": "M\u00fasica",
+                        "score": "0.31000",
+                        "ratingKey": "15894",
+                        "key": "/library/metadata/15894",
+                        "parentRatingKey": "15889",
+                        "grandparentRatingKey": "15873",
+                        "guid": "local://15894",
+                        "parentGuid": "local://15889",
+                        "grandparentGuid": "plex://artist/6945b28d1d4f98cc11a93ed6",
+                        "type": "track",
+                        "title": "Empty Room Blues",
+                        "grandparentKey": "/library/metadata/15873",
+                        "parentKey": "/library/metadata/15889",
+                        "librarySectionID": 3,
+                        "librarySectionKey": "/library/sections/3",
+                        "grandparentTitle": "Hyperbolic Club",
+                        "parentTitle": "The Price of Silence",
+                        "summary": "",
+                        "index": 8,
+                        "parentIndex": 1,
+                        "viewCount": 1,
+                        "lastViewedAt": 1768469209,
+                        "parentYear": 2025,
+                        "thumb": "/library/metadata/15889/thumb/1768394676",
+                        "art": "/library/metadata/15873/art/1769136862",
+                        "parentThumb": "/library/metadata/15889/thumb/1768394676",
+                        "grandparentThumb": "/library/metadata/15873/thumb/1769136862",
+                        "grandparentArt": "/library/metadata/15873/art/1769136862",
+                        "duration": 232714,
+                        "addedAt": 1768394667,
+                        "Media": [
+                            {
+                                "id": 17816,
+                                "duration": 232714,
+                                "bitrate": 48,
+                                "audioChannels": 2,
+                                "audioCodec": "aac",
+                                "container": "mp4",
+                                "optimizedForStreaming": 1,
+                                "audioProfile": "he-aac",
+                                "has64bitOffsets": false,
+                                "hasVoiceActivity": false,
+                                "Part": [
+                                    {
+                                        "id": 17880,
+                                        "key": "/library/parts/17880/1768394513/file.m4a",
+                                        "duration": 232714,
+                                        "file": "/data/media/Hyperbolic Club/The Price of Silence/Hyperbolic Club - Empty Room Blues.m4a",
+                                        "size": 1544574,
+                                        "audioProfile": "he-aac",
+                                        "container": "mp4",
+                                        "has64bitOffsets": false,
+                                        "hasThumbnail": "1",
+                                        "optimizedForStreaming": true
+                                    }
+                                ]
+                            }
+                        ],
+                        "Image": [
+                            {
+                                "alt": "Empty Room Blues",
+                                "type": "coverPoster",
+                                "url": "/library/metadata/15873/thumb/1769136862"
+                            },
+                            {
+                                "alt": "Empty Room Blues",
+                                "type": "background",
+                                "url": "/library/metadata/15873/art/1769136862"
+                            }
+                        ]
+                    },
+                    {
+                        "librarySectionTitle": "M\u00fasica",
+                        "score": "0.31000",
+                        "ratingKey": "16234",
+                        "key": "/library/metadata/16234",
+                        "parentRatingKey": "16230",
+                        "grandparentRatingKey": "12102",
+                        "guid": "local://16234",
+                        "parentGuid": "local://16230",
+                        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5ec9",
+                        "type": "track",
+                        "title": "",
+                        "titleSort": "Bria Skonberg - Between the Devil and the Deep Blue Sea",
+                        "grandparentKey": "/library/metadata/12102",
+                        "parentKey": "/library/metadata/16230",
+                        "librarySectionID": 3,
+                        "librarySectionKey": "/library/sections/3",
+                        "grandparentTitle": "Various Artists",
+                        "summary": "",
+                        "parentIndex": 1,
+                        "art": "/library/metadata/12102/art/1753367936",
+                        "grandparentThumb": "/library/metadata/12102/thumb/1753367936",
+                        "grandparentArt": "/library/metadata/12102/art/1753367936",
+                        "duration": 250656,
+                        "addedAt": 1773607137,
+                        "updatedAt": 1773607144,
+                        "Media": [
+                            {
+                                "id": 18309,
+                                "duration": 250656,
+                                "bitrate": 192,
+                                "audioChannels": 2,
+                                "audioCodec": "mp3",
+                                "container": "mp3",
+                                "hasVoiceActivity": false,
+                                "Part": [
+                                    {
+                                        "id": 18373,
+                                        "key": "/library/parts/18373/1773606133/file.mp3",
+                                        "duration": 250656,
+                                        "file": "/data/media/MediaLibrary/Music/Bria Skonberg - Between the Devil and the Deep Blue Sea.mp3",
+                                        "size": 6016364,
+                                        "container": "mp3"
+                                    }
+                                ]
+                            }
+                        ],
+                        "Image": [
+                            {
+                                "alt": "",
+                                "type": "coverPoster",
+                                "url": "/library/metadata/12102/thumb/1753367936"
+                            },
+                            {
+                                "alt": "",
+                                "type": "background",
+                                "url": "/library/metadata/12102/art/1753367936"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "title": "Photo Albums",
+                "type": "photoalbum",
+                "hubIdentifier": "photoalbum",
+                "context": "",
+                "size": 0,
+                "more": false,
+                "style": "shelf"
+            },
+            {
+                "title": "Automatic Tags",
+                "type": "autotag",
+                "hubIdentifier": "autotag",
+                "context": "",
+                "size": 0,
+                "more": false,
+                "style": "shelf"
+            },
+            {
+                "title": "Photos",
+                "type": "photo",
+                "hubIdentifier": "photo",
+                "context": "",
+                "size": 0,
+                "more": false,
+                "style": "shelf"
+            },
+            {
+                "title": "Tags",
+                "type": "tag",
+                "hubIdentifier": "tag",
+                "context": "",
+                "size": 0,
+                "more": false,
+                "style": "shelf"
+            },
+            {
+                "title": "Directors",
+                "type": "director",
+                "hubIdentifier": "director",
+                "context": "",
+                "size": 0,
+                "more": false,
+                "style": "shelf"
+            },
+            {
+                "title": "Actors",
+                "type": "actor",
+                "hubIdentifier": "actor",
+                "context": "",
+                "size": 3,
+                "more": false,
+                "style": "shelf",
+                "Directory": [
+                    {
+                        "key": "/library/sections/1/all?actor=6940",
+                        "librarySectionID": 1,
+                        "librarySectionKey": "/library/sections/1",
+                        "librarySectionTitle": "Pel\u00edculas",
+                        "librarySectionType": 1,
+                        "reason": "section",
+                        "reasonID": 1,
+                        "reasonTitle": "Pel\u00edculas",
+                        "score": "0.32000",
+                        "type": "tag",
+                        "id": 6940,
+                        "filter": "actor=6940",
+                        "tag": "Verona Blue",
+                        "tagType": 6,
+                        "tagKey": "5d7769a9594b2b001e6a6c31",
+                        "thumb": "https://metadata-static.plex.tv/e/people/ea0b4b1653f53f2758a69b63256431b8.jpg",
+                        "count": 2
+                    },
+                    {
+                        "key": "/library/sections/1/all?actor=23819",
+                        "librarySectionID": 1,
+                        "librarySectionKey": "/library/sections/1",
+                        "librarySectionTitle": "Pel\u00edculas",
+                        "librarySectionType": 1,
+                        "reason": "section",
+                        "reasonID": 1,
+                        "reasonTitle": "Pel\u00edculas",
+                        "score": "0.32000",
+                        "type": "tag",
+                        "id": 23819,
+                        "filter": "actor=23819",
+                        "tag": "Sarayu Blue",
+                        "tagType": 6,
+                        "tagKey": "5d77685c7a53e9001e6ce033",
+                        "thumb": "https://metadata-static.plex.tv/5/people/5d65f14d9dc3731c116f34c1a8984c53.jpg",
+                        "count": 1
+                    },
+                    {
+                        "key": "/library/sections/2/all?actor=26053",
+                        "librarySectionID": 2,
+                        "librarySectionKey": "/library/sections/2",
+                        "librarySectionTitle": "Series",
+                        "librarySectionType": 2,
+                        "reason": "section",
+                        "reasonID": 2,
+                        "reasonTitle": "Series",
+                        "score": "0.32000",
+                        "type": "tag",
+                        "id": 26053,
+                        "filter": "actor=26053",
+                        "tag": "Rigel Blue",
+                        "tagType": 6,
+                        "tagKey": "5e1640321493cd003f0e744f",
+                        "count": 1
+                    }
+                ]
+            },
+            {
+                "title": "Collections",
+                "type": "collection",
+                "hubIdentifier": "collection",
+                "context": "",
+                "size": 0,
+                "more": false,
+                "style": "shelf"
+            },
+            {
+                "title": "Playlists",
+                "type": "playlist",
+                "hubIdentifier": "playlist",
+                "context": "",
+                "size": 0,
+                "more": false,
+                "style": "shelf"
+            },
+            {
+                "title": "Shared",
+                "type": "shared",
+                "hubIdentifier": "shared",
+                "context": "",
+                "size": 0,
+                "more": false,
+                "style": "shelf"
+            },
+            {
+                "title": "Places",
+                "type": "place",
+                "hubIdentifier": "place",
+                "context": "",
+                "size": 0,
+                "more": false,
+                "style": "shelf"
+            }
+        ]
+    }
+}
