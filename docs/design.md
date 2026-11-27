@@ -167,8 +167,7 @@ the heart.
 
 ## Lyrics
 
-- **iOS.** The white lyrics button sits to the left of Up Next when Plex supplies lyrics for the
-  playing track. The full-screen view has a compact track header with circular art and a close
+- **iOS.** The white lyrics button sits to the left of Up Next when the playing track has lyrics. The full-screen view has a compact track header with circular art and a close
   button. The bottom glass transport shows elapsed and remaining time, previous, play/pause, and next.
 - **tvOS.** A lyrics control opens the split view. The playing record and progress ring sit on
   the left, with the lyrics on the right. Press up or down to browse timed lines and Select to
@@ -182,8 +181,12 @@ the heart.
   highlight the whole line. Backing vocals keep their parentheses and use the smaller type,
   underneath the lead when their timing overlaps. Instrumental gaps fill three breathing dots.
   Plain lyrics scroll with an unsynced note.
-- **Motion and access.** The column moves on a shared spring, and nearby lines stagger their
-  emphasis changes. Manual browsing sharpens the
+- **Source.** Lyrics from LRCLIB end with a tertiary caption, "Lyrics from LRCLIB". Plex lyrics
+  (sidecar files, Plex Pass) carry no note.
+- **Motion and access.** Following the song, the column jumps to the new line and every row
+  springs back into place on `Motion.lyricsSpring`, each `Motion.lyricsStagger` later than the
+  one above (from the line just sung, over `Motion.lyricsCascade` lines), so lines slide one after
+  another. Emphasis changes follow the same cascade. Manual browsing sharpens the
   text, and auto-follow resumes after three seconds. With Reduce Motion, the scroll position
   updates immediately, lyric emphasis fades, and the active line and dots stay at a steady size.
   VoiceOver exposes each line and announces the current line only while VoiceOver focus is on

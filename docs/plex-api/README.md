@@ -59,3 +59,5 @@ Music only: library type `artist` (sectionType 8). Ignore movie/show/photo endpo
 - Decode the raw response as UTF-8 even when Plex labels it `text/html`. An
   `application/json` request makes Plex parse the lines, lose timestamp precision, and
   leave enhanced LRC word tags embedded in the text.
+- When the track detail has no lyrics stream, Sonido falls back to LRCLIB (not a Plex API):
+  see `docs/lrclib.md`.

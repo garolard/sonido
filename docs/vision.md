@@ -16,6 +16,7 @@ the whole music library.
 1. **First milestone:** open the app, see Favorites, tap to play, and have it feel good (artwork, Now Playing, background audio, lock screen and Control Center controls). iPhone first, Apple TV right after.
 2. Browse/search, Up Next, and lyrics are implemented on iPhone and Apple TV. Lyrics include
    word-by-word playback when Plex has enhanced LRC and appear automatically in Apple TV ambient mode.
+   Tracks Plex has no lyrics for fall back to LRCLIB (line-synced or plain).
    Offline playback and radio are next.
 
 ## v1 scope
