@@ -1,0 +1,185 @@
+import Foundation
+import Testing
+
+@testable import SonidoKit
+
+private func track(_ id: String, part: String? = nil, size: Int64 = 1_000) -> Track {
+    Track(
+        id: id, title: "Track \(id)", artist: "Artist", album: "Album", duration: 200, artworkPath: "/thumb/\(id)",
+        streamPath: part ?? "/library/parts/\(id)/1/file.m4a", isFavorite: false, fileSize: size)
+}
+
+@Suite("Download manifest")
+struct DownloadManifestTests {
+    @Test func pinningMakesTracksPendingInPinOrderEachOnce() {
+        var manifest = DownloadManifest()
+        _ = manifest.setCollection(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("1"), track("2")])
+        _ = manifest.setCollection(
+            .playlist(id: "p"), title: "Mix", artworkPath: nil, tracks: [track("2"), track("3")])
+        #expect(manifest.pending.map(\.id) == ["1", "2", "3"])
+        #expect(manifest.isPinned(.favorites))
+        #expect(manifest.collection(.playlist(id: "p"))?.trackIDs == ["2", "3"])
+    }
+
+    @Test func tracksWithoutAFileAreNeverPending() {
+        var manifest = DownloadManifest()
+        let noFile = Track(
+            id: "9", title: "", artist: "", album: "", duration: 0, artworkPath: nil, streamPath: nil,
+            isFavorite: false)
+        _ = manifest.setCollection(.favorites, title: "Favorites", artworkPath: nil, tracks: [noFile])
+        #expect(manifest.pending.isEmpty)
+    }
+
+    @Test func downloadedTracksLeavePendingAndCountTowardStorage() {
+        var manifest = DownloadManifest()
+        _ = manifest.setCollection(
+            .favorites, title: "Favorites", artworkPath: nil, tracks: [track("1", size: 300), track("2", size: 500)])
+        let accepted = manifest.markDownloaded("1", file: "1.m4a", part: "/library/parts/1/1/file.m4a")
+        #expect(accepted)
+        #expect(manifest.pending.map(\.id) == ["2"])
+        #expect(manifest.downloadedBytes == 300)
+        #expect(manifest.downloadedCount == 1)
+    }
+
+    @Test func refreshFollowsTheCollection() {
+        var manifest = DownloadManifest()
+        _ = manifest.setCollection(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("1"), track("2")])
+        _ = manifest.markDownloaded("1", file: "1.m4a", part: "/library/parts/1/1/file.m4a")
+        _ = manifest.markDownloaded("2", file: "2.m4a", part: "/library/parts/2/1/file.m4a")
+
+        // "1" was unhearted, "3" hearted.
+        let freed = manifest.setCollection(
+            .favorites, title: "Favorites", artworkPath: nil, tracks: [track("3"), track("2")])
+        #expect(freed == ["1.m4a"])
+        #expect(manifest.entries["1"] == nil)
+        #expect(manifest.pending.map(\.id) == ["3"])
+        #expect(manifest.collection(.favorites)?.trackIDs == ["3", "2"])
+    }
+
+    @Test func aTrackStaysWhileAnotherPinHoldsIt() {
+        var manifest = DownloadManifest()
+        _ = manifest.setCollection(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("1")])
+        _ = manifest.setCollection(.album(id: "a"), title: "Album", artworkPath: nil, tracks: [track("1")])
+        _ = manifest.markDownloaded("1", file: "1.m4a", part: "/library/parts/1/1/file.m4a")
+
+        let keptByAlbum = manifest.removeCollection(.favorites)
+        #expect(keptByAlbum.isEmpty)
+        #expect(manifest.entries["1"]?.isDownloaded == true)
+        let freed = manifest.removeCollection(.album(id: "a"))
+        #expect(freed == ["1.m4a"])
+        #expect(manifest.entries.isEmpty)
+    }
+
+    @Test func aChangedFileOnTheServerIsDownloadedAgain() {
+        var manifest = DownloadManifest()
+        _ = manifest.setCollection(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("1")])
+        _ = manifest.markDownloaded("1", file: "1.m4a", part: "/library/parts/1/1/file.m4a")
+
+        let freed = manifest.setCollection(
+            .favorites, title: "Favorites", artworkPath: nil, tracks: [track("1", part: "/library/parts/1/2/file.m4a")])
+        #expect(freed == ["1.m4a"])
+        #expect(manifest.pending.map(\.streamPath) == ["/library/parts/1/2/file.m4a"])
+    }
+
+    @Test func finishedDownloadsForStaleOrUnwantedTracksAreRejected() {
+        var manifest = DownloadManifest()
+        _ = manifest.setCollection(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("1")])
+        let stale = manifest.markDownloaded("1", file: "1.m4a", part: "/library/parts/1/0/file.m4a")
+        let unwanted = manifest.markDownloaded("7", file: "7.m4a", part: "/library/parts/7/1/file.m4a")
+        #expect(!stale && !unwanted)
+    }
+
+    @Test func removeAllFreesEveryFile() {
+        var manifest = DownloadManifest()
+        _ = manifest.setCollection(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("1"), track("2")])
+        _ = manifest.markDownloaded("1", file: "1.m4a", part: "/library/parts/1/1/file.m4a")
+        let freed = manifest.removeAll()
+        #expect(freed == ["1.m4a"])
+        #expect(manifest.collections.isEmpty && manifest.entries.isEmpty)
+    }
+}
+
+@Suite("Download engine")
+struct DownloadEngineTests {
+    private let directory = FileManager.default.temporaryDirectory
+        .appending(path: "DownloadEngineTests-\(UUID().uuidString)", directoryHint: .isDirectory)
+
+    private func temporaryFile(_ contents: String = "audio") throws -> URL {
+        let url = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        try Data(contents.utf8).write(to: url)
+        return url
+    }
+
+    private func exists(_ name: String) -> Bool {
+        FileManager.default.fileExists(atPath: directory.appending(path: name).path)
+    }
+
+    @Test func fileNamesComeFromTheTrackAndThePartExtension() {
+        #expect(DownloadEngine.fileName(trackID: "10661", part: "/library/parts/12728/1735069902/file.mp3") == "10661.mp3")
+        #expect(DownloadEngine.fileName(trackID: "../x", part: "/library/parts/1/2/file") == "x")
+    }
+
+    @Test func storeMovesTheFileInAndUnpinDeletesIt() async throws {
+        let engine = DownloadEngine(directory: directory)
+        let pending = try await engine.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("1")])
+        #expect(pending.map(\.id) == ["1"])
+
+        let temporary = try temporaryFile()
+        #expect(try await engine.store("1", part: "/library/parts/1/1/file.m4a", from: temporary))
+        #expect(exists("1.m4a"))
+        #expect(!FileManager.default.fileExists(atPath: temporary.path))
+        #expect(await engine.fileURL(for: "1") == directory.appending(path: "1.m4a"))
+        #expect(await engine.pending.isEmpty)
+
+        try await engine.unpin(.favorites)
+        #expect(!exists("1.m4a"))
+        #expect(await engine.fileURL(for: "1") == nil)
+    }
+
+    @Test func aDownloadNobodyWantsAnyMoreIsDiscarded() async throws {
+        let engine = DownloadEngine(directory: directory)
+        try await engine.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("1")])
+        try await engine.unpin(.favorites)
+        #expect(try await !engine.store("1", part: "/library/parts/1/1/file.m4a", from: temporaryFile()))
+        #expect(!exists("1.m4a"))
+    }
+
+    @Test func theManifestSurvivesARelaunch() async throws {
+        let engine = DownloadEngine(directory: directory)
+        try await engine.pin(.album(id: "a"), title: "Aries", artworkPath: "/a", tracks: [track("1"), track("2")])
+        try await engine.store("1", part: "/library/parts/1/1/file.m4a", from: temporaryFile())
+
+        let relaunched = DownloadEngine(directory: directory)
+        let manifest = await relaunched.snapshot
+        #expect(manifest.collection(.album(id: "a"))?.title == "Aries")
+        #expect(manifest.entries["1"]?.isDownloaded == true)
+        #expect(await relaunched.pending.map(\.id) == ["2"])
+    }
+
+    @Test func aFileMissingOnDiskBecomesPendingAgain() async throws {
+        let engine = DownloadEngine(directory: directory)
+        try await engine.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("1")])
+        try await engine.store("1", part: "/library/parts/1/1/file.m4a", from: temporaryFile())
+        try FileManager.default.removeItem(at: directory.appending(path: "1.m4a"))
+
+        let relaunched = DownloadEngine(directory: directory)
+        #expect(await relaunched.pending.map(\.id) == ["1"])
+    }
+
+    @Test func removeAllEmptiesTheFolder() async throws {
+        let engine = DownloadEngine(directory: directory)
+        try await engine.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("1"), track("2")])
+        try await engine.store("1", part: "/library/parts/1/1/file.m4a", from: temporaryFile())
+        try await engine.store("2", part: "/library/parts/2/1/file.m4a", from: temporaryFile())
+        try await engine.removeAll()
+        let left = try FileManager.default.contentsOfDirectory(atPath: directory.path)
+        #expect(left == ["manifest.json"])
+    }
+
+    @Test func theFolderIsExcludedFromBackup() async throws {
+        let engine = DownloadEngine(directory: directory)
+        try await engine.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: [])
+        let values = try directory.resourceValues(forKeys: [.isExcludedFromBackupKey])
+        #expect(values.isExcludedFromBackup == true)
+    }
+}

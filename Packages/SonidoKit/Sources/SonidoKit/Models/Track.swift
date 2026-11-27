@@ -1,6 +1,6 @@
 import Foundation
 
-public struct Track: Identifiable, Hashable, Sendable {
+public struct Track: Identifiable, Hashable, Sendable, Codable {
     /// Plex `ratingKey`.
     public let id: String
     public let title: String
@@ -11,11 +11,13 @@ public struct Track: Identifiable, Hashable, Sendable {
     public let artworkPath: String?
     /// Server path of the playable file (`Media[0].Part[0].key`).
     public let streamPath: String?
+    /// Bytes of the playable file (`Part.size`), when Plex says.
+    public let fileSize: Int64?
     public var isFavorite: Bool
 
     public init(
         id: String, title: String, artist: String, album: String, duration: TimeInterval,
-        artworkPath: String?, streamPath: String?, isFavorite: Bool
+        artworkPath: String?, streamPath: String?, isFavorite: Bool, fileSize: Int64? = nil
     ) {
         self.id = id
         self.title = title
@@ -24,6 +26,7 @@ public struct Track: Identifiable, Hashable, Sendable {
         self.duration = duration
         self.artworkPath = artworkPath
         self.streamPath = streamPath
+        self.fileSize = fileSize
         self.isFavorite = isFavorite
     }
 }
@@ -41,7 +44,8 @@ extension Track {
             duration: TimeInterval(dto.duration ?? 0) / 1000,
             artworkPath: dto.thumb ?? dto.parentThumb ?? dto.grandparentThumb,
             streamPath: dto.media?.first?.part?.first?.key,
-            isFavorite: (dto.userRating ?? 0) > favoriteRatingThreshold
+            isFavorite: (dto.userRating ?? 0) > favoriteRatingThreshold,
+            fileSize: dto.media?.first?.part?.first?.size
         )
     }
 }

@@ -22,6 +22,7 @@ struct TrackMappingTests {
         #expect(track.album == "Aries")
         #expect(abs(track.duration - 289.645) < 0.001)
         #expect(track.streamPath == "/library/parts/12728/1735069902/file.mp3")
+        #expect(track.fileSize == 11_705_086)
     }
 
     @Test func artworkFallsBackTrackAlbumArtist() throws {

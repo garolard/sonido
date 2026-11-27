@@ -31,7 +31,37 @@ Notes found while implementing (they refine the plan):
 - [x] `Sonido/FavoritesView.swift`: "Settings" (gearshape) at the top of the account menu,
       `@State showsSettings`, `.sheet { SettingsSheet() }`.
 - [x] `Shared/AppModel.swift`: `let settings = AppSettings()`.
-- [x] `scripts/test.sh` (191 tests) and `scripts/build.sh all` pass. Not checked on screen yet
-      (opening the sheet needs a tap).
+- [x] `scripts/test.sh` (191 tests) and `scripts/build.sh all` pass. Checked on device by the
+      user.
 
-**STOP & COMMIT** ✅ `feat(ios): settings screen with download and lyrics switches`
+**STOP & COMMIT** ✅ `01a9d33 feat(ios): settings screen with download and lyrics switches`
+
+---
+
+## Step 2: Kit: model and manifest
+
+- [x] `Track`: `Codable`, new `fileSize: Int64?` (last init parameter, default nil, so existing
+      call sites are unchanged), mapped from `Part.size` (`PlexTrackDTO.Part.size`). Checked
+      against the real `track-detail` fixture (11,705,086 bytes); no new fixtures.
+- [x] `Packages/SonidoKit/Sources/SonidoKit/Downloads/DownloadManifest.swift`: `DownloadPin`
+      (`.favorites`, `.playlist(id:)`, `.album(id:)`) and `DownloadManifest`, plain data with the
+      rules: `setCollection` (pin or refresh; follows the collection; a changed Part key means
+      download again), `removeCollection`, `removeAll`, `markDownloaded` (rejects unwanted or
+      stale downloads), `markMissing`, `pending` (pin order, each track once, only tracks with a
+      file), `downloadedBytes`, `downloadedCount`. Every mutation returns the file names it frees.
+- [x] `Packages/SonidoKit/Sources/SonidoKit/Downloads/DownloadEngine.swift`: actor over one
+      server's folder (`Application Support/Downloads/<server>/`, excluded from backup):
+      `manifest.json` plus `<trackID>.<ext>` files. `pin`, `unpin`, `removeAll`, `store` (moves a
+      finished temp file in), `fileURL(for:)`, `snapshot`, `pending`. On load, files missing from
+      disk become pending again.
+- [x] `Packages/SonidoKit/Tests/SonidoKitTests/DownloadsTests.swift`: "Download manifest" (8) and
+      "Download engine" (7, temp folder): pin order, follow the collection, shared tracks kept,
+      stale Part re-download, rejected late downloads, relaunch, missing files, Remove All,
+      backup exclusion.
+- [x] `scripts/test.sh` (206 tests) and `scripts/build.sh all` pass.
+
+Notes:
+- Lyrics and artwork copies aren't in the manifest yet; step 3 adds them with the downloader.
+- `#expect` can't wrap a mutating call; tests bind the result first.
+
+**STOP & COMMIT** `feat(kit): download manifest, pins and on-disk store`
