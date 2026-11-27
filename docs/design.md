@@ -177,6 +177,12 @@ Screens: `LibraryView` (shelves: Recently added, Playlists, Artists, Albums, All
 `PlaylistView`, `ArtistListView`, `AlbumListView`, `AllTracksView`, `PlaylistGridView`,
 `SearchView`, `ArtistView`, `AlbumView` and their `TV…` counterparts (`TVGrid` for see-all).
 Library lists play from the tapped track; Search plays only the tapped track.
+Queue: `UpNextCapsule` (under the transport on iOS Now Playing: next track, opens the queue) ·
+`UpNextSheet` (now playing, Shuffle/Repeat capsules white when on, "Up next from …" with Clear,
+restyled `List` rows: tap to jump, long-press drag to reorder, swipe to remove; glass over the
+room) · `QueueMenuItems` (Play Next / Add to Queue in every long-press menu and the "…" menu of
+whole lists, confirmed by a toast) · tvOS: the Up Next row sits just below Now Playing's first
+screen (press down), `tvTrackMenu` for long-press. "Playing from …" names the queue's source.
 
 ## Where it lives
 
