@@ -17,6 +17,14 @@ actor StubLibrary: LibraryService {
     var trackListResult: Result<[Track], PlexError> = .success([])
     private(set) var artistCalls: [String] = []
     private(set) var albumCalls: [String] = []
+    private(set) var playlistCalls: [String] = []
+
+    var playlistsResult: Result<[Playlist], PlexError> = .success([])
+    var tracksPage: Result<CatalogPage<Track>, PlexError> = .success(CatalogPage(items: [], total: 0))
+    var artistsPage: Result<CatalogPage<Artist>, PlexError> = .success(CatalogPage(items: [], total: 0))
+    var albumsPage: Result<CatalogPage<Album>, PlexError> = .success(CatalogPage(items: [], total: 0))
+    /// Every listing request, e.g. "tracks recentlyAdded 20", "artists title all".
+    private(set) var listingCalls: [String] = []
 
     init(favorites: Result<[Track], PlexError> = .success([])) { favoritesResult = favorites }
 
@@ -52,6 +60,33 @@ actor StubLibrary: LibraryService {
         albumCalls.append(album.id)
         return try trackListResult.get()
     }
+
+    func playlists() async throws(PlexError) -> [Playlist] { try playlistsResult.get() }
+
+    func tracks(ofPlaylist playlist: Playlist) async throws(PlexError) -> [Track] {
+        playlistCalls.append(playlist.id)
+        return try trackListResult.get()
+    }
+
+    func tracks(in section: MusicSection, sort: TrackSort, limit: Int?) async throws(PlexError) -> CatalogPage<Track> {
+        listingCalls.append("tracks \(sort) \(limit.map(String.init) ?? "all")")
+        return try tracksPage.get()
+    }
+
+    func artists(in section: MusicSection, sort: ArtistSort, limit: Int?) async throws(PlexError) -> CatalogPage<Artist> {
+        listingCalls.append("artists \(sort) \(limit.map(String.init) ?? "all")")
+        return try artistsPage.get()
+    }
+
+    func albums(in section: MusicSection, sort: AlbumSort, limit: Int?) async throws(PlexError) -> CatalogPage<Album> {
+        listingCalls.append("albums \(sort) \(limit.map(String.init) ?? "all")")
+        return try albumsPage.get()
+    }
+
+    func set(playlists: Result<[Playlist], PlexError>) { playlistsResult = playlists }
+    func set(tracksPage: Result<CatalogPage<Track>, PlexError>) { self.tracksPage = tracksPage }
+    func set(artistsPage: Result<CatalogPage<Artist>, PlexError>) { self.artistsPage = artistsPage }
+    func set(albumsPage: Result<CatalogPage<Album>, PlexError>) { self.albumsPage = albumsPage }
 
     func set(favorites: Result<[Track], PlexError>) { favoritesResult = favorites }
     func set(sections: Result<[MusicSection], PlexError>) { sectionsResult = sections }

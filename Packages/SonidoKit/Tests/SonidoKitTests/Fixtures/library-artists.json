@@ -1,0 +1,684 @@
+{
+    "MediaContainer": {
+        "size": 20,
+        "totalSize": 556,
+        "offset": 0,
+        "allowSync": true,
+        "art": "/:/resources/artist-fanart.jpg",
+        "identifier": "com.plexapp.plugins.library",
+        "librarySectionID": 3,
+        "librarySectionTitle": "M\u00fasica",
+        "librarySectionUUID": "00000000-0000-4000-8000-000000000001",
+        "mediaTagPrefix": "/system/bundle/media/flags/",
+        "mediaTagVersion": 1792751779,
+        "nocache": true,
+        "thumb": "/:/resources/artist.png",
+        "title1": "M\u00fasica",
+        "title2": "All Artists",
+        "viewGroup": "artist",
+        "viewMode": 65592,
+        "Metadata": [
+            {
+                "ratingKey": "15676",
+                "key": "/library/metadata/15676/children",
+                "guid": "local://15676",
+                "type": "artist",
+                "title": "Realish",
+                "summary": "",
+                "index": 1,
+                "viewCount": 378,
+                "skipCount": 29,
+                "lastViewedAt": 1795781132,
+                "addedAt": 1762362735
+            },
+            {
+                "ratingKey": "3113",
+                "key": "/library/metadata/3113/children",
+                "guid": "local://3113",
+                "type": "artist",
+                "title": "HarmonyBot Records",
+                "summary": "",
+                "index": 1,
+                "userRating": 10.0,
+                "viewCount": 166,
+                "skipCount": 9,
+                "lastViewedAt": 1756632606,
+                "lastRatedAt": 1720784333,
+                "thumb": "/library/metadata/3113/thumb/1718542923",
+                "addedAt": 1718542848,
+                "updatedAt": 1718542923,
+                "Image": [
+                    {
+                        "alt": "HarmonyBot Records",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/3113/thumb/1718542923"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "4a1a34",
+                    "topRight": "772f55",
+                    "bottomRight": "37101e",
+                    "bottomLeft": "762e47"
+                }
+            },
+            {
+                "ratingKey": "15673",
+                "key": "/library/metadata/15673/children",
+                "guid": "local://15673",
+                "type": "artist",
+                "title": "Austin D",
+                "summary": "",
+                "index": 1,
+                "viewCount": 109,
+                "skipCount": 2,
+                "lastViewedAt": 1779646147,
+                "addedAt": 1762362732
+            },
+            {
+                "ratingKey": "16001",
+                "key": "/library/metadata/16001/children",
+                "guid": "plex://artist/5d07bd75403c6402905ea74b",
+                "type": "artist",
+                "title": "Mindwave",
+                "summary": "We are surrounded by all the communication opportunities technology has to offer. However, as humankind had progressed and became more urbanized, it lost something on the way. The more we moved away from nature, we lost the natural gifts that were given to us, such as the ability to mediate without words, what some call telepathy. Most people do not even realize what they have lost, while others who experience the last remaining of it call it \"luck\". But some people never gave up; they saw an even bigger picture \u2013 the ability to communicate with huge amount of people at once with a Mindwave. This particular wave is transformed through divine music that curves a special tunnel of communication where the language or the country from which you arrive does not matter. The only thing that does matter is your ability to let go, open your mind and surrender to the music.\nMindwave, the person who revived this telepathic force, is Anton Maiko, originally from Russia, who immigrated to Israel in 1991. He fell in love with electronic music when he was 6 years old, through his older brother. Names like The Prodigy, Scooter and later on MFG and Astral Projection and Cosma inspired his understanding that these beats, especially when they don't have traditional lyrics, can transcend to huge crowds. Already at the age of 13, he started to play the keyboard trusting his intuitions and teaching himself, while exploring new methods of composition. A few years after that he wanted to improve his sound skills and studied at BPM School, for a more refined sound.\nHis Psytrance-Progressive magic was revealed in his debut album Escape from Reality in 2009, which was released at Phonokol. It was a rare and unique demonstration of superb music that opened a channel of communication that lasts till this day. A year after, in 2010, Mindwave released his 2nd album Awaken, which made an even wider path towards people across the world. Before releasing his 3rd album in 2012, Concept of Freedom, Maiko conducted a thorough field research in order to reach the highest level of connection between his mind and the crowd's mind. His report can be heard in this album, where various interpretations of Freedom can be heard, felt and danced. People across the globe have already experienced these sensations in various festivals such as O.Z.O.R.A Festival (Hungary), Vuuv Experience (Germany), Aurora (Greece), Spiritual Healing (Austria), Boom (Portugal) and many more.\nSo whether you are in the city, nature, island or boat, it is time to discover a sense you have lost, an extension of your human abilities that was just waiting to be used. The way to reach it is through Mindwave.\nRead more on Last.fm. User-contributed text is available under the Creative Commons By-SA License; additional terms may apply.",
+                "index": 1,
+                "viewCount": 108,
+                "skipCount": 9,
+                "lastViewedAt": 1782367497,
+                "thumb": "/library/metadata/16001/thumb/1793761579",
+                "addedAt": 1770197146,
+                "updatedAt": 1793761579,
+                "Image": [
+                    {
+                        "alt": "Mindwave",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/16001/thumb/1793761579"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "232423",
+                    "topRight": "141314",
+                    "bottomRight": "3b3b3b",
+                    "bottomLeft": "33045f"
+                },
+                "Genre": [
+                    {
+                        "tag": "Electronic"
+                    }
+                ],
+                "Country": [
+                    {
+                        "tag": "Israel"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "15873",
+                "key": "/library/metadata/15873/children",
+                "guid": "plex://artist/6945b28d1d4f98cc11a93ed6",
+                "type": "artist",
+                "title": "Hyperbolic Club",
+                "summary": "",
+                "index": 1,
+                "viewCount": 106,
+                "skipCount": 12,
+                "lastViewedAt": 1773063855,
+                "thumb": "/library/metadata/15873/thumb/1769136862",
+                "art": "/library/metadata/15873/art/1769136862",
+                "addedAt": 1768394661,
+                "updatedAt": 1769136862,
+                "Image": [
+                    {
+                        "alt": "Hyperbolic Club",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/15873/thumb/1769136862"
+                    },
+                    {
+                        "alt": "Hyperbolic Club",
+                        "type": "background",
+                        "url": "/library/metadata/15873/art/1769136862"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "44250d",
+                    "topRight": "365d99",
+                    "bottomRight": "93421e",
+                    "bottomLeft": "884b2e"
+                }
+            },
+            {
+                "ratingKey": "16688",
+                "key": "/library/metadata/16688/children",
+                "guid": "local://16688",
+                "type": "artist",
+                "title": "garolard",
+                "summary": "",
+                "index": 1,
+                "viewCount": 91,
+                "skipCount": 9,
+                "lastViewedAt": 1795783396,
+                "addedAt": 1795602443
+            },
+            {
+                "ratingKey": "15670",
+                "key": "/library/metadata/15670/children",
+                "guid": "local://15670",
+                "type": "artist",
+                "title": "80s Night Fever.",
+                "summary": "",
+                "index": 1,
+                "viewCount": 45,
+                "skipCount": 13,
+                "lastViewedAt": 1780940537,
+                "addedAt": 1762362729
+            },
+            {
+                "ratingKey": "13261",
+                "key": "/library/metadata/13261/children",
+                "guid": "plex://artist/5d07bbfd403c6402904a6431",
+                "type": "artist",
+                "title": "R. Kelly",
+                "summary": "One of the most popular artists during a period lasting from the early '90s into the mid-2010s, contemporary R&B singer, songwriter, and producer R. Kelly picked up where new jack swing left off by developing his own mix of soul, funk, hip-hop, and gospel. Fourteen of Kelly's studio albums reached in the Top Ten of the Billboard 200, a count that includes the RIAA-certified multi-platinum sets 12 Play (1993), R. (1998), and TP-2.com (2000), as well as Chocolate Factory (2003) and Happy People/U Saved Me (2004). Among Kelly's Top Ten pop singles are the Hot 100-topping \"Bump N' Grind,\" the Grammy-winning \"I Believe I Can Fly,\" and the remixes of \"Step in the Name of Love\" and \"Ignition.\" He was also behind Top Ten hits by the likes of Aaliyah and Michael Jackson. Kelly was arrested on federal sex crime charges in 2019, and was convicted two years later on nine counts of sex trafficking and racketeering. He received a 30-year prison sentence in 2022.\r\nBorn Robert Sylvester Kelly on January 8, 1967, in Chicago, R. Kelly grew up singing in the Baptist church choir in which his mother sang lead. After he won a high school talent show, Kelly decided to concentrate on music. He dropped out of school and formed MGM (Musically Gifted Men), a vocal group that in 1989 won the grand prize on the syndicated talent competition Big Break. MGM released the single \"Why You Wanna Play Me\" in 1990, but Kelly disbanded the group within a year and teamed with Public Announcement. R. Kelly and Public Announcement released their debut album, Born into the '90s, in 1992. The singles \"Honey Love\" and \"Slow Dance (Hey Mr. DJ)\" were number one R\\&B/hip-hop hits, while \"Dedicated\" was the album's biggest pop hit, a Top 40 single.\r\nKelly went solo in 1993 with 12 Play, an album that contained the number one pop hit \"Bump N' Grind,\" reached number two on the Billboard 200, and eventually went platinum six times over. 12 Play was followed within six months by Age Ain't Nothing But a Number, the Kelly-produced 1994 debut from Aaliyah. Kelly and Aaliyah wed in secret that August. Aaliyah's parents sought an annulment based on their daughter's age (the marriage certificate stated she was 18, three years older than her actual age), which was granted in February 1995. Later that year, Michael Jackson released \"You Are Not Alone,\" a ballad Kelly wrote and co-produced. It became Jackson's last number one hit and earned Kelly his first Grammy nominations. Kelly's eponymous second album was also out that year. R. Kelly topped the Billboard 200, spawned a trio of Top Ten singles, and went quintuple platinum. Between full-lengths, he further consolidated his crossover success with soundtrack work. \"I Believe I Can Fly,\" a gospel-inspired ballad for the 1996 film Space Jam, peaked at number two on the Hot 100, and won Grammy Awards for Best R\\&B Song, Best Male R\\&B Vocal Performance, and Best Song Written Specifically for a Motion Picture or for Television. The Batman & Robin soundtrack single \"Gotham City\" took Kelly back to the Top Ten in 1997.\r\nReleased in 1998, the double-disc R. entered the Billboard 200 at number two and became Kelly's highest-certified album, platinum eight times over (based on the RIAA counting each shipped copy as two units). Its first single, the Celine Dion duet \"I'm Your Angel,\" topped the Hot 100. Kelly returned in 2000 with the chart-topping TP-2.com, the biggest single of which was the number six pop hit \"Fiesta Remix],\" featuring \\[Jay-Z and Boo & Gotti. Kelly and Jay-Z then paired up for the 2002 album The Best of Both Worlds. Weeks before the record's release, The Chicago Sun-Times reported that it had received a videotape showing Kelly having sex with a 14-year-old girl. After the story broke, reports surfaced that Kelly had settled a civil suit (four years earlier) involving a sexual relationship with a then-underage girl, and that he was in the process of settling another suit making similar allegations. He subsequently settled the latter suit and faced numerous additional suits. That June, Kelly was charged with 21 counts of child pornography and related offenses. He pleaded not guilty and responded with the single \"Heaven, I Need a Hug.\" \"Ignition \\[Remix]\" followed before the end of the year and narrowly missed the top of the Hot 100.\r\nDuring 2003 and 2004, Kelly released the number one album Chocolate Factory and the number two double-disc Happy People/U Saved Me. \"Ignition Remix]\" led the former, which yielded a second Top Ten hit with \"Step in the Name of Love \\[Remix].\" \\[Kelly and Jay-Z also released their second album as a duo, Unfinished Business, which trumped their first one together by entering the Billboard 200 at the top. TP.3 Reloaded and Double Up, issued respectively in 2005 and 2007, lengthened Kelly's run of number one full-lengths; the first of these two albums included the first five (of 33) chapters in Kelly's \"Trapped in the Closet\" series. Kelly was acquitted in 2008 of the child pornography charges he faced six years earlier. He closed out the decade the next year with the number four Billboard 200 entry Untitled, his ninth album.\r\nKelly entered the 2010s with Epic, a descriptively titled compilation that combined previously released material with new recordings such as \"Sign of a Victory,\" written for the opening ceremony of the 2010 FIFA World Cup. A couple months after that, Kelly offered his tenth proper album, Love Letter. He underwent emergency throat surgery in 2011 and the next year published a memoir, The Soulacoaster: The Diary of Me (written with David Ritz), as well as another album, Write Me Back. Kelly's streak of Top Ten albums was extended to 14 with Black Panties, issued in 2013, and ended when The Buffet peaked at number 16 in 2015. His first holiday release, 12 Nights of Christmas, followed in 2016.\r\nIn 2017, Jim DeRogatis, the journalist who broke the R. Kelly sex abuse story published 15 years earlier by The Chicago Sun-Times, reported for BuzzFeed News that three families accused Kelly of keeping their daughters hostage in a cult. Over the next two years, these accusations expanded through reports at the BBC and in The Washington Post, and culminated in the Lifetime documentary series Surviving R. Kelly. A month after the January 2019 airing of Surviving R. Kelly, Kelly was charged with ten counts of aggravated criminal sexual abuse. He was indicted on 18 counts that July, and went to trial in August facing nine counts, including kidnapping, sexual exploitation of a child, sex trafficking, racketeering, and bribery. A federal jury found Kelly guilty on all nine counts. In June 2022, he was sentenced to 30 years in prison. ~ TiVo Staff",
+                "index": 1,
+                "viewCount": 29,
+                "skipCount": 2,
+                "lastViewedAt": 1765275555,
+                "thumb": "/library/metadata/13261/thumb/1793761359",
+                "art": "/library/metadata/13261/art/1793761359",
+                "addedAt": 1756055947,
+                "updatedAt": 1793761359,
+                "Image": [
+                    {
+                        "alt": "R. Kelly",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/13261/thumb/1793761359"
+                    },
+                    {
+                        "alt": "R. Kelly",
+                        "type": "background",
+                        "url": "/library/metadata/13261/art/1793761359"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "1c1c1c",
+                    "topRight": "3a3b3a",
+                    "bottomRight": "141314",
+                    "bottomLeft": "0b0b0b"
+                },
+                "Genre": [
+                    {
+                        "tag": "R&B"
+                    }
+                ],
+                "Country": [
+                    {
+                        "tag": "United States of America"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "12905",
+                "key": "/library/metadata/12905/children",
+                "guid": "plex://artist/6855a55ab60f3e46012891be",
+                "type": "artist",
+                "title": "KPop Demon Hunters Cast",
+                "summary": "The KPop Demon Hunters Cast includes the main girl group trio HUNTR/X, the boy band antagonists Saja Boys, and the colorful cast of supporting characters of the hit Netflix film KPop Demon Hunters. HUNTR/X members include leader Rumi (played by Arden Cho with Ejae providing vocal talents), Mira (May Hong/Audrey Nuna), and rapper/maknae Zoey (Ji-young Yoo/Rei Ami). Meanwhile, the Saja Boys feature Jinu (Ahn Hyo-seop/Andrew Choi), Romance Saja (Joel Kim Booster/Samuil Lee), Mystery Saja (Alan Lee/Kevin Woo), Baby Saja (Danny Chung), and the one who never skips a core workout, Abby Saja (SungWon Cho/Neckwav). Yunjin Kim, Lea Salonga, Daniel Dae Kim, Ken Jeong, and Lee Byung-hun are also featured. ~ Neil Z. Yeung",
+                "index": 1,
+                "viewCount": 27,
+                "skipCount": 6,
+                "lastViewedAt": 1760951104,
+                "addedAt": 1755261723,
+                "updatedAt": 1793761255,
+                "Genre": [
+                    {
+                        "tag": "Pop/Rock"
+                    },
+                    {
+                        "tag": "Stage & Screen"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "10651",
+                "key": "/library/metadata/10651/children",
+                "guid": "plex://artist/5d07bbfd403c6402904a63cf",
+                "type": "artist",
+                "title": "Luis Miguel",
+                "summary": "Mexican performer Luis Miguel is an international star who is loved for his well-produced albums and strong live performances. Since 1990, he has been one of the most popular performers in Latin America; beloved enough to be referred to as \"El Sol de M\u00e9xico\" (\"The sun of Mexico\"). In the United States, he was the first Latino artist to have two Spanish-language albums, Romance and Segundo Romance, go platinum. The latter release won him one of his five Grammys; it also earned a total of 34 platinum records throughout South and Central America. Miguel's international stardom was heavily recognized in 2000, when he took home two awards -- for Male Pop Vocal Performance and Best Pop Album -- at the first annual Latin Grammy Awards. Another accolade came in 2003, when he was nominated in the Favorite Latin Artist category of the American Music Awards. Other highlights throughout his discography include Amarte Es un Placer (1999), the tour for which broke his previous record for the highest-grossing Latin artist tour; M\u00e9xico en la Piel (2004), which sold three million copies worldwide; Complices (2008), an overdue collaboration with Manuel Alejandro that peaked at number three on the Top 200; and a self-titled album (2010) that marked his 40th birthday. The latter peaked at 45 on the Top 200, but topped the Latin Albums and Airplay charts. That same year, the Latino Awards in New York City named him \"Artist of the Century.\" His supporting tour in 2011 and 2012 was named one of the top three \"Hot Tours\" by Billboard and ranked at number five of the highest-grossing tours of 2011 in North America. He was also noted for the accomplishing the feat of most accumulated chart hits on the Hot Latin Songs chart during its quarter-century history. After that tour, Miguel laid low for more than five years. While he still played live internationally on occasion, he did not release another recording until November 2017's iM\u00e9xico por Siempre!, his 20th studio album. It was his second -- after 2004's Mexico en la Piel -- to be comprised strictly of ranchera and mariachi music. ~ Sandra Brennan",
+                "index": 1,
+                "viewCount": 23,
+                "skipCount": 1,
+                "lastViewedAt": 1765375612,
+                "thumb": "/library/metadata/10651/thumb/1792892799",
+                "art": "/library/metadata/10651/art/1792892799",
+                "addedAt": 1735070142,
+                "updatedAt": 1792892799,
+                "Image": [
+                    {
+                        "alt": "Luis Miguel",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/10651/thumb/1792892799"
+                    },
+                    {
+                        "alt": "Luis Miguel",
+                        "type": "background",
+                        "url": "/library/metadata/10651/art/1792892799"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "022869",
+                    "topRight": "173560",
+                    "bottomRight": "163b66",
+                    "bottomLeft": "2053a9"
+                },
+                "Genre": [
+                    {
+                        "tag": "Latin"
+                    },
+                    {
+                        "tag": "Pop/Rock"
+                    }
+                ],
+                "Country": [
+                    {
+                        "tag": "Mexico"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "1985",
+                "key": "/library/metadata/1985/children",
+                "guid": "plex://artist/5d07bbfd403c6402904a6478",
+                "type": "artist",
+                "title": "Whitesnake",
+                "summary": "An English hard rock institution founded by former Deep Purple vocalist David Coverdale, Whitesnake emerged in the late 1970s with a style steeped in the driving British blues-rock of bands like Thin Lizzy, Led Zeppelin, and of course, Deep Purple. After recalibrating their sound to better adapt to the burgeoning '80s hair and pop-metal scene, they found commercial success with 1984's Slide It In and then cannonballed into the mainstream in 1987 with the release of their multi-platinum-selling eponymous seventh effort, which spawned the power ballad \"Is This Love\" and the massive crossover number one hit \"Here I Go Again.\" Whitesnake weathered the onslaught of grunge and alternative rock for as long as they could but eventually ceased operations in the early '90s. A one-off studio album, Restless Heart, appeared in 1997, but the group didn't officially re-form until 2002. Since then, Coverdale and company have released a string of well-received studio albums, including 2008's Good to Be Bad and 2011's Forevermore; the former hit number seven on the U.K. Albums Chart. In 2019, they celebrated their Deep Purple roots with the covers-based The Purple Album and again cracked the U.K. Top Ten with 2019's Flesh & Blood. They also released a trilogy of retrospective anthologies, 2020's Love Songs, 2020's The Rock Album, and 2021's The Blues Album, detailing their legacy at the nexus of commercial hard rock, pop, and heavy metal.\r\nYorkshire native David Coverdale honed his powerful vocals in local groups in the late '60s and early '70s, so when he saw that Deep Purple was looking for a replacement for the recently departed Ian Gillian, he jumped at the chance to audition. He officially joined the band in 1973 and made his first studio appearance on the group's gold-selling 1974 effort Burn. He stayed on for two more albums, Stormbringer (1974) and Come Taste the Band (1975), the latter of which marked the beginning of an eight-year hiatus for the group and the dawn of a new era for Coverdale.\r\nIn 1977, he released his debut solo effort, White Snake, with Northwinds arriving the following year. Both LPs featured a core backing group consisting of Mick Moody (guitar), Bernie Marsden (guitar), Neil Murray (bass), and Dave Dowle (drums) operating under the moniker The White Snake Band, which Coverdale officially shortened to Whitesnake for the 1978 EP Snakebite. The EP featured a brooding cover version of Bobby \"Blue\" Bland's \"Ain't No Love in the Heart of the City,\" which became the newly minted group's first hit. Continuing in the blues-rock style of its predecessor, the full-length Trouble arrived later that year and saw Coverdale reunite with former Deep Purple bandmate keyboardist Jon Lord. 1979's Lovehunter courted controversy with its lurid cover art created by fantasy artist Chris Achilleos, but still managed to reach the number 29 slot on the U.K. Albums Charts. It also marked the end of the road for kitman Dave Dowle, who was replaced by another ex-Deep Purple member, Ian Paice; Paice made his studio debut on 1980's Ready an' Willing. The group's most successful effort to date, the LP peaked at number six in the U.K. and entered the U.S. Billboard Hot 100 on the strength of the fiery single \"Fool for Your Loving.\" Fan favorite Come and Get It, released in 1981, brought Whitesnake even closer to the mainstream, securing the number two slot on the U.K. albums charts and finding favor with European audiences as well, but momentum stalled the following year while Coverdale took some personal time off to look after his daughter, who was battling bacterial meningitis.\r\nA new iteration of the group reconvened in 1982 and saw Marsden, Paice, and Murray replaced by guitarist Mel Galley from Trapeze, bassist Colin Hodgkinson, and drummer Cozy Powell, all of whom appeared on that year's Saints & Sinners.. The album spawned the U.K. hits \"Guilty of Love\" and \"Here I Go Again,\" the latter of which would find new life in 1987 when it was re-recorded for the band's eponymous seventh outing. Whitesnake beefed up their sound for 1984's Slide It In, which featured the hits \"Slow an' Easy\" and \"Love Ain't No Stranger\" and became their fourth Top Ten album in the U.K. It also found favor in the U.S. thanks to a more muscular remix by producer David Geffen and featuring guitarist John Sykes, and would later go double-platinum following the massive success of the group's next LP.\r\nHaving largely ignored the American market in the past, Coverdale elected to relocate to the States, where he assembled a new version of the group that featured Sykes on both rhythm and lead guitars, Murray, drummer Aynsley Dunbar, and keyboardist Don Airey from the Ozzy Osbourne band and Rainbow. Applying ample amounts of studio sheen, the band emerged from the studio in 1987 with the career-defining Whitesnake, a commercial juggernaut that struck a balance between powerful rockers (\"Here I Go Again,\" \"Still of the Night\") and sultry power ballads (\"Is This Love\"). The LP was certified eight-times-platinum in the U.S., with the singles and their accompanying videos becoming near-ubiquitous by the end of the year; they starred actress Tawny Kitaen (who was briefly married to Coverdale) and featured guitarists Vivian Campbell and Adrian Vandenberg miming Sykes' guitar parts; the latter, along with the rest of the band, had been fired prior to filming. Now arena headliners, Whitesnake headed into 1988 with a full head of steam, but creative differences led to the departure of Vivian Campbell and a serious wrist injury forced Adrian Vandenberg to step back for a time, leaving Coverdale to once again assemble a new team. He managed to enlist Frank Zappa and David Lee Roth guitar phenom Steve Vai, who along with a rehabilitated Vandenberg, made for a formidable six-string duo. Bolstered by the addition of bassist Rudy Sarzo (Quiet Riot) and drummer Tommy Aldridge (Ozzy Osbourne), the group released Slip of the Tongue in 1989, which reached platinum status and included the hits \"The Deeper the Love\" and a new version of \"Fool for Your Loving.\" Upon completing the tour in support of the album, Coverdale announced that Whitesnake had run its course, and that he would be taking a break from music. During this time, Vandenberg, Sarzo, and Aldridge formed a new group, Manic Eden, while Coverdale began working with former Led Zeppelin guitarist Jimmy Page, resulting in the 1993 release Coverdale-Page.\r\nA new Whitesnake lineup emerged in 1994 to tour in support of a recently issued Greatest Hits LP, and in 1997 Coverdale teamed up with Vandenberg for a solo effort, but the record company persuaded the pair to release the bluesy, R&B-based Restless Heart under the Whitesnake moniker. While on tour, Coverdale and Vandenberg performed an intimate acoustic show in Japan that was later released as Starkers in Tokyo, but by the end of 1997, Coverdale had once again put the band into hibernation, where it would stay for the next five years.\r\nWhitesnake re-formed in 2003 as a touring entity to celebrate their 25th anniversary with a lineup consisting of Coverdale, guitarists Doug Aldrich (Dio) and Reb Beach (Winger), bass player Marco Mendoza, drummer Tommy Aldridge, and keyboard player Timothy Drury. In 2006 the band inked a deal with Steamhammer/SPV Records and released a double-live LP, Live: In the Shadow of the Blues, with an all-new studio album Good to be Bad, arriving two years later, which swapped out Mendoza for bassist Uriah Duffy and Aldridge for drummer Chris Frazier. Experiencing voice issues resulting from severe vocal-fold edema and a left vocal-fold vascular lesion, Coverdale spent the next few years recuperating but returned in 2011 to helm the band's well-received 11th studio effort Forevermore, which was released via Frontiers. 2015's The Purple Album saw the band re-record a set of Coverdale-era Deep Purple songs. Digging deep into their recorded work, Whitesnake issued Unzipped in 2018, which collected rare and unreleased acoustic performances recorded over two decades. It was followed in early 2019 by the band's 13th long-player, Flesh & Blood, which hit number seven on the U.K. albums chart and cracked the Billboard 200. They also released a trilogy of themed retrospective anthologies comprising 2020's Love Songs, 2020's The Rock Album, and 2021's The Blues Album. ~ James Christopher Monger",
+                "index": 1,
+                "viewCount": 20,
+                "skipCount": 2,
+                "lastViewedAt": 1770750113,
+                "thumb": "/library/metadata/1985/thumb/1793760957",
+                "art": "/library/metadata/1985/art/1793760957",
+                "addedAt": 1486098994,
+                "updatedAt": 1793760957,
+                "Image": [
+                    {
+                        "alt": "Whitesnake",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/1985/thumb/1793760957"
+                    },
+                    {
+                        "alt": "Whitesnake",
+                        "type": "background",
+                        "url": "/library/metadata/1985/art/1793760957"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "113240",
+                    "topRight": "0d020e",
+                    "bottomRight": "395c9c",
+                    "bottomLeft": "70312b"
+                },
+                "Genre": [
+                    {
+                        "tag": "Pop/Rock"
+                    }
+                ],
+                "Country": [
+                    {
+                        "tag": "United Kingdom"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "13316",
+                "key": "/library/metadata/13316/children",
+                "guid": "plex://artist/5d07bc3e403c6402904db169",
+                "type": "artist",
+                "title": "Charlie Wilson",
+                "summary": "The powerful lead singer for funk legends the Gap Band, Charlie Wilson fronted 15 Top Ten R&B singles, four of which -- \"Burn Rubber (Why You Wanna Hurt Me),\" \"Early in the Morning,\" \"Outstanding,\" and \"All of My Love\" -- went to number one. Active for over 40 years, the Tulsa, Oklahoma-based Gap Band were most successful during the late '70s and early '80s. Four of their albums from this period went either gold or platinum in the U.S. The impact of Wilson and his group was lasting, exemplified by Guy's faithful cover of \"Yearning for Your Love\" and Mark Ronson and Bruno Mars' \"Uptown Funk,\" the latter of which credited the Gap Band as co-writers. Additionally, they were a popular source for rap and R\\&B producers, as heard in Nas' \"Life's a Bitch,\" Soul for Real's \"Every Little Thing I Do,\" and Ashanti's \"Happy,\" among dozens of other tracks.\r\nAs a solo artist, Wilson recorded sporadically while the Gap Band were still together. After You Turn My Life Around (1992) and the Snoop Dogg-supported Bridging the Gap (2000), Wilson became a major stand-alone concert draw and a staple of urban adult contemporary radio, sustained by a streak of successful Sony-distributed releases that began during the mid-2000s. Although the albums were dominated by affectionate ballads, each one included a funk jam or two. Charlie, Last Name Wilson (2005) was the first of several solo Top Ten R\\&B albums. Follow-up Uncle Charlie (2009) reached number two; the album, as well as \"There Goes My Baby,\" were nominated for Grammy Awards. Just Charlie (2010) landed in the pop Top 20, with \"You Are\" was nominated for two Grammy Awards. Love, Charlie (2013) and Forever Charlie (2015) added to Wilson's pile of Top Ten R\\&B albums and Grammy nominations as he continued to be a major arena-level headliner. In It to Win It (2017) coincided with a tour for which Fantasia and Johnny Gill were the supporting acts. ~ Ed Hogan & Andy Kellman",
+                "index": 1,
+                "viewCount": 13,
+                "skipCount": 1,
+                "lastViewedAt": 1765225588,
+                "thumb": "/library/metadata/13316/thumb/1793761400",
+                "art": "/library/metadata/13316/art/1793761400",
+                "addedAt": 1756055980,
+                "updatedAt": 1793761400,
+                "Image": [
+                    {
+                        "alt": "Charlie Wilson",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/13316/thumb/1793761400"
+                    },
+                    {
+                        "alt": "Charlie Wilson",
+                        "type": "background",
+                        "url": "/library/metadata/13316/art/1793761400"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "412710",
+                    "topRight": "43270f",
+                    "bottomRight": "211103",
+                    "bottomLeft": "923f45"
+                },
+                "Genre": [
+                    {
+                        "tag": "R&B"
+                    }
+                ],
+                "Country": [
+                    {
+                        "tag": "United States of America"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "12880",
+                "key": "/library/metadata/12880/children",
+                "guid": "plex://artist/69baf9f38f516e88ce83a260",
+                "type": "artist",
+                "title": "Martox",
+                "summary": "",
+                "index": 1,
+                "viewCount": 10,
+                "lastViewedAt": 1760951982,
+                "thumb": "/library/metadata/12880/thumb/1792205567",
+                "addedAt": 1755258633,
+                "updatedAt": 1792205567,
+                "Image": [
+                    {
+                        "alt": "Martox",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/12880/thumb/1792205567"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "2e2d2f",
+                    "topRight": "424143",
+                    "bottomRight": "2f2e2f",
+                    "bottomLeft": "3f3e3f"
+                },
+                "Country": [
+                    {
+                        "tag": "Dominican Republic"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "12919",
+                "key": "/library/metadata/12919/children",
+                "guid": "plex://artist/5d07bc16403c6402904b8e52",
+                "type": "artist",
+                "title": "Maroon 5",
+                "summary": "With their polished blend of dance-rock and neo-soul, Maroon 5 and frontman Adam Levine navigate shifting trends in music and fashion to be one of the biggest pop bands of their generation. They took the long way to the top, evolving from the straight-ahead '90s rock band Kara's Flowers into the sleek, soulful Maroon 5 with 2002's Songs About Jane, an album that languished for two years until \"This Love\" climbed to number five on Billboard's Hot 100 in 2004. From that point forward, the group was a fixture at the top of the charts, their popularity receiving a considerable and enduring boost when Levine was cast as a judge on NBC's televised talent competition The Voice in 2011. That year, their Christina Aguilera duet \"Moves Like Jagger\" gave Maroon 5 their second number one -- \"Makes Me Wonder\" went to the top in 2007 -- and kicked off a string of Top Ten hits highlighted by the number ones \"One More Night\" and \"Girls Like You,\" a run that helped secure the band a headlining Super Bowl gig in 2019. \"Girls Like You\" featured an appearance by Cardi B, a sign of how Maroon 5 kept current by embracing modern R&B and hip-hop. The band followed this blueprint by enlisting Megan Thee Stallion for \"Beautiful Mistakes,\" a lead single from 2021's Jordi, as well as the 2021 Bantu remix of \"One Light,\" and the 2023 single \"Middle Ground.\" In 2025, they joined forces with BlackPink's LISA for \"Priceless,\" heralding their eighth album, Love Is Like. A non-album single, \"Heroine,\" appeared a year later.\r\nPrior to Maroon 5, bandmates Adam Levine (vocals/guitar), Jesse Carmichael (keyboards), Mickey Madden (bass), and Ryan Dusick (drums) had spent the latter half of the '90s playing in Kara's Flowers, even releasing a debut album for Reprise Records while still attending high school. The record tanked, however, and Kara's Flowers found themselves dropped from Reprise's roster. After briefly attending college, the bandmates regrouped as Maroon 5, adding former Square guitarist James Valentine to the lineup and embracing a more R\\&B-influenced sound. Several years later, the quintet had officially risen to the forefront of pop music with Songs About Jane and It Won't Be Soon Before Long, both of which went multi-platinum.\r\nSongs About Jane propelled the band into the mainstream, but the album was not an immediate hit. Octone Records had signed the newly christened Maroon 5 in 2001, and the debut album Jane received a lukewarm response upon its release in June 2002. \"Harder to Breathe\" became a radio staple 17 months later and was soon followed by the omnipresent \"This Love,\" whose steamy video (featuring frontman Levine and a barely clothed girlfriend) wooed the TV-watching crowds at MTV. Songs About Jane finally entered the Billboard Top Ten in August 2004, more than two years after the album's release, and follow-up singles like \"She Will Be Loved\" and \"Sunday Morning\" helped the album move over 2.7 million copies by year's end.\r\nMaroon 5 toured exhaustively in support of Jane's slow-burning success, issuing two stopgap recordings -- 2004's 1.22.03.Acoustic and 2005's Live Friday the 13th -- while traveling the world alongside the likes of the Rolling Stones and John Mayer. Their schedule was especially trying on percussionist Dusick, who sustained wrist and shoulder injuries and was often unable to play. By fall 2006, Dusick had been officially replaced by Matt Flynn (the former drummer for Gavin DeGraw), and the revised band released its sophomore effort in May 2007. It Won't Be Soon Before Long proved to be less popular than its predecessor (which had sold more than four million copies in the U.S. alone), but it still enjoyed double-platinum certification while spinning off the chart-topping single \"Makes Me Wonder.\" Maroon 5 had cemented their status as pop/rock heavyweights, and they now had the connections to prove it. Released in late 2008, Call and Response: The Remix Album reinterpreted the band's catalog with remixes by influential producers like Mary J. Blige, Mark Ronson, and Pharrell Williams.\r\nBetween 2008 and 2010, the band worked with a different producer -- veteran rock/country architect Robert John \"Mutt\" Lange -- on a third studio album, Hands All Over, which was released in September 2010. Although it was kept from the top of the album charts, it went platinum. Also, the following year, it received a big boost when Levine began appearing as a judge on the NBC reality television talent competition The Voice. That same year, Hands All Over was re-released with the single \"Moves Like Jagger,\" featuring Levine's The Voice co-judge Christina Aguilera; the single promptly hit the top of the charts. In 2012, Carmichael revealed that he was taking time off from performing with Maroon 5 and would be replaced by touring keyboardist PJ Morton.\r\nIn April 2012, the band teased the release of its fourth studio album with \"Payphone,\" a single featuring Wiz Khalifa that hit number two. The resulting album, Overexposed, also reached number two, featuring production from a bevy of name producers including Ryan Tedder, Max Martin, Benny Blanco, and more. A second single from the album, the reggae-tinged \"One More Night,\" topped the charts not long after its release in June, and stayed at the top long enough to become the band's most successful showing to date. Two further singles also reached the Top Ten, \"Daylight\" and \"Love Somebody.\"\r\nDuring 2013, Levine continued to appear on The Voice, and also made appearances in the television drama American Horror Story, as well as the music-based dramatic film Begin Again. The band also hit the studio to record songs for a fifth studio album, aptly titled V, which saw keyboardist Jesse Carmichael return to the fold after a brief hiatus. Released in September 2014, V debuted at number one on the Billboard 200 chart and produced several Top Ten singles including \"Maps,\" \"Animals,\" and \"Sugar.\" Two more singles followed in 2015 with \"This Summer's Gonna Hurt Like a Motherf\\*\\*\\*\\*\\*\" and \"Feelings.\" Also in 2015, Maroon 5 released their first hits collection, The Singles.\r\nThe single \"Don't Wanna Know,\" featuring rapper Kendrick Lamar, appeared in 2016 and peaked at number nine on the Billboard Hot 100 chart. It was later revealed to be the first single from their forthcoming sixth LP. A second collaborative single, \"Cold,\" featuring Future, was released in early 2017, with \"What Lovers Do\" appearing before the November release of Red Pill Blues. A reference to the choice of taking either red or blue pills first presented in the 1999 sci-fi film The Matrix, Red Pill Blues also featured guest appearances by Julia Michaels, SZA, ASAP Rocky, and LunchMoney Lewis. It peaked at number two on the Billboard 200. In 2018, the band issued a remix of the album track \"Girls You Like,\" featuring an appearance by Cardi B, which wound up being their first single to reach number one on the Billboard charts since 2012's \"One More Night.\"\r\nOn February 3, 2019, Maroon 5 headlined the Super Bowl LIII halftime show in Atlanta, Georgia, supported by rappers Big Boi and Travis Scott. That September, they released \"Memories\" as the lead-single off their seventh studio-album, Jordi. Both the song and the album title were dedicated to the band's late manager, Jordan Feldstein who died in December 2017 from pulmonary embolism. In 2020, bassist Mickey Madden announced he was retiring from the group following an arrest for domestic violence allegations. The band carried on with the topical single \"Nobody's Love,\" which was partly inspired by the COVID-19 pandemic and racial protests following the murder of George Floyd. They also teamed up with Megan Thee Stallion for the 2021 single \"Beautiful Mistakes.\" All of this led up to the release of Jordi, which arrived in June 2021, peaking at number 8 on the Billboard 200. A fourth single, \"Lost,\" appeared soon after, charting at 27 on the Pop 100. More tracks followed, including a 2022 remix of \"One Light\" by Bantu, featuring Yung Bleu and Latto, and 2023's \"Middle Ground,\" which found the band working with producers Andrew Watt, Jon Bellion, and Pete Nappi.\r\n\"Priceless,\" a collaboration with BlackPink's LISA, arrived in May 2025 as the first song off the band's eighth full-length album. Released that August, Love Is Like featured production contributions from Levine and bassist Sam Farrar, along with Federico Vindver, JKash, and Noah Passovoy. The album spawned more singles, including \"All Night,\" \"California,\" and the title track, featuring Lil Wayne. Produced by John Ryan, the funky \"Heroine\" was released in May 2026 as a stand alone single.~ Andrew Leahey",
+                "index": 1,
+                "viewCount": 9,
+                "skipCount": 1,
+                "lastViewedAt": 1758628374,
+                "thumb": "/library/metadata/12919/thumb/1793761258",
+                "art": "/library/metadata/12919/art/1793761258",
+                "addedAt": 1755261727,
+                "updatedAt": 1793761258,
+                "Image": [
+                    {
+                        "alt": "Maroon 5",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/12919/thumb/1793761258"
+                    },
+                    {
+                        "alt": "Maroon 5",
+                        "type": "background",
+                        "url": "/library/metadata/12919/art/1793761258"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "4c1c20",
+                    "topRight": "904339",
+                    "bottomRight": "1d1512",
+                    "bottomLeft": "14100d"
+                },
+                "Genre": [
+                    {
+                        "tag": "Pop/Rock"
+                    }
+                ],
+                "Country": [
+                    {
+                        "tag": "United States of America"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "13368",
+                "key": "/library/metadata/13368/children",
+                "guid": "plex://artist/5d07bbfc403c6402904a60e5",
+                "type": "artist",
+                "title": "Joe",
+                "summary": "Joe is an accomplished vocalist of smooth and sultry R&B productions with occasional hip-hop beats, and his extensive background in gospel music has allowed him to produce his albums as well as sing on them. A native of Georgia, Joe later moved to Opelika, Alabama; since he was the son of two preachers, he spent much time in church singing, playing guitar, and even directing the choir. Influenced early on by gospel stars like the Winans, Commissioned, and Vanessa Bell Armstrong, Joe grew to love soul legends Stevie Wonder and Marvin Gaye plus contemporary stars Bobby Brown and Keith Sweat.\r\nJoe graduated from high school and continued to sing and write music while working at occasional temporary jobs. Finally, he traveled to New Jersey, hoping to make connections in the music industry. While working at a gospel record store and continuing his music education through a local church, he met producer Vincent Herbert and recorded a three-song demo tape. He signed to Polygram and in 1993 released his album debut, Everything. Joe also appeared on the soundtrack to Don't Be a Menace to South Central While You're Drinking Your Juice in the Hood, and moved to Jive/RCA for his second album, 1997's All That I Am. The single \"Don't Wanna Be a Player\" hit the Top 40, thanks to its exposure on the soundtrack of Booty Call. While All That I Am went platinum, Joe remixed a duet by Tina Turner and Barry White, \"Never in Your Dreams\"; he also produced and wrote for the debut albums of Ideal and Deja Groove.\r\nIn 1999, Joe appeared on Mariah Carey's \"Thank God I Found You\" single (from Rainbow) and caught yet another break from a soundtrack appearance, this time with \"I Wanna Know\" from The Wood. Released as a single in the fall, \"I Wanna Know\" languished in the lower reaches of the charts until suddenly catching fire in early 2000; the single reached the R\\&B Top Five in March, setting the stage for Joe's next album, the multi-platinum My Name Is Joe. Despite never achieving that level of sales again, his five albums through the remainder of the decade, from Better Days through Signature, were solid. From a chart perspective, they fared well. Each one reached the Top Ten of Billboard's R\\&B chart.\r\nDuring the early 2010s, Joe continued to release relatable, mature R\\&B albums. The Good, the Bad, the Sexy (2011) featured four productions from Brandon \"B.A.M.\" Alexander. Fantasia and Too Short made guest appearances on Doubleback: Evolution of R\\&B (2013), on which Joe and Derek \"DOA\" Allen split up much of the production work, while Stargate contributed to \"Compromise.\" Bridges (2014) featured Kelly Rowland on \"Love and Sex, Pt. 2.\" His 12th proper album, #MyNameIsJoeThomas (2016) was preceded by four disparate singles, including \"Happy Hour,\" featuring Gucci Mane, and \"Our Anthem,\" a retro-soul belter with an Otis Redding interpolation. ~ John Bush & Andy Kellman",
+                "index": 1,
+                "viewCount": 8,
+                "lastViewedAt": 1765274999,
+                "thumb": "/library/metadata/13368/thumb/1793761453",
+                "art": "/library/metadata/13368/art/1793761453",
+                "addedAt": 1756056004,
+                "updatedAt": 1793761453,
+                "Image": [
+                    {
+                        "alt": "Joe",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/13368/thumb/1793761453"
+                    },
+                    {
+                        "alt": "Joe",
+                        "type": "background",
+                        "url": "/library/metadata/13368/art/1793761453"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "4a1e19",
+                    "topRight": "892425",
+                    "bottomRight": "761c19",
+                    "bottomLeft": "ac1922"
+                },
+                "Genre": [
+                    {
+                        "tag": "R&B"
+                    }
+                ],
+                "Country": [
+                    {
+                        "tag": "United States of America"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "2009",
+                "key": "/library/metadata/2009/children",
+                "guid": "plex://artist/5d07bc59403c6402904f1f85",
+                "type": "artist",
+                "title": "Keiichi Okabe",
+                "summary": "Keiichi Okabe (\u5ca1\u90e8 \u5553\u4e00, Okabe Keiichi; born May 26, 1969) is a Japanese composer and arranger, known for his work on the \"Tekken\" and \"Drakengard\" video game series. He began his career at Namco in 1994, primarily composing music for arcade games. Okabe has also composed for anime series, including \"Working!!\" and \"Yuki Yuna is a Hero\", and has arranged tracks for J-pop artists. In 2004, he founded the music production studio Monaca, which produces music for a variety of media. Read more on Last.fm. User-contributed text is available under the Creative Commons By-SA License; additional terms may apply.",
+                "index": 1,
+                "viewCount": 8,
+                "skipCount": 7,
+                "lastViewedAt": 1771863632,
+                "thumb": "/library/metadata/2009/thumb/1792892476",
+                "addedAt": 1588088678,
+                "updatedAt": 1792892476,
+                "Image": [
+                    {
+                        "alt": "Keiichi Okabe",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/2009/thumb/1792892476"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "2d2d36",
+                    "topRight": "464e58",
+                    "bottomRight": "39443e",
+                    "bottomLeft": "434e49"
+                },
+                "Genre": [
+                    {
+                        "tag": "Stage & Screen"
+                    }
+                ],
+                "Country": [
+                    {
+                        "tag": "Japan"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "12868",
+                "key": "/library/metadata/12868/children",
+                "guid": "plex://artist/5d07bc08403c6402904ae98c",
+                "type": "artist",
+                "title": "Los Amigos Invisibles",
+                "summary": "A performance-oriented Latin dance band from Venezuela heavily indebted to funk and disco (with a dash of acid jazz), los Amigos Invisibles made a big splash in their homeland in 1995 with their debut album, A Typical and Autoctonal Venezuelan Dance Band, which featured odd Japanese anim\u00e9-style artwork. Bandmembers Julio Brice\u00f1o (vocals), Jos\u00e9 Luis Pardo (guitar, songwriting), Armando Figueredo (keyboards), Mauricio Arcas (raps), Jos\u00e9 Rafael Torres (bass), and Juan Manuel Roura (drums) supported their growing reputation with a series of underground dance parties at the mostly deserted clubs of Caracas. However, financial difficulties led the group to move to New York in 1997. They signed with David Byrne's Luaka Bop imprint and released their American debut, The New Sound of the Venezuelan Gozadera, in 1998. Arepa 3000: A Venezuelan Journey Into Space followed in 2000, The Venezuelan Zinga Son, Vol. 1 in 2004, and Superpop Venezuela in 2006. In 2008, the digital-only En Una Noche Tan Linda Como Esta appeared on  Mercury before the band signed to the emerging Latin music label Nacional. They began their tenure there with 2009's funky Commercial, followed by Live in Soho. This was followed by the wildly experimental Not So Commercial (though it proved to be a hit) in 2011. After a period of seemignly endless touring and global festival appeareances, Los Amigos Invisibles headed back into the studio in 2012; they emerged with Repeat After Me in the spring of 2013.~ Steve Huey",
+                "index": 1,
+                "viewCount": 8,
+                "lastViewedAt": 1760952669,
+                "thumb": "/library/metadata/12868/thumb/1787884605",
+                "art": "/library/metadata/12868/art/1787884605",
+                "addedAt": 1755258630,
+                "updatedAt": 1787884605,
+                "Image": [
+                    {
+                        "alt": "Los Amigos Invisibles",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/12868/thumb/1787884605"
+                    },
+                    {
+                        "alt": "Los Amigos Invisibles",
+                        "type": "background",
+                        "url": "/library/metadata/12868/art/1787884605"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "3f2810",
+                    "topRight": "783b29",
+                    "bottomRight": "282625",
+                    "bottomLeft": "704d25"
+                },
+                "Genre": [
+                    {
+                        "tag": "Latin"
+                    }
+                ],
+                "Country": [
+                    {
+                        "tag": "Bolivarian Republic of Venezuela"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "12925",
+                "key": "/library/metadata/12925/children",
+                "guid": "plex://artist/64f20e5c7a3f307a73f0d205",
+                "type": "artist",
+                "title": "ILLIT",
+                "summary": "ILLIT is a South Korean pop group with a bright and energetic sound rooted in dance, contemporary R&B, house, and trap. They issued their chart-topping debut EP, Super Real Me, in March 2024, followed quickly by the I'll Like You EP. Their third EP Bomb arrived in 2025.\r\nFormed by Hybe sublabel Belift Lab via the survival competition show R U Next?, the Seoul-based quintet comprises Yunah, Minju, Moka, Wonhee, and Iroha. ILLIT released their debut single, \"Magnetic,\" in early 2024 and quickly ascended the international pop charts, amassing millions of streams and reaching number one on Billboard\u2019s Hong Kong Songs, Singapore Songs, South Korean Songs, and Taiwan Songs charts. The track appeared on the group's first EP, Super Real Me, which arrived in March 2024. That October, they again reached the Top Five of the Circle Album charts with the I'll Like You EP, featuring the single \"Cherish (My Love).\" The single \"Almond Chocolate\" appeared in 2025 preceding their third EP, Bomb. The album topped the South Korean Circle chart and cracked the Billboard 200. ~ James Christopher Monger",
+                "index": 1,
+                "viewCount": 7,
+                "lastViewedAt": 1759328065,
+                "thumb": "/library/metadata/12925/thumb/1793761263",
+                "art": "/library/metadata/12925/art/1793761263",
+                "addedAt": 1755261729,
+                "updatedAt": 1793761263,
+                "Image": [
+                    {
+                        "alt": "ILLIT",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/12925/thumb/1793761263"
+                    },
+                    {
+                        "alt": "ILLIT",
+                        "type": "background",
+                        "url": "/library/metadata/12925/art/1793761263"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "023344",
+                    "topRight": "112542",
+                    "bottomRight": "122c45",
+                    "bottomLeft": "132344"
+                },
+                "Genre": [
+                    {
+                        "tag": "Pop/Rock"
+                    },
+                    {
+                        "tag": "Rap"
+                    }
+                ],
+                "Country": [
+                    {
+                        "tag": "Republic of Korea"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "12877",
+                "key": "/library/metadata/12877/children",
+                "guid": "plex://artist/5d07bc0c403c6402904b19e6",
+                "type": "artist",
+                "title": "Juanes",
+                "summary": "Whereas many of his Spanish-language contemporaries undertook English-language crossover campaigns at one point or another in their careers, Colombian singer/songwriter, guitarist, and author Juanes has won global appeal exclusively in his native language and bocame perhaps the biggest, most important popular Latin music artist of the early 21st century. After his debut album, F\u00edjate Bien (2000), won him the Latin Grammy for Best New Artist (the first of more than two dozen including over 20 Latin Grammy Awards and four Grammys), Juanes broke through to global success with his second offering, Un D\u00eda Normal (2002). In the United States alone, the album rode the Billboard Latin chart for two straight years, remaining in the Top Ten for a record-breaking 92 weeks; it also notched six charting singles and six Latin Grammy Awards. When he returned with his third album, Mi Sangre (2004), Juanes again garnered commercial success and critical acclaim. He toured tirelessly, and by 2005 he began topping singles charts in non-Spanish-speaking countries. By the time he returned with his fourth album, La Vida...Es un Ratico (2007), Universal released \"Me Enamora,\" its lead single, to media outlets in 77 countries; it became a number one hit in 14. Each recording since then has expanded his fan base and creative reach. 2017's chart-topping outing Mis Planes Son Amarte was the first complete audiovisual album by a Latin artist, and it took home the Latin Grammy for Best Rock/Pop Album. After hitting number one on the Latin Pop Album chart with 2019's M\u00e1s Futuro Que Pasado, Juanes showcased his influences on the 2021 covers album Origen, and followed it months later with MTV Unplugged. He returned to studio recording in 2023 with the Grammy-winning, chart-topping Vida Cotidiana. Once again fusing rock with cumbia traditions, he delivered JuanesTeban in 2026.\r\nBorn Juan Esteban Aristiz\u00e1bal V\u00e1squez on August 9, 1972, in Carolina del Pr\u00edncipe, Antioquia, Colombia, Juanes began to learn how to play guitar at age seven, taught by his father and older brothers. His passion for the instrument led him to learn traditional Latin sounds such as boleros, tangos, and cumbias as well as Colombian folk music styles like vallenato and guasca. During his upbringing in Colombia, he also became steadily acquainted with the grief endured by his fellow countrymen: His cousin was executed by kidnappers, and a close friend was killed by gunmen. He also lost his father to cancer.\r\nAs a teenager, Juanes and his guitar playing drifted toward heavy metal, influenced greatly by Metallica and other bands of that ilk. This led to his founding of the metal band Ekhymosis, which went on to considerable success, releasing seven albums in ten years (1988-1998) and enjoying a sizable following in Colombia. He eventually chose to depart the band and pursue a solo career. With guitar in hand, he moved to Los Angeles and brought a cassette demo that got passed along to producer Gustavo Santaolalla, an Argentine transplant. Santaolalla heard promise in the demo, contacted Juanes, and ultimately signed him to his record label, Surco.\r\nIn 2000, Juanes and Santaolalla began work on what would become F\u00edjate Bien, and the singer/songwriter/guitarist also partnered with manager Fernan Martinez, a fellow Colombian who had previously stood beside Enrique Iglesias during that artist's rise to international fame. With everything in place for Juanes, Surco, in association with Universal Music Latino, released F\u00edjate Bien on October 17, 2000. The album sold very well in Colombia, where it spent ten weeks at number one, but it was slow to catch on elsewhere, spinning off a few modest hits: the title track, \"Nada,\" and \"Podemos Hacernos Da\u00f1o.\" It was a pleasant surprise, then, when it was announced in July 2001 that Juanes had received a whopping seven Latin Grammy nominations. Such recognition brought a lot of international attention to F\u00edjate Bien, especially once Juanes won three Latin Grammys, including Best New Artist. He also performed at the ceremony.\r\nImmediately following his Grammy wins, Juanes returned to Santaolalla's Surco studio in Los Angeles, bringing with him demos for over 40 new songs that would become the basis of Un D\u00eda Normal. He completed work on the album in February 2002, and the lead single, \"A Dios le Pido,\" was sent to radio stations throughout the U.S. and Latin America in April. The God-addressing song became an anthem in much of Latin America, a sort of prayer for peace throughout that often-troubled part of the world. It went on to top the charts in 12 countries on three continents, and spent 47 consecutive weeks on Billboard's Hot Latin Tracks chart, with a large percentage of those weeks spent firmly lodged in the Top Five. It also spent more than four straight months atop the Colombian chart, breaking a record formerly held by countrymate Shakira.\r\nSurco/Universal unveiled Un D\u00eda Normal in May 2002, and it lived up to the promise of its lead single and its predecessor, becoming perhaps the most successful Latin album released to date. The record was much brighter than F\u00edjate Bien (Juanes himself described Un D\u00eda Normal as the dawn that followed the night of its predecessor), and it spun off numerous hit singles, most notably a duet ballad with Nelly Furtado, \"Fotograf\u00eda,\" which the two would go on to perform at the next Latin Grammy ceremony. Un D\u00eda Normal sold millions of copies worldwide, spending 92 weeks in the Top Ten of Billboard's Top Latin Albums chart. Its accolades are far too many to list, as seemingly the entire world was celebrating Juanes throughout the remainder of 2002 and into the following year. He toured the globe and set all kinds of attendance records, performed at a variety of ceremonies and telecasts, and inspired gushing praise from critics.\r\nFollowing the whirlwind of Un D\u00eda Normal, Juanes once again headed straight to the studio in May 2004 to begin work on what would become Mi Sangre. The lead single, \"Nada Valgo Sin Tu Amor,\" hit radio on August 12, 2004, bumped up to prevent unauthorized leaks, and the album hit the streets in September. Critics generally loved Mi Sangre, legions of fans bought it, and Juanes promoted it nonstop, once again mounting a mammoth tour (over 200 dates) and performing at all kinds of telecasts, in-stores, and ceremonies. All the while, he again swept up one award after another (including France's highest cultural honor, L'Ordre des Arts et des Lettres) and tallied up yet more chart-topping hits (including \"La Camisa Negra,\" which was a number one hit across Western Europe, in addition to the Americas). Though his chart-topping was confined to the Latin market in the United States, Juanes was recognized for his global outreach, as Time magazine counted him among its list of \"the 100 most influential people in the world today.\"\r\nLa Vida...Es un Ratico (2007), Juanes' fourth album, was globally anticipated and proved to be an immediate hit. The record's lead single, \"Me Enamora,\" had already reached number one in 14 countries by the time of the album's release, including seven consecutive weeks atop the Billboard Latin chart in the United States. In Colombia, physical copies of La Vida...Es un Ratico were reportedly sold out within the first day of release. His fifth studio album, 2010's P.A.R.C.E., was recorded in London and produced by Stephen Lipson. Tr3s Presents Juanes: MTV Unplugged, a career-spanning live set recorded in Miami Beach in front of an enthusiastic audience, appeared in 2012.\r\nJuanes re-emerged with the pre-release single \"La Luz\" in December 2013. It nailed the top spot on various Billboard Latin charts. His follow-up album, Loco de Amor, was produced by Steve Lillywhite and issued in March 2014. It, too, reached number one on the Latin charts, as well as in Colombia, and won Juanes a Latin Grammy as well, for Best Pop/Rock Album.\r\nThe Colombian rocker involved himself in various social concerns for the next few years, all the while conceiving another album. As he wrote, he began to think first conceptually and then visually. He co-produced a set of 11 thematically linked tracks with fellow Colombians Sky & Mosty and Bull Nene. He also enlisted director Kacho L\u00f3pez Mari to helm an accompanying film. The finished product offered the tale of an astronaut traveling the spaceways to find love through time travel all over the world. Juanes' film bridges science and ancient spiritual and healing traditions. Each song -- including his first Anglo-language cut, \"Goodbye for Now\" co-written with Poo Bear -- had its own video. In October 2016, he released the first single, \"Fuego,\" followed by \"Hermosa Ingrata\" in January 2017. Both tracks landed at the top of various charts, while their videos racked up tens of millions of views. \"Angel\" and \"El Ratico\" (featuring Kali Uchis) were released in April, with \"Goodbye for Now\" and \"Es Tarde\" following in weekly installments until the release of the full-length, Mis Planes Son Amarte, in mid-May; it was the first audiovisual album released by a Latin musician. Juanes was also the subject of an HBO Latino special featuring an in-studio performance of the album, followed by the 30-minute film The Juanes Effect: De Canciones y Transformactiones. The record debuted at number one on the Top Latin Albums charts and was nominated for a Latin Grammy for Best Latin Pop Album.\r\nIn 2018, during his U.S. tour, Juanes' 2002 song \"A Dios le Pido\" was named one of the 50 Greatest Latin Songs (1950-present) by Rolling Stone magazine. He issued the single \"La Plata\" in January 2019, followed that May by \"Querer Mejor\" featuring Alessia Cara. In September, he and countryman Sebasti\u00e1n Yatra released the single \"Bonita,\" which went Top Ten at Latin radio. He followed with the single and video for \"Aurora,\" featuring upcoming rapper and fellow Medell\u00edn-born Crudo Means Raw. On November 14, Juanes was honored as the 2019 Latin Recording Academy Person of the Year as they recognized his \"creative artistry, unprecedented humanitarian efforts, support for rising artists, and philanthropic contributions to the world.\" He was also nominated for three Latin Grammys including Song of the Year and Record of the Year. On November 22, Juanes issued his eighth album, M\u00e1s Futuro Que Pasado, on which he experimented with the sounds of Colombian popular music such as cumbia, guasca, and vallenato, and melded them to rock, trap, and reggaeton. In addition to the singles listed above, the set included collaborations with Christian Nodal and Fuego. Juanes was inspired to experiment with combining folk, popular traditional styles, and urban music by working with young co-producers including Andr\u00e9s and Mauricio, Mosty, Rafael Arcaute, Tainy, Luis Salazar, Ily Wonder, DVLP, and Sky. A covers album, the Grammy-nominated Origen, arrived in May 2021 and found Juanes interpreting songs by some of his biggest influences. Included were tunes originally done by Carlos Gardel, Juan Gabriel, Bruce Springsteen, Bob Marley, and others.\r\nIn May 2023, Juanes delivered the studio album Vida Cotidiana, a set of mostly poignant songs offering a meditation in the rearview on the COVID-19 pandemic. Juan Luis Guerra 4.40 assisted on \"Cecilia,\" and Mabiland on \"Canci\u00f3n Desaparecida.\" A deluxe version appeared in September containing four additional tracks. The original album topped streaming and Latin pop charts. Vida Cotidiana took home a 2024 Grammy Award for Best Latin Rock Album.\r\nEmbracing his roots, Juanes returned in March 2026 with his 12th full-length, JuanesTeban, fusing rock and danceable cumbia rhythms. Along with appearances by Bomba Est\u00e9reo, Mon Laferte, Rawayana, and others, it featured the single \"Una Noche Contigo.\" ~ Jason Birchmeier & Thom Jurek",
+                "index": 1,
+                "viewCount": 7,
+                "skipCount": 1,
+                "lastViewedAt": 1759962039,
+                "thumb": "/library/metadata/12877/thumb/1793761216",
+                "art": "/library/metadata/12877/art/1793761216",
+                "addedAt": 1755258632,
+                "updatedAt": 1793761216,
+                "Image": [
+                    {
+                        "alt": "Juanes",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/12877/thumb/1793761216"
+                    },
+                    {
+                        "alt": "Juanes",
+                        "type": "background",
+                        "url": "/library/metadata/12877/art/1793761216"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "4d1c18",
+                    "topRight": "480b14",
+                    "bottomRight": "7e531d",
+                    "bottomLeft": "3d4145"
+                },
+                "Genre": [
+                    {
+                        "tag": "Latin"
+                    },
+                    {
+                        "tag": "Pop/Rock"
+                    }
+                ],
+                "Country": [
+                    {
+                        "tag": "Colombia"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "12871",
+                "key": "/library/metadata/12871/children",
+                "guid": "mbid://c90f759c-bb7e-4dcf-9b56-1876043c6bfb",
+                "type": "artist",
+                "title": "Kapo",
+                "summary": "",
+                "index": 1,
+                "viewCount": 7,
+                "lastViewedAt": 1760951197,
+                "addedAt": 1755258631,
+                "updatedAt": 1763867269
+            }
+        ]
+    }
+}

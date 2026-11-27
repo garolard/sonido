@@ -1,0 +1,25 @@
+{
+    "MediaContainer": {
+        "size": 1,
+        "Metadata": [
+            {
+                "content": "library://x/directory/%2Flibrary%2Fsections%2F3%2Fall%3Ftype%3D10%26track.userRating%253E%253E%3D4%26group%3Dguid%26having%3Dmin(album.originallyAvailableAt)%26sort%3Dtrack.lastRatedAt",
+                "ratingKey": "3158",
+                "key": "/playlists/3158/items",
+                "guid": "com.plexapp.agents.none://287b783b-5b39-42c9-ad5d-208bee6aa2d3",
+                "type": "playlist",
+                "title": "\u2764\ufe0f Tracks",
+                "titleSort": "\ufe0f Tracks",
+                "summary": "All your highly rated tracks, in one convenient place.",
+                "smart": true,
+                "playlistType": "audio",
+                "composite": "/playlists/3158/composite/1795784257",
+                "icon": "playlist://image.smart",
+                "duration": 4074000,
+                "leafCount": 17,
+                "addedAt": 1728864119,
+                "updatedAt": 1795784257
+            }
+        ]
+    }
+}

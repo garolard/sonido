@@ -1,0 +1,24 @@
+{
+    "MediaContainer": {
+        "size": 1,
+        "Metadata": [
+            {
+                "content": "library://x/directory/%2Flibrary%2Fsections%2F3%2Fall%3Ftype%3D10%26track.lastViewedAt%253C%253C%3D-1mon%26track.userRating%253E%253E%3D4%26group%3Dguid%26having%3Dmin(album.originallyAvailableAt)%26sort%3DlastViewedAt",
+                "ratingKey": "3162",
+                "key": "/playlists/3162/items",
+                "guid": "com.plexapp.agents.none://95aa3ff7-efc7-4d2e-b87b-fb46328b9dbb",
+                "type": "playlist",
+                "title": "Fresh \u2764\ufe0f",
+                "summary": "Tracks you love but haven't heard lately.",
+                "smart": true,
+                "playlistType": "audio",
+                "composite": "/playlists/3162/composite/1795784258",
+                "icon": "playlist://image.smart",
+                "duration": 2617000,
+                "leafCount": 12,
+                "addedAt": 1728864119,
+                "updatedAt": 1795784258
+            }
+        ]
+    }
+}

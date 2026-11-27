@@ -1,0 +1,822 @@
+{
+    "MediaContainer": {
+        "size": 17,
+        "Hub": [
+            {
+                "title": "Genres",
+                "type": "genre",
+                "hubIdentifier": "genre",
+                "context": "",
+                "size": 1,
+                "more": false,
+                "style": "shelf",
+                "Directory": [
+                    {
+                        "key": "/library/sections/3/all?genre=26594",
+                        "librarySectionID": 3,
+                        "librarySectionKey": "/library/sections/3",
+                        "librarySectionTitle": "M\u00fasica",
+                        "librarySectionType": 8,
+                        "reason": "section",
+                        "reasonID": 3,
+                        "reasonTitle": "M\u00fasica",
+                        "score": "0.92000",
+                        "type": "tag",
+                        "id": 26594,
+                        "filter": "genre=26594",
+                        "tag": "Jazz",
+                        "tagType": 1,
+                        "count": 20
+                    }
+                ]
+            },
+            {
+                "title": "Episodes",
+                "type": "episode",
+                "hubIdentifier": "episode",
+                "context": "",
+                "size": 1,
+                "more": false,
+                "style": "shelf",
+                "Metadata": [
+                    {
+                        "librarySectionTitle": "Series",
+                        "score": "0.71083",
+                        "ratingKey": "2584",
+                        "key": "/library/metadata/2584",
+                        "parentRatingKey": "2577",
+                        "grandparentRatingKey": "2576",
+                        "guid": "plex://episode/61bca2111ebce73e8819233d",
+                        "parentGuid": "plex://season/605a0a344d799b002dc10d05",
+                        "grandparentGuid": "plex://show/5e1622d34f2292003e91314a",
+                        "grandparentSlug": "severance",
+                        "type": "episode",
+                        "title": "Jazz desafiante",
+                        "grandparentKey": "/library/metadata/2576",
+                        "parentKey": "/library/metadata/2577",
+                        "librarySectionID": 2,
+                        "librarySectionKey": "/library/sections/2",
+                        "grandparentTitle": "Separaci\u00f3n",
+                        "parentTitle": "Season 1",
+                        "originalTitle": "Severance",
+                        "contentRating": "TV-MA",
+                        "summary": "Mark y el equipo se enfrentan a nuevas medidas de seguridad de Cobel.",
+                        "index": 7,
+                        "parentIndex": 1,
+                        "audienceRating": 8.3,
+                        "viewCount": 1,
+                        "lastViewedAt": 1743538059,
+                        "year": 2022,
+                        "thumb": "/library/metadata/2584/thumb/1787185785",
+                        "art": "/library/metadata/2576/art/1792893208",
+                        "parentThumb": "/library/metadata/2577/thumb/1697279986",
+                        "grandparentThumb": "/library/metadata/2576/thumb/1792893208",
+                        "grandparentArt": "/library/metadata/2576/art/1792893208",
+                        "grandparentTheme": "/library/metadata/2576/theme/1792893208",
+                        "duration": 2995098,
+                        "originallyAvailableAt": "2022-03-24",
+                        "addedAt": 1697279973,
+                        "updatedAt": 1787185785,
+                        "audienceRatingImage": "themoviedb://image.rating",
+                        "Media": [
+                            {
+                                "id": 4163,
+                                "duration": 2995098,
+                                "bitrate": 3243,
+                                "width": 1920,
+                                "height": 804,
+                                "aspectRatio": 2.35,
+                                "audioChannels": 6,
+                                "audioCodec": "ac3",
+                                "videoCodec": "h264",
+                                "videoResolution": "1080",
+                                "container": "mp4",
+                                "videoFrameRate": "24p",
+                                "optimizedForStreaming": 0,
+                                "has64bitOffsets": false,
+                                "videoProfile": "high",
+                                "hasVoiceActivity": false,
+                                "Part": [
+                                    {
+                                        "id": 4176,
+                                        "key": "/library/parts/4176/1697279783/file.mp4",
+                                        "duration": 2995098,
+                                        "file": "/data/media/Severance/Severance Season 1 Mp4 1080p/Severance S01E07.mp4",
+                                        "size": 1214086261,
+                                        "container": "mp4",
+                                        "has64bitOffsets": false,
+                                        "optimizedForStreaming": false,
+                                        "videoProfile": "high"
+                                    }
+                                ]
+                            }
+                        ],
+                        "Image": [
+                            {
+                                "alt": "Jazz desafiante",
+                                "type": "coverPoster",
+                                "url": "/library/metadata/2576/thumb/1792893208"
+                            },
+                            {
+                                "alt": "Jazz desafiante",
+                                "type": "snapshot",
+                                "url": "/library/metadata/2584/thumb/1787185785"
+                            },
+                            {
+                                "alt": "Jazz desafiante",
+                                "type": "background",
+                                "url": "/library/metadata/2576/art/1792893208"
+                            },
+                            {
+                                "alt": "Jazz desafiante",
+                                "type": "clearLogo",
+                                "url": "/library/metadata/2576/clearLogo/1792893208"
+                            },
+                            {
+                                "alt": "Jazz desafiante",
+                                "type": "backgroundSquare",
+                                "url": "/library/metadata/2576/squareArt/1792893208"
+                            }
+                        ],
+                        "UltraBlurColors": {
+                            "topLeft": "272f35",
+                            "topRight": "121412",
+                            "bottomRight": "1a1f23",
+                            "bottomLeft": "253e6f"
+                        },
+                        "Director": [
+                            {
+                                "tag": "Ben Stiller"
+                            }
+                        ],
+                        "Writer": [
+                            {
+                                "tag": "Helen Leigh"
+                            }
+                        ],
+                        "Role": [
+                            {
+                                "tag": "Nikki M. James"
+                            },
+                            {
+                                "tag": "Sydney Cole Alexander"
+                            },
+                            {
+                                "tag": "Karen Aldridge"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "title": "Shows",
+                "type": "show",
+                "hubIdentifier": "show",
+                "context": "",
+                "size": 1,
+                "more": false,
+                "style": "shelf",
+                "Metadata": [
+                    {
+                        "librarySectionID": 2,
+                        "librarySectionKey": "/library/sections/2",
+                        "librarySectionTitle": "Series",
+                        "reason": "actor",
+                        "reasonID": 14072,
+                        "reasonTitle": "Dani Jazzar",
+                        "score": "0.33084",
+                        "ratingKey": "1891",
+                        "key": "/library/metadata/1891/children",
+                        "guid": "plex://show/5d9c08f246115600200ae0f6",
+                        "slug": "the-boys",
+                        "studio": "Amazon Studios",
+                        "type": "show",
+                        "title": "The Boys",
+                        "titleSort": "Boys",
+                        "contentRating": "es/18",
+                        "contentRatingAge": 17,
+                        "summary": "La serie tiene lugar en un mundo en el que los superh\u00e9roes representan el lado oscuro de la celebridad y la fama. Un grupo de vigilantes que se hacen llamar \"The Boys\" decide hacer todo lo posible por frenar a los superh\u00e9roes que est\u00e1n perjudicando a la sociedad, independientemente de los riesgos que ello conlleva.",
+                        "index": 1,
+                        "audienceRating": 8.4,
+                        "year": 2019,
+                        "tagline": "Never Meet Your Heroes",
+                        "thumb": "/library/metadata/1891/thumb/1792893204",
+                        "art": "/library/metadata/1891/art/1792893204",
+                        "theme": "/library/metadata/1891/theme/1792893204",
+                        "duration": 3600000,
+                        "originallyAvailableAt": "2019-07-26",
+                        "leafCount": 16,
+                        "viewedLeafCount": 0,
+                        "childCount": 2,
+                        "addedAt": 1564124819,
+                        "updatedAt": 1792893204,
+                        "audienceRatingImage": "themoviedb://image.rating",
+                        "primaryExtraKey": "/library/metadata/2027",
+                        "Image": [
+                            {
+                                "alt": "The Boys",
+                                "type": "coverPoster",
+                                "url": "/library/metadata/1891/thumb/1792893204"
+                            },
+                            {
+                                "alt": "The Boys",
+                                "type": "background",
+                                "url": "/library/metadata/1891/art/1792893204"
+                            },
+                            {
+                                "alt": "The Boys",
+                                "type": "clearLogo",
+                                "url": "/library/metadata/1891/clearLogo/1792893204"
+                            },
+                            {
+                                "alt": "The Boys",
+                                "type": "backgroundSquare",
+                                "url": "/library/metadata/1891/squareArt/1792893204"
+                            }
+                        ],
+                        "UltraBlurColors": {
+                            "topLeft": "133049",
+                            "topRight": "071b15",
+                            "bottomRight": "a52c16",
+                            "bottomLeft": "3a3c37"
+                        },
+                        "Genre": [
+                            {
+                                "tag": "Action"
+                            },
+                            {
+                                "tag": "Comedia"
+                            }
+                        ],
+                        "Country": [
+                            {
+                                "tag": "United States of America"
+                            }
+                        ],
+                        "Role": [
+                            {
+                                "tag": "Karl Urban"
+                            },
+                            {
+                                "tag": "Jack Quaid"
+                            },
+                            {
+                                "tag": "Antony Starr"
+                            }
+                        ],
+                        "Location": [
+                            {
+                                "path": "/data/media/The Boys"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "title": "Artists",
+                "type": "artist",
+                "hubIdentifier": "artist",
+                "context": "",
+                "size": 0,
+                "more": false,
+                "style": "shelf"
+            },
+            {
+                "title": "Albums",
+                "type": "album",
+                "hubIdentifier": "album",
+                "context": "",
+                "size": 0,
+                "more": false,
+                "style": "shelf"
+            },
+            {
+                "title": "Movies",
+                "type": "movie",
+                "hubIdentifier": "movie",
+                "context": "",
+                "size": 0,
+                "more": false,
+                "style": "shelf"
+            },
+            {
+                "title": "Tracks",
+                "type": "track",
+                "hubIdentifier": "track",
+                "context": "",
+                "size": 6,
+                "more": false,
+                "style": "shelf",
+                "Metadata": [
+                    {
+                        "librarySectionTitle": "M\u00fasica",
+                        "score": "0.31000",
+                        "ratingKey": "15675",
+                        "key": "/library/metadata/15675",
+                        "parentRatingKey": "15674",
+                        "grandparentRatingKey": "15673",
+                        "guid": "local://15675",
+                        "parentGuid": "local://15674",
+                        "grandparentGuid": "local://15673",
+                        "type": "track",
+                        "title": "Saja boys - Your idol (Jazz version AI cover) | K-pop Demon Hunters",
+                        "grandparentKey": "/library/metadata/15673",
+                        "parentKey": "/library/metadata/15674",
+                        "librarySectionID": 3,
+                        "librarySectionKey": "/library/sections/3",
+                        "grandparentTitle": "Austin D",
+                        "parentTitle": "Austin D",
+                        "summary": "",
+                        "parentIndex": 1,
+                        "userRating": 10.0,
+                        "viewCount": 109,
+                        "skipCount": 2,
+                        "lastViewedAt": 1779646147,
+                        "lastRatedAt": 1769092498,
+                        "parentYear": 2025,
+                        "thumb": "/library/metadata/15674/thumb/1762997078",
+                        "parentThumb": "/library/metadata/15674/thumb/1762997078",
+                        "duration": 180951,
+                        "addedAt": 1762362732,
+                        "Media": [
+                            {
+                                "id": 17511,
+                                "duration": 180951,
+                                "bitrate": 314,
+                                "audioChannels": 2,
+                                "audioCodec": "aac",
+                                "container": "mp4",
+                                "optimizedForStreaming": 1,
+                                "audioProfile": "lc",
+                                "has64bitOffsets": false,
+                                "hasVoiceActivity": false,
+                                "Part": [
+                                    {
+                                        "id": 17575,
+                                        "key": "/library/parts/17575/1762362143/file.m4a",
+                                        "duration": 180951,
+                                        "file": "/data/media/Austin D/Austin D/Saja boys - Your idol (Jazz version AI cover) \uff5c K-pop Demon Hunters [D1CVIThucZM].m4a",
+                                        "size": 7610175,
+                                        "audioProfile": "lc",
+                                        "container": "mp4",
+                                        "has64bitOffsets": false,
+                                        "hasThumbnail": "1",
+                                        "optimizedForStreaming": true
+                                    }
+                                ]
+                            }
+                        ],
+                        "Image": [
+                            {
+                                "alt": "Saja boys - Your idol (Jazz version AI cover) | K-pop Demon Hunters",
+                                "type": "coverPoster",
+                                "url": "/library/metadata/15674/thumb/1762997078"
+                            }
+                        ]
+                    },
+                    {
+                        "librarySectionTitle": "M\u00fasica",
+                        "score": "0.31000",
+                        "ratingKey": "15996",
+                        "key": "/library/metadata/15996",
+                        "parentRatingKey": "15995",
+                        "grandparentRatingKey": "15873",
+                        "guid": "local://15996",
+                        "parentGuid": "local://15995",
+                        "grandparentGuid": "plex://artist/6945b28d1d4f98cc11a93ed6",
+                        "type": "track",
+                        "title": "\ud835\ude48\ud835\ude3c\ud835\ude46\ud835\ude40 \ud835\ude48\ud835\ude54 \ud835\ude4a\ud835\ude52\ud835\ude49 \ud835\ude4d\ud835\ude50\ud835\ude47\ud835\ude40\ud835\ude4e \u81ea\u529b\u6210\u5c31 | A Relaxing Reflection Session | Jazz-Funk, Neo Soul Playlist #chilllofi",
+                        "grandparentKey": "/library/metadata/15873",
+                        "parentKey": "/library/metadata/15995",
+                        "librarySectionID": 3,
+                        "librarySectionKey": "/library/sections/3",
+                        "grandparentTitle": "Hyperbolic Club",
+                        "summary": "",
+                        "parentIndex": 1,
+                        "viewCount": 2,
+                        "lastViewedAt": 1773063855,
+                        "parentYear": 2025,
+                        "thumb": "/library/metadata/15995/thumb/1769853128",
+                        "art": "/library/metadata/15873/art/1769136862",
+                        "parentThumb": "/library/metadata/15995/thumb/1769853128",
+                        "grandparentThumb": "/library/metadata/15873/thumb/1769136862",
+                        "grandparentArt": "/library/metadata/15873/art/1769136862",
+                        "duration": 7270061,
+                        "addedAt": 1769853123,
+                        "Media": [
+                            {
+                                "id": 17963,
+                                "duration": 7270061,
+                                "bitrate": 289,
+                                "audioChannels": 2,
+                                "audioCodec": "aac",
+                                "container": "mp4",
+                                "optimizedForStreaming": 1,
+                                "audioProfile": "lc",
+                                "has64bitOffsets": false,
+                                "hasVoiceActivity": false,
+                                "Part": [
+                                    {
+                                        "id": 18027,
+                                        "key": "/library/parts/18027/1769801495/file.m4a",
+                                        "duration": 7270061,
+                                        "file": "/data/media/Hyperbolic Club/Make My Own Rules/\ud835\ude48\ud835\ude3c\ud835\ude46\ud835\ude40 \ud835\ude48\ud835\ude54 \ud835\ude4a\ud835\ude52\ud835\ude49 \ud835\ude4d\ud835\ude50\ud835\ude47\ud835\ude40\ud835\ude4e \u81ea\u529b\u6210\u5c31 \uff5c A Relaxing Reflection Session \uff5c Jazz-Funk, Neo Soul Playlist #chilllofi [jQtjAUDySXQ].m4a",
+                                        "size": 265373183,
+                                        "audioProfile": "lc",
+                                        "container": "mp4",
+                                        "has64bitOffsets": false,
+                                        "hasThumbnail": "1",
+                                        "optimizedForStreaming": true
+                                    }
+                                ]
+                            }
+                        ],
+                        "Image": [
+                            {
+                                "alt": "\ud835\ude48\ud835\ude3c\ud835\ude46\ud835\ude40 \ud835\ude48\ud835\ude54 \ud835\ude4a\ud835\ude52\ud835\ude49 \ud835\ude4d\ud835\ude50\ud835\ude47\ud835\ude40\ud835\ude4e \u81ea\u529b\u6210\u5c31 | A Relaxing Reflection Session | Jazz-Funk, Neo Soul Playlist #chilllofi",
+                                "type": "coverPoster",
+                                "url": "/library/metadata/15873/thumb/1769136862"
+                            },
+                            {
+                                "alt": "\ud835\ude48\ud835\ude3c\ud835\ude46\ud835\ude40 \ud835\ude48\ud835\ude54 \ud835\ude4a\ud835\ude52\ud835\ude49 \ud835\ude4d\ud835\ude50\ud835\ude47\ud835\ude40\ud835\ude4e \u81ea\u529b\u6210\u5c31 | A Relaxing Reflection Session | Jazz-Funk, Neo Soul Playlist #chilllofi",
+                                "type": "background",
+                                "url": "/library/metadata/15873/art/1769136862"
+                            }
+                        ]
+                    },
+                    {
+                        "librarySectionTitle": "M\u00fasica",
+                        "score": "0.31000",
+                        "ratingKey": "16248",
+                        "key": "/library/metadata/16248",
+                        "parentRatingKey": "16230",
+                        "grandparentRatingKey": "12102",
+                        "guid": "local://16248",
+                        "parentGuid": "local://16230",
+                        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5ec9",
+                        "type": "track",
+                        "title": "",
+                        "titleSort": "Ola W Jansson W JAZZ TRIO - A Place To Hide",
+                        "grandparentKey": "/library/metadata/12102",
+                        "parentKey": "/library/metadata/16230",
+                        "librarySectionID": 3,
+                        "librarySectionKey": "/library/sections/3",
+                        "grandparentTitle": "Various Artists",
+                        "summary": "",
+                        "parentIndex": 1,
+                        "art": "/library/metadata/12102/art/1753367936",
+                        "grandparentThumb": "/library/metadata/12102/thumb/1753367936",
+                        "grandparentArt": "/library/metadata/12102/art/1753367936",
+                        "duration": 200646,
+                        "addedAt": 1773607138,
+                        "updatedAt": 1773607145,
+                        "Media": [
+                            {
+                                "id": 18323,
+                                "duration": 200646,
+                                "bitrate": 192,
+                                "audioChannels": 2,
+                                "audioCodec": "mp3",
+                                "container": "mp3",
+                                "hasVoiceActivity": false,
+                                "Part": [
+                                    {
+                                        "id": 18387,
+                                        "key": "/library/parts/18387/1773606544/file.mp3",
+                                        "duration": 200646,
+                                        "file": "/data/media/MediaLibrary/Music/Ola W Jansson W JAZZ TRIO - A Place To Hide.mp3",
+                                        "size": 4816285,
+                                        "container": "mp3"
+                                    }
+                                ]
+                            }
+                        ],
+                        "Image": [
+                            {
+                                "alt": "",
+                                "type": "coverPoster",
+                                "url": "/library/metadata/12102/thumb/1753367936"
+                            },
+                            {
+                                "alt": "",
+                                "type": "background",
+                                "url": "/library/metadata/12102/art/1753367936"
+                            }
+                        ]
+                    },
+                    {
+                        "librarySectionTitle": "M\u00fasica",
+                        "score": "0.31000",
+                        "ratingKey": "16249",
+                        "key": "/library/metadata/16249",
+                        "parentRatingKey": "16230",
+                        "grandparentRatingKey": "12102",
+                        "guid": "local://16249",
+                        "parentGuid": "local://16230",
+                        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5ec9",
+                        "type": "track",
+                        "title": "",
+                        "titleSort": "Ola W Jansson W JAZZ TRIO - Morning",
+                        "grandparentKey": "/library/metadata/12102",
+                        "parentKey": "/library/metadata/16230",
+                        "librarySectionID": 3,
+                        "librarySectionKey": "/library/sections/3",
+                        "grandparentTitle": "Various Artists",
+                        "summary": "",
+                        "parentIndex": 1,
+                        "art": "/library/metadata/12102/art/1753367936",
+                        "grandparentThumb": "/library/metadata/12102/thumb/1753367936",
+                        "grandparentArt": "/library/metadata/12102/art/1753367936",
+                        "duration": 605231,
+                        "addedAt": 1773607138,
+                        "updatedAt": 1773607145,
+                        "Media": [
+                            {
+                                "id": 18324,
+                                "duration": 605231,
+                                "bitrate": 128,
+                                "audioChannels": 2,
+                                "audioCodec": "mp3",
+                                "container": "mp3",
+                                "hasVoiceActivity": false,
+                                "Part": [
+                                    {
+                                        "id": 18388,
+                                        "key": "/library/parts/18388/1773606500/file.mp3",
+                                        "duration": 605231,
+                                        "file": "/data/media/MediaLibrary/Music/Ola W Jansson W JAZZ TRIO - Morning.mp3",
+                                        "size": 9694831,
+                                        "container": "mp3"
+                                    }
+                                ]
+                            }
+                        ],
+                        "Image": [
+                            {
+                                "alt": "",
+                                "type": "coverPoster",
+                                "url": "/library/metadata/12102/thumb/1753367936"
+                            },
+                            {
+                                "alt": "",
+                                "type": "background",
+                                "url": "/library/metadata/12102/art/1753367936"
+                            }
+                        ]
+                    },
+                    {
+                        "librarySectionTitle": "M\u00fasica",
+                        "score": "0.31000",
+                        "ratingKey": "16250",
+                        "key": "/library/metadata/16250",
+                        "parentRatingKey": "16230",
+                        "grandparentRatingKey": "12102",
+                        "guid": "local://16250",
+                        "parentGuid": "local://16230",
+                        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5ec9",
+                        "type": "track",
+                        "title": "",
+                        "titleSort": "Ola W Jansson, W JAZZ TRIO - A Place To Hide",
+                        "grandparentKey": "/library/metadata/12102",
+                        "parentKey": "/library/metadata/16230",
+                        "librarySectionID": 3,
+                        "librarySectionKey": "/library/sections/3",
+                        "grandparentTitle": "Various Artists",
+                        "summary": "",
+                        "parentIndex": 1,
+                        "art": "/library/metadata/12102/art/1753367936",
+                        "grandparentThumb": "/library/metadata/12102/thumb/1753367936",
+                        "grandparentArt": "/library/metadata/12102/art/1753367936",
+                        "duration": 200646,
+                        "addedAt": 1773607138,
+                        "updatedAt": 1773607145,
+                        "Media": [
+                            {
+                                "id": 18325,
+                                "duration": 200646,
+                                "bitrate": 192,
+                                "audioChannels": 2,
+                                "audioCodec": "mp3",
+                                "container": "mp3",
+                                "hasVoiceActivity": false,
+                                "Part": [
+                                    {
+                                        "id": 18389,
+                                        "key": "/library/parts/18389/1773604148/file.mp3",
+                                        "duration": 200646,
+                                        "file": "/data/media/MediaLibrary/Music/Ola W Jansson, W JAZZ TRIO - A Place To Hide.mp3",
+                                        "size": 4816285,
+                                        "container": "mp3"
+                                    }
+                                ]
+                            }
+                        ],
+                        "Image": [
+                            {
+                                "alt": "",
+                                "type": "coverPoster",
+                                "url": "/library/metadata/12102/thumb/1753367936"
+                            },
+                            {
+                                "alt": "",
+                                "type": "background",
+                                "url": "/library/metadata/12102/art/1753367936"
+                            }
+                        ]
+                    },
+                    {
+                        "librarySectionTitle": "M\u00fasica",
+                        "score": "0.31000",
+                        "ratingKey": "16251",
+                        "key": "/library/metadata/16251",
+                        "parentRatingKey": "16230",
+                        "grandparentRatingKey": "12102",
+                        "guid": "local://16251",
+                        "parentGuid": "local://16230",
+                        "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5ec9",
+                        "type": "track",
+                        "title": "",
+                        "titleSort": "Ola W Jansson, W JAZZ TRIO - Morning",
+                        "grandparentKey": "/library/metadata/12102",
+                        "parentKey": "/library/metadata/16230",
+                        "librarySectionID": 3,
+                        "librarySectionKey": "/library/sections/3",
+                        "grandparentTitle": "Various Artists",
+                        "summary": "",
+                        "parentIndex": 1,
+                        "art": "/library/metadata/12102/art/1753367936",
+                        "grandparentThumb": "/library/metadata/12102/thumb/1753367936",
+                        "grandparentArt": "/library/metadata/12102/art/1753367936",
+                        "duration": 605231,
+                        "addedAt": 1773607138,
+                        "updatedAt": 1773607145,
+                        "Media": [
+                            {
+                                "id": 18326,
+                                "duration": 605231,
+                                "bitrate": 128,
+                                "audioChannels": 2,
+                                "audioCodec": "mp3",
+                                "container": "mp3",
+                                "hasVoiceActivity": false,
+                                "Part": [
+                                    {
+                                        "id": 18390,
+                                        "key": "/library/parts/18390/1773604268/file.mp3",
+                                        "duration": 605231,
+                                        "file": "/data/media/MediaLibrary/Music/Ola W Jansson, W JAZZ TRIO - Morning.mp3",
+                                        "size": 9694831,
+                                        "container": "mp3"
+                                    }
+                                ]
+                            }
+                        ],
+                        "Image": [
+                            {
+                                "alt": "",
+                                "type": "coverPoster",
+                                "url": "/library/metadata/12102/thumb/1753367936"
+                            },
+                            {
+                                "alt": "",
+                                "type": "background",
+                                "url": "/library/metadata/12102/art/1753367936"
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "title": "Photo Albums",
+                "type": "photoalbum",
+                "hubIdentifier": "photoalbum",
+                "context": "",
+                "size": 0,
+                "more": false,
+                "style": "shelf"
+            },
+            {
+                "title": "Automatic Tags",
+                "type": "autotag",
+                "hubIdentifier": "autotag",
+                "context": "",
+                "size": 0,
+                "more": false,
+                "style": "shelf"
+            },
+            {
+                "title": "Photos",
+                "type": "photo",
+                "hubIdentifier": "photo",
+                "context": "",
+                "size": 0,
+                "more": false,
+                "style": "shelf"
+            },
+            {
+                "title": "Tags",
+                "type": "tag",
+                "hubIdentifier": "tag",
+                "context": "",
+                "size": 0,
+                "more": false,
+                "style": "shelf"
+            },
+            {
+                "title": "Directors",
+                "type": "director",
+                "hubIdentifier": "director",
+                "context": "",
+                "size": 0,
+                "more": false,
+                "style": "shelf"
+            },
+            {
+                "title": "Actors",
+                "type": "actor",
+                "hubIdentifier": "actor",
+                "context": "",
+                "size": 1,
+                "more": false,
+                "style": "shelf",
+                "Directory": [
+                    {
+                        "key": "/library/sections/2/all?actor=14072",
+                        "librarySectionID": 2,
+                        "librarySectionKey": "/library/sections/2",
+                        "librarySectionTitle": "Series",
+                        "librarySectionType": 2,
+                        "reason": "section",
+                        "reasonID": 2,
+                        "reasonTitle": "Series",
+                        "score": "0.32000",
+                        "type": "tag",
+                        "id": 14072,
+                        "filter": "actor=14072",
+                        "tag": "Dani Jazzar",
+                        "tagType": 6,
+                        "tagKey": "5d9c08231cae62001f74a03e",
+                        "thumb": "https://image.tmdb.org/t/p/original/nKxRu92bQDsZkeBqwaWKisyzrRj.jpg",
+                        "count": 2
+                    }
+                ]
+            },
+            {
+                "title": "Collections",
+                "type": "collection",
+                "hubIdentifier": "collection",
+                "context": "",
+                "size": 0,
+                "more": false,
+                "style": "shelf"
+            },
+            {
+                "title": "Playlists",
+                "type": "playlist",
+                "hubIdentifier": "playlist",
+                "context": "",
+                "size": 1,
+                "more": false,
+                "style": "shelf",
+                "Metadata": [
+                    {
+                        "score": "0.32000",
+                        "ratingKey": "16264",
+                        "key": "/playlists/16264/items",
+                        "guid": "com.plexapp.agents.none://7290ce7f-a7a2-42ae-9ff2-9f5d881f362d",
+                        "type": "playlist",
+                        "title": "Coffee Table Jazz",
+                        "summary": "",
+                        "smart": false,
+                        "playlistType": "audio",
+                        "composite": "/playlists/16264/composite/1790860607",
+                        "viewCount": 3,
+                        "lastViewedAt": 1773613730,
+                        "duration": 8139000,
+                        "leafCount": 29,
+                        "addedAt": 1773607251,
+                        "updatedAt": 1790860607
+                    }
+                ]
+            },
+            {
+                "title": "Shared",
+                "type": "shared",
+                "hubIdentifier": "shared",
+                "context": "",
+                "size": 0,
+                "more": false,
+                "style": "shelf"
+            },
+            {
+                "title": "Places",
+                "type": "place",
+                "hubIdentifier": "place",
+                "context": "",
+                "size": 0,
+                "more": false,
+                "style": "shelf"
+            }
+        ]
+    }
+}

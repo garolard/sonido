@@ -1,0 +1,807 @@
+{
+    "MediaContainer": {
+        "size": 20,
+        "totalSize": 741,
+        "offset": 0,
+        "allowSync": true,
+        "art": "/:/resources/artist-fanart.jpg",
+        "identifier": "com.plexapp.plugins.library",
+        "librarySectionID": 3,
+        "librarySectionTitle": "M\u00fasica",
+        "librarySectionUUID": "00000000-0000-4000-8000-000000000001",
+        "mediaTagPrefix": "/system/bundle/media/flags/",
+        "mediaTagVersion": 1792751779,
+        "nocache": true,
+        "thumb": "/:/resources/artist.png",
+        "title1": "M\u00fasica",
+        "title2": "All Artists",
+        "viewGroup": "artist",
+        "viewMode": 65592,
+        "Metadata": [
+            {
+                "ratingKey": "16715",
+                "key": "/library/metadata/16715/children",
+                "parentRatingKey": "16688",
+                "guid": "local://16715",
+                "parentGuid": "local://16688",
+                "type": "album",
+                "title": "Last Night, Shinjuku",
+                "parentKey": "/library/metadata/16688",
+                "parentTitle": "garolard",
+                "summary": "",
+                "index": 1,
+                "viewCount": 14,
+                "skipCount": 1,
+                "lastViewedAt": 1795775100,
+                "year": 2026,
+                "thumb": "/library/metadata/16715/thumb/1795650261",
+                "originallyAvailableAt": "2026-11-26",
+                "addedAt": 1795650259,
+                "updatedAt": 1795650261,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "Last Night, Shinjuku",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/16715/thumb/1795650261"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "4c1e0e",
+                    "topRight": "9c372a",
+                    "bottomRight": "8a4b21",
+                    "bottomLeft": "8e4724"
+                }
+            },
+            {
+                "ratingKey": "16713",
+                "key": "/library/metadata/16713/children",
+                "parentRatingKey": "16688",
+                "guid": "local://16713",
+                "parentGuid": "local://16688",
+                "type": "album",
+                "title": "I Just Wanna Feel the Night",
+                "parentKey": "/library/metadata/16688",
+                "parentTitle": "garolard",
+                "summary": "",
+                "index": 1,
+                "viewCount": 1,
+                "skipCount": 1,
+                "lastViewedAt": 1795773391,
+                "year": 2026,
+                "thumb": "/library/metadata/16713/thumb/1795620576",
+                "originallyAvailableAt": "2026-11-25",
+                "addedAt": 1795620544,
+                "updatedAt": 1795620576,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "I Just Wanna Feel the Night",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/16713/thumb/1795620576"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "0d0b0a",
+                    "topRight": "141304",
+                    "bottomRight": "5f431e",
+                    "bottomLeft": "7e5228"
+                }
+            },
+            {
+                "ratingKey": "16712",
+                "key": "/library/metadata/16712/children",
+                "parentRatingKey": "16688",
+                "guid": "local://16712",
+                "parentGuid": "local://16688",
+                "type": "album",
+                "title": "Hooked on my Own Game",
+                "parentKey": "/library/metadata/16688",
+                "parentTitle": "garolard",
+                "summary": "",
+                "index": 1,
+                "viewCount": 1,
+                "skipCount": 1,
+                "lastViewedAt": 1795621665,
+                "year": 2026,
+                "thumb": "/library/metadata/16712/thumb/1795620560",
+                "originallyAvailableAt": "2026-11-25",
+                "addedAt": 1795620522,
+                "updatedAt": 1795620560,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "Hooked on my Own Game",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/16712/thumb/1795620560"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "4c1e08",
+                    "topRight": "32110f",
+                    "bottomRight": "9b3926",
+                    "bottomLeft": "2a0b13"
+                }
+            },
+            {
+                "ratingKey": "16711",
+                "key": "/library/metadata/16711/children",
+                "parentRatingKey": "16688",
+                "guid": "local://16711",
+                "parentGuid": "local://16688",
+                "type": "album",
+                "title": "Ticket to Olympia",
+                "parentKey": "/library/metadata/16688",
+                "parentTitle": "garolard",
+                "summary": "",
+                "index": 1,
+                "viewCount": 5,
+                "lastViewedAt": 1795775687,
+                "year": 2026,
+                "thumb": "/library/metadata/16711/thumb/1795620588",
+                "originallyAvailableAt": "2026-11-25",
+                "addedAt": 1795620505,
+                "updatedAt": 1795620588,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "Ticket to Olympia",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/16711/thumb/1795620588"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "49210a",
+                    "topRight": "90451a",
+                    "bottomRight": "613919",
+                    "bottomLeft": "7c5428"
+                }
+            },
+            {
+                "ratingKey": "16706",
+                "key": "/library/metadata/16706/children",
+                "parentRatingKey": "16688",
+                "guid": "local://16706",
+                "parentGuid": "local://16688",
+                "type": "album",
+                "title": "All of Them",
+                "parentKey": "/library/metadata/16688",
+                "parentTitle": "garolard",
+                "summary": "",
+                "index": 1,
+                "viewCount": 2,
+                "lastViewedAt": 1795737003,
+                "year": 2026,
+                "thumb": "/library/metadata/16706/thumb/1795619870",
+                "originallyAvailableAt": "2026-11-25",
+                "addedAt": 1795619867,
+                "updatedAt": 1795619870,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "All of Them",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/16706/thumb/1795619870"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "4c1d17",
+                    "topRight": "9d3724",
+                    "bottomRight": "924323",
+                    "bottomLeft": "843d23"
+                }
+            },
+            {
+                "ratingKey": "16704",
+                "key": "/library/metadata/16704/children",
+                "parentRatingKey": "16688",
+                "guid": "local://16704",
+                "parentGuid": "local://16688",
+                "type": "album",
+                "title": "Student Discount (Bangkok Night)",
+                "parentKey": "/library/metadata/16688",
+                "parentTitle": "garolard",
+                "summary": "",
+                "index": 1,
+                "viewCount": 55,
+                "skipCount": 6,
+                "lastViewedAt": 1795783396,
+                "year": 2026,
+                "thumb": "/library/metadata/16704/thumb/1795619522",
+                "originallyAvailableAt": "2026-11-25",
+                "addedAt": 1795619495,
+                "updatedAt": 1795619522,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "Student Discount (Bangkok Night)",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/16704/thumb/1795619522"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "4b1d1b",
+                    "topRight": "a61d4f",
+                    "bottomRight": "933e4a",
+                    "bottomLeft": "9b334a"
+                }
+            },
+            {
+                "ratingKey": "16230",
+                "key": "/library/metadata/16230/children",
+                "parentRatingKey": "12102",
+                "guid": "local://16230",
+                "parentGuid": "plex://artist/5d07bbfc403c6402904a5ec9",
+                "type": "album",
+                "title": "",
+                "titleSort": "Unknown Album]",
+                "parentKey": "/library/metadata/12102",
+                "parentTitle": "Various Artists",
+                "summary": "",
+                "index": 1,
+                "thumb": "/library/metadata/12102/thumb/1753367936",
+                "art": "/library/metadata/12102/art/1753367936",
+                "parentThumb": "/library/metadata/12102/thumb/1753367936",
+                "addedAt": 1773607136,
+                "updatedAt": 1773607144,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/12102/thumb/1753367936"
+                    },
+                    {
+                        "alt": "",
+                        "type": "background",
+                        "url": "/library/metadata/12102/art/1753367936"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "580915",
+                    "topRight": "92204c",
+                    "bottomRight": "88291d",
+                    "bottomLeft": "9c3826"
+                }
+            },
+            {
+                "ratingKey": "16010",
+                "key": "/library/metadata/16010/children",
+                "parentRatingKey": "16001",
+                "guid": "local://16010",
+                "parentGuid": "plex://artist/5d07bd75403c6402905ea74b",
+                "type": "album",
+                "title": "We Belong Together",
+                "parentKey": "/library/metadata/16001",
+                "parentTitle": "Mindwave",
+                "summary": "",
+                "index": 1,
+                "viewCount": 29,
+                "skipCount": 3,
+                "lastViewedAt": 1781558637,
+                "year": 2026,
+                "thumb": "/library/metadata/16010/thumb/1770197155",
+                "parentThumb": "/library/metadata/16001/thumb/1793761579",
+                "originallyAvailableAt": "2026-01-01",
+                "addedAt": 1770197150,
+                "updatedAt": 1770197155,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "We Belong Together",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/16010/thumb/1770197155"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "2c2e30",
+                    "topRight": "505658",
+                    "bottomRight": "333537",
+                    "bottomLeft": "555759"
+                },
+                "Genre": [
+                    {
+                        "tag": "Music"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "16008",
+                "key": "/library/metadata/16008/children",
+                "parentRatingKey": "16001",
+                "guid": "local://16008",
+                "parentGuid": "plex://artist/5d07bd75403c6402905ea74b",
+                "type": "album",
+                "title": "So Into You",
+                "parentKey": "/library/metadata/16001",
+                "parentTitle": "Mindwave",
+                "summary": "",
+                "index": 1,
+                "viewCount": 33,
+                "lastViewedAt": 1781077924,
+                "year": 2025,
+                "thumb": "/library/metadata/16008/thumb/1770197155",
+                "parentThumb": "/library/metadata/16001/thumb/1793761579",
+                "originallyAvailableAt": "2025-01-01",
+                "addedAt": 1770197149,
+                "updatedAt": 1770197155,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "So Into You",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/16008/thumb/1770197155"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "4e1920",
+                    "topRight": "9b373b",
+                    "bottomRight": "1f1003",
+                    "bottomLeft": "502617"
+                },
+                "Genre": [
+                    {
+                        "tag": "Music"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "16006",
+                "key": "/library/metadata/16006/children",
+                "parentRatingKey": "16001",
+                "guid": "local://16006",
+                "parentGuid": "plex://artist/5d07bd75403c6402905ea74b",
+                "type": "album",
+                "title": "I Have Nothing",
+                "parentKey": "/library/metadata/16001",
+                "parentTitle": "Mindwave",
+                "summary": "",
+                "index": 1,
+                "viewCount": 8,
+                "skipCount": 6,
+                "lastViewedAt": 1780938930,
+                "year": 2026,
+                "thumb": "/library/metadata/16006/thumb/1770197153",
+                "parentThumb": "/library/metadata/16001/thumb/1793761579",
+                "originallyAvailableAt": "2026-01-01",
+                "addedAt": 1770197148,
+                "updatedAt": 1770197153,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "I Have Nothing",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/16006/thumb/1770197153"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "222a23",
+                    "topRight": "47461d",
+                    "bottomRight": "2d2f23",
+                    "bottomLeft": "1d1b16"
+                },
+                "Genre": [
+                    {
+                        "tag": "People & Blogs"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "16002",
+                "key": "/library/metadata/16002/children",
+                "parentRatingKey": "16001",
+                "guid": "local://16002",
+                "parentGuid": "plex://artist/5d07bd75403c6402905ea74b",
+                "type": "album",
+                "title": "Folded",
+                "parentKey": "/library/metadata/16001",
+                "parentTitle": "Mindwave",
+                "summary": "",
+                "index": 1,
+                "viewCount": 14,
+                "lastViewedAt": 1781559077,
+                "year": 2025,
+                "thumb": "/library/metadata/16002/thumb/1770197151",
+                "parentThumb": "/library/metadata/16001/thumb/1793761579",
+                "originallyAvailableAt": "2025-01-01",
+                "addedAt": 1770197147,
+                "updatedAt": 1770197151,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "Folded",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/16002/thumb/1770197151"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "472213",
+                    "topRight": "3d3d18",
+                    "bottomRight": "8a4b05",
+                    "bottomLeft": "280e08"
+                },
+                "Genre": [
+                    {
+                        "tag": "Music"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "16004",
+                "key": "/library/metadata/16004/children",
+                "parentRatingKey": "16001",
+                "guid": "local://16004",
+                "parentGuid": "plex://artist/5d07bd75403c6402905ea74b",
+                "type": "album",
+                "title": "How Deep Is Your Love (90s R&B)",
+                "parentKey": "/library/metadata/16001",
+                "parentTitle": "Mindwave",
+                "summary": "",
+                "index": 1,
+                "viewCount": 24,
+                "lastViewedAt": 1782367497,
+                "year": 2025,
+                "thumb": "/library/metadata/16004/thumb/1770197151",
+                "parentThumb": "/library/metadata/16001/thumb/1793761579",
+                "originallyAvailableAt": "2025-01-01",
+                "addedAt": 1770197147,
+                "updatedAt": 1770197151,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "How Deep Is Your Love (90s R&B)",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/16004/thumb/1770197151"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "07343a",
+                    "topRight": "2c686a",
+                    "bottomRight": "0c424b",
+                    "bottomLeft": "4d2c03"
+                },
+                "Genre": [
+                    {
+                        "tag": "Music"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "15995",
+                "key": "/library/metadata/15995/children",
+                "parentRatingKey": "15873",
+                "guid": "local://15995",
+                "parentGuid": "plex://artist/6945b28d1d4f98cc11a93ed6",
+                "type": "album",
+                "title": "",
+                "titleSort": "Unknown Album]",
+                "parentKey": "/library/metadata/15873",
+                "parentTitle": "Hyperbolic Club",
+                "summary": "I didn\u2019t wake up one morning and decide to stop following the script. It happened slowly\u2014like a zipper loosening tooth by tooth\u2014years of polite nodding, shrinking myself to fit expectations that were never mine. People always said I could go far if I just stayed in line. They never considered the line might be heading somewhere I didn\u2019t want to go.\n\nSo one night, under a neon sky that buzzed like static in my brain, I stepped off the path. No dramatic speech, no slammed doors. Just a simple refusal: I\u2019m done living small. I traded timetables for instinct, approval for self-respect. Turns out, freedom isn\u2019t loud or reckless\u2014it\u2019s quiet clarity. It\u2019s knowing you don\u2019t have to ask for a place at the table when you can build your own.\n\nNow I walk streets that don\u2019t recognize me anymore, and I don\u2019t mind. I\u2019m not who I was when I cared about fitting in. I\u2019m not chasing validation, applause, or permission slips. My world is self-authored, rulebook rewritten in ink that only I can read. And for the first time in my life, I feel like I\u2019m exactly where I\u2019m supposed to be\u2014answering to no one but myself.\n\n-------\nGet the image: https://ko-fi.com/s/3b495d14df\nGet the tracks: https://hyperbolicclub.bandcamp.com\n........\n\nRelax a bit with this 2 hour journey through, retro, jazz, funk music inspired by the golden era of 1980s vibes.  Featuring jazzy saxophone melodies, smooth basslines, funky guitar riffs, and soulful vibes, this retro mix will have you grooving like it's 1980. \n\nPerfect for:\n\ud83d\udcd6 Studying\n\ud83d\udcbb Coding\n\ud83d\udc68\u200d\ud83d\udcbb Working late nights\n\ud83d\udecb\ufe0f Relaxing\n\nJoin the Club: https://www.youtube.com/channel/UCd6CY32LpsfcbMwUJSJXZQw?sub_confirmation=1\n\n---------------------------------------------\nTrack List:\n\n-------------------------------------------------\n\n\n#lofi #chilllofimusic #RetroJazz #Jazz #RetroFunk #funkplaylist #analoggrooves #lofijazz #lofijazzhop #funkjazz",
+                "index": 1,
+                "viewCount": 2,
+                "lastViewedAt": 1773063855,
+                "year": 2025,
+                "thumb": "/library/metadata/15995/thumb/1769853128",
+                "art": "/library/metadata/15873/art/1769136862",
+                "parentThumb": "/library/metadata/15873/thumb/1769136862",
+                "originallyAvailableAt": "2025-01-01",
+                "addedAt": 1769853123,
+                "updatedAt": 1769853128,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/15995/thumb/1769853128"
+                    },
+                    {
+                        "alt": "",
+                        "type": "background",
+                        "url": "/library/metadata/15873/art/1769136862"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "5c000c",
+                    "topRight": "b1080f",
+                    "bottomRight": "1f0404",
+                    "bottomLeft": "af0d27"
+                },
+                "Genre": [
+                    {
+                        "tag": "Music"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "15983",
+                "key": "/library/metadata/15983/children",
+                "parentRatingKey": "15982",
+                "guid": "local://15983",
+                "parentGuid": "local://15982",
+                "type": "album",
+                "title": "",
+                "titleSort": "Unknown Album]",
+                "parentKey": "/library/metadata/15982",
+                "parentTitle": "Conhuir",
+                "summary": "What if Metallica played funk? This creative parody reimagines Metallica's heavy metal anthems like \"Enter Sandman\" and \"Nothing Else Matters\" in a funky 70s style. Imagine James Brown, Prince & Kool & The Gang jamming with Metallica, bringing a disco vibe to their iconic sound.\n\nTracklist:\n1. Seek & Destroy 0:00\r\n2. Enter Sandman 3:32\r\n3. One 7:41\r\n4. Whiskey in the Jar 13:05\r\n5. The Unforgiven 17:37\r\n6. Master of Puppets 23:17\r\n7. For Whom the Bell Tolls 27:45\r\n8. Nothing Else Matters 33:02\r\n9. Fuel 38:33\r\n10. Creeping Death 42:14\r\n11. Wherever I May Roam 45:29",
+                "index": 1,
+                "year": 2025,
+                "thumb": "/library/metadata/15983/thumb/1769853128",
+                "originallyAvailableAt": "2025-01-01",
+                "addedAt": 1769853116,
+                "updatedAt": 1769853128,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/15983/thumb/1769853128"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "580c09",
+                    "topRight": "26677a",
+                    "bottomRight": "9c3828",
+                    "bottomLeft": "a52c1b"
+                },
+                "Genre": [
+                    {
+                        "tag": "Music"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "15952",
+                "key": "/library/metadata/15952/children",
+                "parentRatingKey": "15873",
+                "guid": "local://15952",
+                "parentGuid": "plex://artist/6945b28d1d4f98cc11a93ed6",
+                "type": "album",
+                "title": "Close Enough To Forever",
+                "parentKey": "/library/metadata/15873",
+                "parentTitle": "Hyperbolic Club",
+                "summary": "Forever is always changing.\r\n\r\nWhen I was younger, it felt like a promise\u2014something distant and shining, waiting beyond the horizon. I thought forever meant endlessness, something unreachable, reserved for dreams and stars and everything that didn\u2019t fade.\r\n\r\nBut the older I get, the more I see how wrong I was. Forever isn\u2019t something out there. It\u2019s everything that\u2019s already happened, every breath I\u2019ve already taken, every memory I didn\u2019t realize I was collecting.\r\n\r\nNow, as the sun dips low and the city exhales its quiet glow, I lift my glass and think about how time doesn\u2019t need to last to matter.\r\n\r\nMaybe forever was never about duration, but depth\u2014the kind of moments that carve themselves into you and stay, even when the world moves on. I don\u2019t need endlessness anymore.\r\n\r\nI just need to be here long enough to feel it, to watch the light change, to know that for a heartbeat, I was alive\u2014and that\u2019s close enough to forever.",
+                "index": 1,
+                "viewCount": 4,
+                "skipCount": 1,
+                "lastViewedAt": 1768938189,
+                "year": 2025,
+                "thumb": "/library/metadata/15952/thumb/1768478298",
+                "art": "/library/metadata/15873/art/1769136862",
+                "parentThumb": "/library/metadata/15873/thumb/1769136862",
+                "originallyAvailableAt": "2025-12-02",
+                "addedAt": 1768478291,
+                "updatedAt": 1768478298,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "Close Enough To Forever",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/15952/thumb/1768478298"
+                    },
+                    {
+                        "alt": "Close Enough To Forever",
+                        "type": "background",
+                        "url": "/library/metadata/15873/art/1769136862"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "51161a",
+                    "topRight": "9a3c17",
+                    "bottomRight": "9b3a1d",
+                    "bottomLeft": "99383f"
+                }
+            },
+            {
+                "ratingKey": "15938",
+                "key": "/library/metadata/15938/children",
+                "parentRatingKey": "15873",
+                "guid": "local://15938",
+                "parentGuid": "plex://artist/6945b28d1d4f98cc11a93ed6",
+                "type": "album",
+                "title": "Every Note An Exhale",
+                "parentKey": "/library/metadata/15873",
+                "parentTitle": "Hyperbolic Club",
+                "summary": "I\u2019ve played for years\u2014crowds, clubs, strangers with drinks in their hands and no reason to listen. But the truth is, the best songs I\u2019ve ever played were the ones no one heard. Nights like this, sitting by the window with the city lights painting my reflection, bass in hand, silence waiting to be broken. I pluck a single note and let it drift. It\u2019s not for applause\u2014it\u2019s for air. For the part of me that still believes sound can make sense of what words can\u2019t.\r\n\r\nThe older I get, the more I realize music isn\u2019t about perfection. It\u2019s about release. Every note is an exhale, every pause a heartbeat I didn\u2019t notice before. I used to think I played to prove something\u2014to be seen, remembered, admired. But now I know I play to feel lighter. To let the day leave my chest in waves of sound. And when the last note fades, I don\u2019t need the room to cheer. The quiet that follows is enough\u2014it\u2019s the sound of me finally breathing again.",
+                "index": 1,
+                "viewCount": 12,
+                "skipCount": 1,
+                "lastViewedAt": 1770568263,
+                "year": 2025,
+                "thumb": "/library/metadata/15938/thumb/1768478295",
+                "art": "/library/metadata/15873/art/1769136862",
+                "parentThumb": "/library/metadata/15873/thumb/1769136862",
+                "originallyAvailableAt": "2025-12-13",
+                "addedAt": 1768478284,
+                "updatedAt": 1768478295,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "Every Note An Exhale",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/15938/thumb/1768478295"
+                    },
+                    {
+                        "alt": "Every Note An Exhale",
+                        "type": "background",
+                        "url": "/library/metadata/15873/art/1769136862"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "5c010a",
+                    "topRight": "b10803",
+                    "bottomRight": "76282b",
+                    "bottomLeft": "843a31"
+                }
+            },
+            {
+                "ratingKey": "15936",
+                "key": "/library/metadata/15936/children",
+                "parentRatingKey": "15873",
+                "guid": "local://15936",
+                "parentGuid": "plex://artist/6945b28d1d4f98cc11a93ed6",
+                "type": "album",
+                "title": "Don't Chase Anymore",
+                "parentKey": "/library/metadata/15873",
+                "parentTitle": "Hyperbolic Club",
+                "summary": "",
+                "index": 1,
+                "viewCount": 1,
+                "skipCount": 1,
+                "lastViewedAt": 1768833015,
+                "year": 2026,
+                "thumb": "/library/metadata/15936/thumb/1768478287",
+                "art": "/library/metadata/15873/art/1769136862",
+                "parentThumb": "/library/metadata/15873/thumb/1769136862",
+                "originallyAvailableAt": "2026-01-02",
+                "addedAt": 1768478278,
+                "updatedAt": 1768478287,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "Don't Chase Anymore",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/15936/thumb/1768478287"
+                    },
+                    {
+                        "alt": "Don't Chase Anymore",
+                        "type": "background",
+                        "url": "/library/metadata/15873/art/1769136862"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "5a0608",
+                    "topRight": "a1312b",
+                    "bottomRight": "a42b26",
+                    "bottomLeft": "963f24"
+                }
+            },
+            {
+                "ratingKey": "15920",
+                "key": "/library/metadata/15920/children",
+                "parentRatingKey": "15873",
+                "guid": "local://15920",
+                "parentGuid": "plex://artist/6945b28d1d4f98cc11a93ed6",
+                "type": "album",
+                "title": "Learned The Hard Way",
+                "parentKey": "/library/metadata/15873",
+                "parentTitle": "Hyperbolic Club",
+                "summary": "I used to think wisdom came from books, from long talks with people who seemed to have it all figured out. I\u2019d listen, nod, pretend to understand \u2014 but truth never sticks that easily. It needs to bruise you first.\r\n\r\nI learned most things the hard way. Not because I wanted to, but because I didn\u2019t know any better. I stayed when I should\u2019ve left. Spoke when I would\u2019ve kept quiet. Chased things that only wanted to run. Every lesson cost something \u2014 a friend, a chance, a version of myself I thought I needed.\r\n\r\nThere\u2019s a kind of clarity that only arrives after loss. Not the dramatic kind \u2014 just the slow realization that you were wrong, and that\u2019s okay. I don\u2019t flinch at mistakes anymore. They built whatever calm I have now.\r\n\r\nThese days, I play my songs slower. I talk less. I listen more. I let people leave, and I let myself stay. The rhythm of life feels different once you stop forcing it.\r\n\r\nEverything I know now came the hard way \u2014 but I wouldn\u2019t trade the scars. They\u2019re proof I tried, and somehow, that\u2019s enough.",
+                "index": 1,
+                "viewCount": 26,
+                "skipCount": 2,
+                "lastViewedAt": 1770651427,
+                "year": 2025,
+                "thumb": "/library/metadata/15920/thumb/1768478288",
+                "art": "/library/metadata/15873/art/1769136862",
+                "parentThumb": "/library/metadata/15873/thumb/1769136862",
+                "originallyAvailableAt": "2025-11-21",
+                "addedAt": 1768478273,
+                "updatedAt": 1768478288,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "Learned The Hard Way",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/15920/thumb/1768478288"
+                    },
+                    {
+                        "alt": "Learned The Hard Way",
+                        "type": "background",
+                        "url": "/library/metadata/15873/art/1769136862"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "501819",
+                    "topRight": "9f322f",
+                    "bottomRight": "9d371e",
+                    "bottomLeft": "a22e31"
+                }
+            },
+            {
+                "ratingKey": "15906",
+                "key": "/library/metadata/15906/children",
+                "parentRatingKey": "15873",
+                "guid": "local://15906",
+                "parentGuid": "plex://artist/6945b28d1d4f98cc11a93ed6",
+                "type": "album",
+                "title": "Good Guys Bleed Quietly",
+                "parentKey": "/library/metadata/15873",
+                "parentTitle": "Hyperbolic Club",
+                "summary": "No one warns you that decency comes with a bill. You pay it in silence, in the moments you choose not to fight back. People love the calm ones, the patient ones \u2014 until patience makes you invisible.\r\n\r\nI used to think being good meant being steady, that restraint was strength. I bit my tongue, kept my promises, forgave more than I should have. I wore integrity like a suit \u2014 pressed, presentable, and quietly bleeding underneath.\r\n\r\nThe world doesn\u2019t clap for quiet virtues. It rewards the loud, the ruthless, the ones who never hesitate to take. I learned that lesson late \u2014 maybe too late. But I learned it well.\r\n\r\nNow, I still play it cool, still keep the tie straight and the tone low. But the difference is, I no longer mistake softness for goodness. There\u2019s a kind of strength that speaks softly \u2014 not out of fear, but control.\r\n\r\nBecause good guys still bleed.\r\nThey just don\u2019t make a scene about it.",
+                "index": 1,
+                "viewCount": 20,
+                "lastViewedAt": 1768937925,
+                "year": 2026,
+                "thumb": "/library/metadata/15906/thumb/1768394678",
+                "art": "/library/metadata/15873/art/1769136862",
+                "parentThumb": "/library/metadata/15873/thumb/1769136862",
+                "originallyAvailableAt": "2026-01-10",
+                "addedAt": 1768394671,
+                "updatedAt": 1768394678,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "Good Guys Bleed Quietly",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/15906/thumb/1768394678"
+                    },
+                    {
+                        "alt": "Good Guys Bleed Quietly",
+                        "type": "background",
+                        "url": "/library/metadata/15873/art/1769136862"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "4a200a",
+                    "topRight": "94411e",
+                    "bottomRight": "8b2413",
+                    "bottomLeft": "993c1a"
+                }
+            },
+            {
+                "ratingKey": "15889",
+                "key": "/library/metadata/15889/children",
+                "parentRatingKey": "15873",
+                "guid": "local://15889",
+                "parentGuid": "plex://artist/6945b28d1d4f98cc11a93ed6",
+                "type": "album",
+                "title": "The Price of Silence",
+                "titleSort": "Price of Silence",
+                "parentKey": "/library/metadata/15873",
+                "parentTitle": "Hyperbolic Club",
+                "summary": "They say music is what feelings sound like when words run out. I used to believe that. Maybe I still do, though these days, I find myself wondering if I\u2019ve been hiding behind notes instead of facing the silence between them.\r\n\r\nI sit at the keys every night, coaxing out phrases that drift into smoke and vanish like dreams at dawn. People think I play because I love it, because it keeps me alive. Truth is, I play because I\u2019m afraid of what I\u2019ll hear if I stop. Silence isn\u2019t just an absence of sound\u2014it\u2019s a mirror. It shows you things you\u2019d rather forget, things you\u2019d rather drown under chords and progressions.\r\n\r\nOnce, I thought music would buy me peace. That if I played enough, with enough heart, I\u2019d outpace the loneliness echoing in the background. But silence has a way of collecting interest. Every note I strike delays the debt, but it never erases it.\r\n\r\nThe truth is, silence is expensive. It demands you face yourself without disguise. And one day, when the room empties and the last note fades, it comes to collect.\r\n\r\nI\u2019m learning now that maybe the price of silence is honesty. And maybe, just maybe, I\u2019m ready to pay.",
+                "index": 1,
+                "viewCount": 24,
+                "lastViewedAt": 1768938418,
+                "year": 2025,
+                "thumb": "/library/metadata/15889/thumb/1768394676",
+                "art": "/library/metadata/15873/art/1769136862",
+                "parentThumb": "/library/metadata/15873/thumb/1769136862",
+                "originallyAvailableAt": "2025-12-20",
+                "addedAt": 1768394667,
+                "updatedAt": 1768394676,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "The Price of Silence",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/15889/thumb/1768394676"
+                    },
+                    {
+                        "alt": "The Price of Silence",
+                        "type": "background",
+                        "url": "/library/metadata/15873/art/1769136862"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "590a12",
+                    "topRight": "b20217",
+                    "bottomRight": "b20215",
+                    "bottomLeft": "8b0f1d"
+                }
+            }
+        ]
+    }
+}

@@ -5,6 +5,8 @@ public actor PlexClient {
     public nonisolated let baseURL: URL
     private nonisolated let token: String
     private let http: PlexHTTP
+    /// Smart playlist id → whether it's Plex's ❤️ Tracks (needs a detail request, so cached).
+    private var favoritesPlaylists: [String: Bool] = [:]
 
     /// Items per page when listing; Plex handles a few hundred comfortably.
     static let pageSize = 200
@@ -30,13 +32,14 @@ public actor PlexClient {
 
     /// Favorite tracks in a library, most recently hearted first. Fetches every page.
     public func favorites(in section: MusicSection) async throws(PlexError) -> [Track] {
-        try await allTracks(
-            path: "/library/sections/\(section.id)/all",
+        try await listing(
+            PlexTrackDTO.self, path: "/library/sections/\(section.id)/all",
             query: [
                 URLQueryItem(name: "type", value: "10"),
                 URLQueryItem(name: "userRating>>", value: String(Int(favoriteRatingThreshold))),
                 URLQueryItem(name: "sort", value: "lastRatedAt:desc"),
-            ])
+            ]
+        ).items.map(Track.init)
     }
 
     /// Searches artists, albums and tracks in `section`. Plex matches words in titles,
@@ -66,6 +69,9 @@ public actor PlexClient {
                 results.artists += hub.directories.filter { inSection($0.librarySectionID) }.map(Artist.init)
             case "album":
                 results.albums += hub.directories.filter { inSection($0.librarySectionID) }.map(Album.init)
+            case "playlist":
+                // Playlists aren't in a library section: keep audio ones.
+                results.playlists += try await keptPlaylists(hub.playlists)
             default:
                 continue
             }
@@ -82,21 +88,68 @@ public actor PlexClient {
             .joined(separator: " ")
     }
 
+    /// Audio playlists, regular ones first, without Plex's ❤️ Tracks (the Favorites tab is that)
+    /// and without empty ones.
+    public func playlists() async throws(PlexError) -> [Playlist] {
+        let url = try baseURL.plexURL(path: "/playlists", query: [URLQueryItem(name: "playlistType", value: "audio")])
+        let dtos = try await http.decode(PlexResponse<PlexPlaylistDTO>.self, from: http.request(.get, url, token: token))
+            .container.items
+        let kept = try await keptPlaylists(dtos)
+        return kept.filter { !$0.isSmart } + kept.filter(\.isSmart)
+    }
+
+    /// The tracks of `playlist`, in playlist order.
+    public func tracks(ofPlaylist playlist: Playlist) async throws(PlexError) -> [Track] {
+        try await listing(PlexTrackDTO.self, path: "/playlists/\(playlist.id)/items", query: []).items.map(Track.init)
+    }
+
+    /// Tracks in `section`; `limit` fetches just the first items (shelves), nil fetches all.
+    public func tracks(in section: MusicSection, sort: TrackSort, limit: Int? = nil) async throws(PlexError)
+        -> CatalogPage<Track>
+    {
+        let page = try await listing(
+            PlexTrackDTO.self, path: "/library/sections/\(section.id)/all",
+            query: [URLQueryItem(name: "type", value: "10"), URLQueryItem(name: "sort", value: sort.plexValue)],
+            limit: limit)
+        return CatalogPage(items: page.items.map(Track.init), total: page.total)
+    }
+
+    public func artists(in section: MusicSection, sort: ArtistSort, limit: Int? = nil) async throws(PlexError)
+        -> CatalogPage<Artist>
+    {
+        let page = try await listing(
+            PlexDirectoryItemDTO.self, path: "/library/sections/\(section.id)/all",
+            query: [URLQueryItem(name: "type", value: "8"), URLQueryItem(name: "sort", value: sort.plexValue)],
+            limit: limit)
+        return CatalogPage(items: page.items.map(Artist.init), total: page.total)
+    }
+
+    public func albums(in section: MusicSection, sort: AlbumSort, limit: Int? = nil) async throws(PlexError)
+        -> CatalogPage<Album>
+    {
+        let page = try await listing(
+            PlexDirectoryItemDTO.self, path: "/library/sections/\(section.id)/all",
+            query: [URLQueryItem(name: "type", value: "9"), URLQueryItem(name: "sort", value: sort.plexValue)],
+            limit: limit)
+        return CatalogPage(items: page.items.map(Album.init), total: page.total)
+    }
+
     /// Every track by `artist` in `section`, most played first (the library is track-centric,
     /// so plays matter more than album order).
     public func tracks(ofArtist artist: Artist, in section: MusicSection) async throws(PlexError) -> [Track] {
-        try await allTracks(
-            path: "/library/sections/\(section.id)/all",
+        try await listing(
+            PlexTrackDTO.self, path: "/library/sections/\(section.id)/all",
             query: [
                 URLQueryItem(name: "type", value: "10"),
                 URLQueryItem(name: "artist.id", value: artist.id),
                 URLQueryItem(name: "sort", value: "viewCount:desc"),
-            ])
+            ]
+        ).items.map(Track.init)
     }
 
     /// The tracks of `album`, in album order.
     public func tracks(ofAlbum album: Album) async throws(PlexError) -> [Track] {
-        try await allTracks(path: "/library/metadata/\(album.id)/children", query: [])
+        try await listing(PlexTrackDTO.self, path: "/library/metadata/\(album.id)/children", query: []).items.map(Track.init)
     }
 
     /// Hearts (5 stars) or clears the rating of a track. Syncs with every Plex client.
@@ -149,22 +202,45 @@ public actor PlexClient {
             ])
     }
 
-    /// Fetches every page of a track listing.
-    private func allTracks(path: String, query: [URLQueryItem]) async throws(PlexError) -> [Track] {
-        var tracks: [Track] = []
+    /// Audio playlists with tracks, minus ❤️ Tracks.
+    private func keptPlaylists(_ dtos: [PlexPlaylistDTO]) async throws(PlexError) -> [Playlist] {
+        var kept: [Playlist] = []
+        for dto in dtos where dto.isAudioWithTracks {
+            if dto.smart == true, try await isFavoritesPlaylist(dto.ratingKey) { continue }
+            kept.append(Playlist(dto))
+        }
+        return kept
+    }
+
+    private func isFavoritesPlaylist(_ id: String) async throws(PlexError) -> Bool {
+        if let known = favoritesPlaylists[id] { return known }
+        let url = try baseURL.plexURL(path: "/playlists/\(id)")
+        let detail = try await http.decode(PlexResponse<PlexPlaylistDTO>.self, from: http.request(.get, url, token: token))
+        let isFavorites = Playlist.isFavoritesRule(detail.container.items.first?.content)
+        favoritesPlaylists[id] = isFavorites
+        return isFavorites
+    }
+
+    /// Fetches a listing page by page: all of it, or the first `limit` items. Plex needs both
+    /// `X-Plex-Container-Start` and `-Size` to page (Size alone is ignored).
+    private func listing<DTO: Decodable>(
+        _ type: DTO.Type, path: String, query: [URLQueryItem], limit: Int? = nil
+    ) async throws(PlexError) -> (items: [DTO], total: Int) {
+        var items: [DTO] = []
         while true {
+            let size = min(Self.pageSize, (limit ?? .max) - items.count)
             let url = try baseURL.plexURL(
                 path: path,
                 query: query + [
-                    URLQueryItem(name: "X-Plex-Container-Start", value: String(tracks.count)),
-                    URLQueryItem(name: "X-Plex-Container-Size", value: String(Self.pageSize)),
+                    URLQueryItem(name: "X-Plex-Container-Start", value: String(items.count)),
+                    URLQueryItem(name: "X-Plex-Container-Size", value: String(size)),
                 ])
-            let page = try await http.decode(
-                PlexResponse<PlexTrackDTO>.self, from: http.request(.get, url, token: token)
-            ).container
-            tracks += page.items.map(Track.init)
-            let total = page.totalSize ?? tracks.count
-            if page.items.isEmpty || tracks.count >= total { return tracks }
+            let page = try await http.decode(PlexResponse<DTO>.self, from: http.request(.get, url, token: token)).container
+            items += page.items
+            let total = page.totalSize ?? items.count
+            if page.items.isEmpty || items.count >= total || items.count >= (limit ?? .max) {
+                return (items, total)
+            }
         }
     }
 }

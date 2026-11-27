@@ -16,10 +16,13 @@ Music only: library type `artist` (sectionType 8). Ignore movie/show/photo endpo
 | Purpose | Endpoint | Verified |
 |---|---|---|
 | Music libraries | `GET /library/sections` (filter `type == "artist"`; use "Música" id 3, ignore "Audiolibros" id 5) | ✅ `sections.json` |
-| Artists | `GET /library/sections/{id}/all?type=8` | ☐ |
-| Albums | `GET /library/sections/{id}/all?type=9` | ☐ |
+| Artists | `GET /library/sections/{id}/all?type=8&sort=titleSort` (or `viewCount:desc`); 556 | ✅ `library-artists.json` |
+| Albums | `GET /library/sections/{id}/all?type=9&sort=titleSort` (or `addedAt:desc`); 741 | ✅ `library-albums.json` |
+| Tracks | `GET /library/sections/{id}/all?type=10&sort=addedAt:desc` (or `titleSort`, `viewCount:desc`); 981 | ✅ `library-tracks.json` |
 | Tracks of album | `GET /library/metadata/{albumId}/children` | ☐ |
-| Playlists | `GET /playlists?playlistType=audio` | ✅ `playlists.json` |
+| Playlists | `GET /playlists?playlistType=audio` → `smart`, `leafCount`, `duration`, `thumb` (own image, optional) or `composite` (mosaic) | ✅ `playlists.json` |
+| Playlist detail | `GET /playlists/{id}`: smart playlists carry their rule in `content` (double percent-encoded URI) | ✅ `playlist-favorites-detail.json`, `playlist-fresh-detail.json` |
+| Playlist tracks | `GET /playlists/{id}/items` | ✅ `favorites-items.json` |
 | Artwork | `GET /photo/:/transcode?width=600&height=600&minSize=1&upscale=1&url=<thumb path>` → JPEG | ✅ |
 | Stream | `Media[0].Part[0].key` direct play (`?X-Plex-Token=`), supports HTTP Range (206) | ✅ |
 | Favorites (smart playlist) | `GET /playlists/{❤️ Tracks id}/items` (Plex's built-in "❤️ Tracks") | ✅ `favorites-items.json` |
@@ -43,4 +46,8 @@ Music only: library type `artist` (sectionType 8). Ignore movie/show/photo endpo
 - Coverage (list endpoint, 981 tracks): thumb 948, parentYear 936, Genre 164, Mood 0. Mood only appears on detail requests.
 - Artist radio (`Stations` on the artist, played via `POST /playQueues?type=audio&uri=server://{machineId}/com.plexapp.plugins.library{stationKey}`) returned only 1 track. Not useful.
 - Search matches words in titles only: searching an artist's name returns the artist but none of their tracks (open the artist). `+` in a query must be sent as `%2B`. An unbalanced `(`, `)` or `"` in the query makes it fail with HTTP 500 (strip them; balanced parentheses and other symbols are fine).
+- Paging needs **both** `X-Plex-Container-Start` and `X-Plex-Container-Size`; `Size` alone is ignored (the whole list comes back).
+- `GET /library/sections/{id}/recentlyAdded` returns albums, not tracks: use `type=10&sort=addedAt:desc` for recent tracks.
+- Plex's built-in ❤️ Tracks is the smart playlist whose rule is only `track.userRating>>=4` (Fresh ❤️ adds a date filter). Sonido hides it from playlists, since the Favorites tab is that list.
+- Search's `playlist` hub items have no `librarySectionID`; filter on `playlistType == "audio"`.
 - Responses are paged with `X-Plex-Container-Start` / `X-Plex-Container-Size`. Use `Size=0` to get just `totalSize`.

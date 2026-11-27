@@ -80,6 +80,22 @@ struct PlexDirectoryItemDTO: Decodable {
     let librarySectionID: Int?
 }
 
+/// A playlist (`/playlists`, its detail, the search hub).
+struct PlexPlaylistDTO: Decodable {
+    let ratingKey: String
+    let title: String
+    let smart: Bool?
+    let playlistType: String?
+    let leafCount: Int?
+    let duration: Int?
+    let thumb: String?
+    let composite: String?
+    /// Smart playlists' rule, only on the detail request.
+    let content: String?
+
+    var isAudioWithTracks: Bool { (playlistType ?? "audio") == "audio" && (leafCount ?? 0) > 0 }
+}
+
 /// `GET /hubs/search`: one hub per result type, across **every** library on the server
 /// (`sectionId` is ignored). Only the music hubs are decoded; the rest (movies, shows, actors,
 /// photos…) have other shapes and are skipped.
@@ -100,6 +116,7 @@ struct PlexHubDTO: Decodable {
     let type: String
     let tracks: [PlexTrackDTO]
     let directories: [PlexDirectoryItemDTO]
+    let playlists: [PlexPlaylistDTO]
 
     enum CodingKeys: String, CodingKey {
         case type
@@ -109,16 +126,10 @@ struct PlexHubDTO: Decodable {
     init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         type = try c.decode(String.self, forKey: .type)
-        switch type {
-        case "track":
-            tracks = try c.decodeIfPresent([PlexTrackDTO].self, forKey: .metadata) ?? []
-            directories = []
-        case "artist", "album":
-            tracks = []
-            directories = try c.decodeIfPresent([PlexDirectoryItemDTO].self, forKey: .metadata) ?? []
-        default:
-            tracks = []
-            directories = []
-        }
+        tracks = type == "track" ? try c.decodeIfPresent([PlexTrackDTO].self, forKey: .metadata) ?? [] : []
+        directories =
+            ["artist", "album"].contains(type)
+            ? try c.decodeIfPresent([PlexDirectoryItemDTO].self, forKey: .metadata) ?? [] : []
+        playlists = type == "playlist" ? try c.decodeIfPresent([PlexPlaylistDTO].self, forKey: .metadata) ?? [] : []
     }
 }

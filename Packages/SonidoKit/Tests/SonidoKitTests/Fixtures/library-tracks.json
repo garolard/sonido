@@ -1,0 +1,1145 @@
+{
+    "MediaContainer": {
+        "size": 20,
+        "totalSize": 981,
+        "offset": 0,
+        "allowSync": true,
+        "art": "/:/resources/artist-fanart.jpg",
+        "identifier": "com.plexapp.plugins.library",
+        "librarySectionID": 3,
+        "librarySectionTitle": "M\u00fasica",
+        "librarySectionUUID": "00000000-0000-4000-8000-000000000001",
+        "mediaTagPrefix": "/system/bundle/media/flags/",
+        "mediaTagVersion": 1792751779,
+        "nocache": true,
+        "thumb": "/:/resources/artist.png",
+        "title1": "M\u00fasica",
+        "title2": "All Artists",
+        "viewGroup": "artist",
+        "viewMode": 65592,
+        "Metadata": [
+            {
+                "ratingKey": "16716",
+                "key": "/library/metadata/16716",
+                "parentRatingKey": "16715",
+                "grandparentRatingKey": "16688",
+                "guid": "local://16716",
+                "parentGuid": "local://16715",
+                "grandparentGuid": "local://16688",
+                "type": "track",
+                "title": "Last Night, Shinjuku",
+                "grandparentKey": "/library/metadata/16688",
+                "parentKey": "/library/metadata/16715",
+                "grandparentTitle": "garolard",
+                "parentTitle": "Last Night, Shinjuku",
+                "summary": "",
+                "parentIndex": 1,
+                "userRating": 10.0,
+                "viewCount": 14,
+                "skipCount": 1,
+                "lastViewedAt": 1795775100,
+                "lastRatedAt": 1795783322,
+                "parentYear": 2026,
+                "thumb": "/library/metadata/16715/thumb/1795650261",
+                "parentThumb": "/library/metadata/16715/thumb/1795650261",
+                "duration": 300024,
+                "addedAt": 1795650259,
+                "Media": [
+                    {
+                        "id": 19366,
+                        "duration": 300024,
+                        "bitrate": 178,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 19430,
+                                "key": "/library/parts/19430/1795650209/file.mp3",
+                                "duration": 300024,
+                                "file": "/data/media/Music/HarmonicBot Records/Last Night, Shinjuku.mp3",
+                                "size": 7515540,
+                                "container": "mp3",
+                                "hasThumbnail": "1"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "Last Night, Shinjuku",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/16715/thumb/1795650261"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "16707",
+                "key": "/library/metadata/16707",
+                "parentRatingKey": "16706",
+                "grandparentRatingKey": "16688",
+                "guid": "local://16707",
+                "parentGuid": "local://16706",
+                "grandparentGuid": "local://16688",
+                "type": "track",
+                "title": "All of Them",
+                "grandparentKey": "/library/metadata/16688",
+                "parentKey": "/library/metadata/16706",
+                "grandparentTitle": "garolard",
+                "parentTitle": "All of Them",
+                "summary": "",
+                "parentIndex": 1,
+                "userRating": 10.0,
+                "viewCount": 2,
+                "lastViewedAt": 1795737003,
+                "lastRatedAt": 1795783329,
+                "parentYear": 2026,
+                "thumb": "/library/metadata/16706/thumb/1795619870",
+                "parentThumb": "/library/metadata/16706/thumb/1795619870",
+                "duration": 422832,
+                "addedAt": 1795619867,
+                "Media": [
+                    {
+                        "id": 19362,
+                        "duration": 422832,
+                        "bitrate": 184,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 19426,
+                                "key": "/library/parts/19426/1795619798/file.mp3",
+                                "duration": 422832,
+                                "file": "/data/media/Music/HarmonicBot Records/All of Them.mp3",
+                                "size": 10576128,
+                                "container": "mp3",
+                                "hasThumbnail": "1"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "All of Them",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/16706/thumb/1795619870"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "16708",
+                "key": "/library/metadata/16708",
+                "parentRatingKey": "16712",
+                "grandparentRatingKey": "16688",
+                "guid": "local://16708",
+                "parentGuid": "local://16712",
+                "grandparentGuid": "local://16688",
+                "type": "track",
+                "title": "HOOKED ON MY OWN GAME",
+                "grandparentKey": "/library/metadata/16688",
+                "parentKey": "/library/metadata/16712",
+                "grandparentTitle": "garolard",
+                "parentTitle": "Hooked on my Own Game",
+                "originalTitle": "garolard",
+                "summary": "",
+                "index": 1,
+                "parentIndex": 1,
+                "viewCount": 1,
+                "skipCount": 1,
+                "lastViewedAt": 1795621665,
+                "parentYear": 2026,
+                "thumb": "/library/metadata/16712/thumb/1795620560",
+                "parentThumb": "/library/metadata/16712/thumb/1795620560",
+                "duration": 228792,
+                "addedAt": 1795619867,
+                "Media": [
+                    {
+                        "id": 19363,
+                        "duration": 228792,
+                        "bitrate": 195,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 19427,
+                                "key": "/library/parts/19427/1795619847/file.mp3",
+                                "duration": 228792,
+                                "file": "/data/media/Music/HarmonicBot Records/HOOKED ON MY OWN GAME.mp3",
+                                "size": 6355571,
+                                "container": "mp3",
+                                "hasThumbnail": "1"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "HOOKED ON MY OWN GAME",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/16712/thumb/1795620560"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "16709",
+                "key": "/library/metadata/16709",
+                "parentRatingKey": "16713",
+                "grandparentRatingKey": "16688",
+                "guid": "local://16709",
+                "parentGuid": "local://16713",
+                "grandparentGuid": "local://16688",
+                "type": "track",
+                "title": "I Just Wanna Feel the Night",
+                "grandparentKey": "/library/metadata/16688",
+                "parentKey": "/library/metadata/16713",
+                "grandparentTitle": "garolard",
+                "parentTitle": "I Just Wanna Feel the Night",
+                "originalTitle": "garolard",
+                "summary": "",
+                "index": 1,
+                "parentIndex": 1,
+                "viewCount": 1,
+                "skipCount": 1,
+                "lastViewedAt": 1795773257,
+                "parentYear": 2026,
+                "thumb": "/library/metadata/16713/thumb/1795620576",
+                "parentThumb": "/library/metadata/16713/thumb/1795620576",
+                "duration": 338424,
+                "addedAt": 1795619867,
+                "Media": [
+                    {
+                        "id": 19364,
+                        "duration": 338424,
+                        "bitrate": 187,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 19428,
+                                "key": "/library/parts/19428/1795619827/file.mp3",
+                                "duration": 338424,
+                                "file": "/data/media/Music/HarmonicBot Records/I Just Wanna Feel the Night.mp3",
+                                "size": 8551484,
+                                "container": "mp3",
+                                "hasThumbnail": "1"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "I Just Wanna Feel the Night",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/16713/thumb/1795620576"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "16710",
+                "key": "/library/metadata/16710",
+                "parentRatingKey": "16711",
+                "grandparentRatingKey": "16688",
+                "guid": "local://16710",
+                "parentGuid": "local://16711",
+                "grandparentGuid": "local://16688",
+                "type": "track",
+                "title": "Ticket to Olympia",
+                "grandparentKey": "/library/metadata/16688",
+                "parentKey": "/library/metadata/16711",
+                "grandparentTitle": "garolard",
+                "parentTitle": "Ticket to Olympia",
+                "originalTitle": "garolard",
+                "summary": "",
+                "index": 1,
+                "parentIndex": 1,
+                "userRating": 10.0,
+                "viewCount": 5,
+                "lastViewedAt": 1795775687,
+                "lastRatedAt": 1795783324,
+                "parentYear": 2026,
+                "thumb": "/library/metadata/16711/thumb/1795620588",
+                "parentThumb": "/library/metadata/16711/thumb/1795620588",
+                "duration": 279600,
+                "addedAt": 1795619867,
+                "Media": [
+                    {
+                        "id": 19365,
+                        "duration": 279600,
+                        "bitrate": 185,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 19429,
+                                "key": "/library/parts/19429/1795619738/file.mp3",
+                                "duration": 279600,
+                                "file": "/data/media/Music/HarmonicBot Records/Ticket to Olympia.mp3",
+                                "size": 7586073,
+                                "container": "mp3",
+                                "hasThumbnail": "1"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "Ticket to Olympia",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/16711/thumb/1795620588"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "16703",
+                "key": "/library/metadata/16703",
+                "parentRatingKey": "16704",
+                "grandparentRatingKey": "16688",
+                "guid": "local://16703",
+                "parentGuid": "local://16704",
+                "grandparentGuid": "local://16688",
+                "type": "track",
+                "title": "Student Discount (Bangkok Night)",
+                "grandparentKey": "/library/metadata/16688",
+                "parentKey": "/library/metadata/16704",
+                "grandparentTitle": "garolard",
+                "parentTitle": "Student Discount (Bangkok Night)",
+                "originalTitle": "garolard",
+                "summary": "",
+                "index": 1,
+                "parentIndex": 1,
+                "userRating": 10.0,
+                "viewCount": 55,
+                "skipCount": 6,
+                "lastViewedAt": 1795783396,
+                "lastRatedAt": 1795771073,
+                "parentYear": 2026,
+                "thumb": "/library/metadata/16704/thumb/1795619522",
+                "parentThumb": "/library/metadata/16704/thumb/1795619522",
+                "duration": 241224,
+                "addedAt": 1795619416,
+                "Media": [
+                    {
+                        "id": 19361,
+                        "duration": 241224,
+                        "bitrate": 188,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 19425,
+                                "key": "/library/parts/19425/1795619349/file.mp3",
+                                "duration": 241224,
+                                "file": "/data/media/Music/HarmonicBot Records/Student Discount (Bangkok Night).mp3",
+                                "size": 6480502,
+                                "container": "mp3",
+                                "hasThumbnail": "1"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "Student Discount (Bangkok Night)",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/16704/thumb/1795619522"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "16263",
+                "key": "/library/metadata/16263",
+                "parentRatingKey": "16230",
+                "grandparentRatingKey": "12102",
+                "guid": "local://16263",
+                "parentGuid": "local://16230",
+                "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5ec9",
+                "type": "track",
+                "title": "",
+                "titleSort": "You Go to My Head",
+                "grandparentKey": "/library/metadata/12102",
+                "parentKey": "/library/metadata/16230",
+                "grandparentTitle": "Various Artists",
+                "summary": "",
+                "parentIndex": 1,
+                "art": "/library/metadata/12102/art/1753367936",
+                "grandparentThumb": "/library/metadata/12102/thumb/1753367936",
+                "grandparentArt": "/library/metadata/12102/art/1753367936",
+                "duration": 340950,
+                "addedAt": 1773607140,
+                "updatedAt": 1773607146,
+                "Media": [
+                    {
+                        "id": 18338,
+                        "duration": 340950,
+                        "bitrate": 192,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 18402,
+                                "key": "/library/parts/18402/1773606327/file.mp3",
+                                "duration": 340950,
+                                "file": "/data/media/MediaLibrary/Music/You Go to My Head.mp3",
+                                "size": 8192020,
+                                "container": "mp3"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/12102/thumb/1753367936"
+                    },
+                    {
+                        "alt": "",
+                        "type": "background",
+                        "url": "/library/metadata/12102/art/1753367936"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "16258",
+                "key": "/library/metadata/16258",
+                "parentRatingKey": "16230",
+                "grandparentRatingKey": "12102",
+                "guid": "local://16258",
+                "parentGuid": "local://16230",
+                "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5ec9",
+                "type": "track",
+                "title": "",
+                "titleSort": "Mellowtones - Round Midnight",
+                "grandparentKey": "/library/metadata/12102",
+                "parentKey": "/library/metadata/16230",
+                "grandparentTitle": "Various Artists",
+                "summary": "",
+                "parentIndex": 1,
+                "art": "/library/metadata/12102/art/1753367936",
+                "grandparentThumb": "/library/metadata/12102/thumb/1753367936",
+                "grandparentArt": "/library/metadata/12102/art/1753367936",
+                "duration": 301152,
+                "addedAt": 1773607139,
+                "updatedAt": 1773607145,
+                "Media": [
+                    {
+                        "id": 18333,
+                        "duration": 301152,
+                        "bitrate": 192,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 18397,
+                                "key": "/library/parts/18397/1773606442/file.mp3",
+                                "duration": 301152,
+                                "file": "/data/media/MediaLibrary/Music/The Mellowtones - Round Midnight.mp3",
+                                "size": 7228268,
+                                "container": "mp3"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/12102/thumb/1753367936"
+                    },
+                    {
+                        "alt": "",
+                        "type": "background",
+                        "url": "/library/metadata/12102/art/1753367936"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "16253",
+                "key": "/library/metadata/16253",
+                "parentRatingKey": "16230",
+                "grandparentRatingKey": "12102",
+                "guid": "local://16253",
+                "parentGuid": "local://16230",
+                "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5ec9",
+                "type": "track",
+                "title": "",
+                "titleSort": "Rasmus H Thomsen Trio - Like Someone In Love",
+                "grandparentKey": "/library/metadata/12102",
+                "parentKey": "/library/metadata/16230",
+                "grandparentTitle": "Various Artists",
+                "summary": "",
+                "parentIndex": 1,
+                "art": "/library/metadata/12102/art/1753367936",
+                "grandparentThumb": "/library/metadata/12102/thumb/1753367936",
+                "grandparentArt": "/library/metadata/12102/art/1753367936",
+                "duration": 213456,
+                "addedAt": 1773607139,
+                "updatedAt": 1773607145,
+                "Media": [
+                    {
+                        "id": 18328,
+                        "duration": 213456,
+                        "bitrate": 192,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 18392,
+                                "key": "/library/parts/18392/1773606180/file.mp3",
+                                "duration": 213456,
+                                "file": "/data/media/MediaLibrary/Music/Rasmus H Thomsen Trio - Like Someone In Love.mp3",
+                                "size": 5123564,
+                                "container": "mp3"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/12102/thumb/1753367936"
+                    },
+                    {
+                        "alt": "",
+                        "type": "background",
+                        "url": "/library/metadata/12102/art/1753367936"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "16254",
+                "key": "/library/metadata/16254",
+                "parentRatingKey": "16230",
+                "grandparentRatingKey": "12102",
+                "guid": "local://16254",
+                "parentGuid": "local://16230",
+                "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5ec9",
+                "type": "track",
+                "title": "",
+                "titleSort": "Rasmus H Thomsen Trio - The Path",
+                "grandparentKey": "/library/metadata/12102",
+                "parentKey": "/library/metadata/16230",
+                "grandparentTitle": "Various Artists",
+                "summary": "",
+                "parentIndex": 1,
+                "art": "/library/metadata/12102/art/1753367936",
+                "grandparentThumb": "/library/metadata/12102/thumb/1753367936",
+                "grandparentArt": "/library/metadata/12102/art/1753367936",
+                "duration": 144288,
+                "addedAt": 1773607139,
+                "updatedAt": 1773607145,
+                "Media": [
+                    {
+                        "id": 18329,
+                        "duration": 144288,
+                        "bitrate": 192,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 18393,
+                                "key": "/library/parts/18393/1773606514/file.mp3",
+                                "duration": 144288,
+                                "file": "/data/media/MediaLibrary/Music/Rasmus H Thomsen Trio - The Path.mp3",
+                                "size": 3463532,
+                                "container": "mp3"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/12102/thumb/1753367936"
+                    },
+                    {
+                        "alt": "",
+                        "type": "background",
+                        "url": "/library/metadata/12102/art/1753367936"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "16255",
+                "key": "/library/metadata/16255",
+                "parentRatingKey": "16230",
+                "grandparentRatingKey": "12102",
+                "guid": "local://16255",
+                "parentGuid": "local://16230",
+                "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5ec9",
+                "type": "track",
+                "title": "",
+                "titleSort": "Reverie Trio - May I Ask",
+                "grandparentKey": "/library/metadata/12102",
+                "parentKey": "/library/metadata/16230",
+                "grandparentTitle": "Various Artists",
+                "summary": "",
+                "parentIndex": 1,
+                "art": "/library/metadata/12102/art/1753367936",
+                "grandparentThumb": "/library/metadata/12102/thumb/1753367936",
+                "grandparentArt": "/library/metadata/12102/art/1753367936",
+                "duration": 174888,
+                "addedAt": 1773607139,
+                "updatedAt": 1773607145,
+                "Media": [
+                    {
+                        "id": 18330,
+                        "duration": 174888,
+                        "bitrate": 192,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 18394,
+                                "key": "/library/parts/18394/1773606508/file.mp3",
+                                "duration": 174888,
+                                "file": "/data/media/MediaLibrary/Music/Reverie Trio - May I Ask.mp3",
+                                "size": 4197932,
+                                "container": "mp3"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/12102/thumb/1753367936"
+                    },
+                    {
+                        "alt": "",
+                        "type": "background",
+                        "url": "/library/metadata/12102/art/1753367936"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "16257",
+                "key": "/library/metadata/16257",
+                "parentRatingKey": "16230",
+                "grandparentRatingKey": "12102",
+                "guid": "local://16257",
+                "parentGuid": "local://16230",
+                "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5ec9",
+                "type": "track",
+                "title": "",
+                "titleSort": "S0ren Bebe Trio - Throw It Away",
+                "grandparentKey": "/library/metadata/12102",
+                "parentKey": "/library/metadata/16230",
+                "grandparentTitle": "Various Artists",
+                "summary": "",
+                "parentIndex": 1,
+                "art": "/library/metadata/12102/art/1753367936",
+                "grandparentThumb": "/library/metadata/12102/thumb/1753367936",
+                "grandparentArt": "/library/metadata/12102/art/1753367936",
+                "duration": 283141,
+                "addedAt": 1773607139,
+                "updatedAt": 1773607145,
+                "Media": [
+                    {
+                        "id": 18332,
+                        "duration": 283141,
+                        "bitrate": 192,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 18396,
+                                "key": "/library/parts/18396/1773606521/file.mp3",
+                                "duration": 283141,
+                                "file": "/data/media/MediaLibrary/Music/S\u00f8ren Bebe Trio - Throw It Away.mp3",
+                                "size": 6803218,
+                                "container": "mp3"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/12102/thumb/1753367936"
+                    },
+                    {
+                        "alt": "",
+                        "type": "background",
+                        "url": "/library/metadata/12102/art/1753367936"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "16259",
+                "key": "/library/metadata/16259",
+                "parentRatingKey": "16230",
+                "grandparentRatingKey": "12102",
+                "guid": "local://16259",
+                "parentGuid": "local://16230",
+                "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5ec9",
+                "type": "track",
+                "title": "",
+                "titleSort": "Silence of Your Heart",
+                "grandparentKey": "/library/metadata/12102",
+                "parentKey": "/library/metadata/16230",
+                "grandparentTitle": "Various Artists",
+                "summary": "",
+                "parentIndex": 1,
+                "art": "/library/metadata/12102/art/1753367936",
+                "grandparentThumb": "/library/metadata/12102/thumb/1753367936",
+                "grandparentArt": "/library/metadata/12102/art/1753367936",
+                "duration": 261459,
+                "addedAt": 1773607139,
+                "updatedAt": 1773607145,
+                "Media": [
+                    {
+                        "id": 18334,
+                        "duration": 261459,
+                        "bitrate": 192,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 18398,
+                                "key": "/library/parts/18398/1773606105/file.mp3",
+                                "duration": 261459,
+                                "file": "/data/media/MediaLibrary/Music/The Silence of Your Heart.mp3",
+                                "size": 6282339,
+                                "container": "mp3"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/12102/thumb/1753367936"
+                    },
+                    {
+                        "alt": "",
+                        "type": "background",
+                        "url": "/library/metadata/12102/art/1753367936"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "16256",
+                "key": "/library/metadata/16256",
+                "parentRatingKey": "16230",
+                "grandparentRatingKey": "12102",
+                "guid": "local://16256",
+                "parentGuid": "local://16230",
+                "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5ec9",
+                "type": "track",
+                "title": "",
+                "titleSort": "Sometimes It Snows In April",
+                "grandparentKey": "/library/metadata/12102",
+                "parentKey": "/library/metadata/16230",
+                "grandparentTitle": "Various Artists",
+                "summary": "",
+                "parentIndex": 1,
+                "art": "/library/metadata/12102/art/1753367936",
+                "grandparentThumb": "/library/metadata/12102/thumb/1753367936",
+                "grandparentArt": "/library/metadata/12102/art/1753367936",
+                "duration": 239046,
+                "addedAt": 1773607139,
+                "updatedAt": 1773607145,
+                "Media": [
+                    {
+                        "id": 18331,
+                        "duration": 239046,
+                        "bitrate": 192,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 18395,
+                                "key": "/library/parts/18395/1773606047/file.mp3",
+                                "duration": 239046,
+                                "file": "/data/media/MediaLibrary/Music/Sometimes It Snows In April.mp3",
+                                "size": 5743887,
+                                "container": "mp3"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/12102/thumb/1753367936"
+                    },
+                    {
+                        "alt": "",
+                        "type": "background",
+                        "url": "/library/metadata/12102/art/1753367936"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "16260",
+                "key": "/library/metadata/16260",
+                "parentRatingKey": "16230",
+                "grandparentRatingKey": "12102",
+                "guid": "local://16260",
+                "parentGuid": "local://16230",
+                "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5ec9",
+                "type": "track",
+                "title": "",
+                "titleSort": "Thomas Sejthen Trio, Thomas Sejthen, Mads Ole Erhardsen, Jesper Bo Knudsen, S0ren Bigum - This Is Our Year",
+                "grandparentKey": "/library/metadata/12102",
+                "parentKey": "/library/metadata/16230",
+                "grandparentTitle": "Various Artists",
+                "summary": "",
+                "parentIndex": 1,
+                "art": "/library/metadata/12102/art/1753367936",
+                "grandparentThumb": "/library/metadata/12102/thumb/1753367936",
+                "grandparentArt": "/library/metadata/12102/art/1753367936",
+                "duration": 371928,
+                "addedAt": 1773607139,
+                "updatedAt": 1773607145,
+                "Media": [
+                    {
+                        "id": 18335,
+                        "duration": 371928,
+                        "bitrate": 192,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 18399,
+                                "key": "/library/parts/18399/1773606210/file.mp3",
+                                "duration": 371928,
+                                "file": "/data/media/MediaLibrary/Music/Thomas Sejthen Trio, Thomas Sejthen, Mads Ole Erhardsen, Jesper Bo Knudsen, S\u00f8ren Bigum - This Is Our Year.mp3",
+                                "size": 8926892,
+                                "container": "mp3"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/12102/thumb/1753367936"
+                    },
+                    {
+                        "alt": "",
+                        "type": "background",
+                        "url": "/library/metadata/12102/art/1753367936"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "16261",
+                "key": "/library/metadata/16261",
+                "parentRatingKey": "16230",
+                "grandparentRatingKey": "12102",
+                "guid": "local://16261",
+                "parentGuid": "local://16230",
+                "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5ec9",
+                "type": "track",
+                "title": "",
+                "titleSort": "Throw It Away",
+                "grandparentKey": "/library/metadata/12102",
+                "parentKey": "/library/metadata/16230",
+                "grandparentTitle": "Various Artists",
+                "summary": "",
+                "parentIndex": 1,
+                "art": "/library/metadata/12102/art/1753367936",
+                "grandparentThumb": "/library/metadata/12102/thumb/1753367936",
+                "grandparentArt": "/library/metadata/12102/art/1753367936",
+                "duration": 283141,
+                "addedAt": 1773607139,
+                "updatedAt": 1773607145,
+                "Media": [
+                    {
+                        "id": 18336,
+                        "duration": 283141,
+                        "bitrate": 192,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 18400,
+                                "key": "/library/parts/18400/1773604194/file.mp3",
+                                "duration": 283141,
+                                "file": "/data/media/MediaLibrary/Music/Throw It Away.mp3",
+                                "size": 6803218,
+                                "container": "mp3"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/12102/thumb/1753367936"
+                    },
+                    {
+                        "alt": "",
+                        "type": "background",
+                        "url": "/library/metadata/12102/art/1753367936"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "16262",
+                "key": "/library/metadata/16262",
+                "parentRatingKey": "16230",
+                "grandparentRatingKey": "12102",
+                "guid": "local://16262",
+                "parentGuid": "local://16230",
+                "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5ec9",
+                "type": "track",
+                "title": "",
+                "titleSort": "Why Did I Choose You",
+                "grandparentKey": "/library/metadata/12102",
+                "parentKey": "/library/metadata/16230",
+                "grandparentTitle": "Various Artists",
+                "summary": "",
+                "parentIndex": 1,
+                "art": "/library/metadata/12102/art/1753367936",
+                "grandparentThumb": "/library/metadata/12102/thumb/1753367936",
+                "grandparentArt": "/library/metadata/12102/art/1753367936",
+                "duration": 342125,
+                "addedAt": 1773607139,
+                "updatedAt": 1773607145,
+                "Media": [
+                    {
+                        "id": 18337,
+                        "duration": 342125,
+                        "bitrate": 192,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 18401,
+                                "key": "/library/parts/18401/1773606305/file.mp3",
+                                "duration": 342125,
+                                "file": "/data/media/MediaLibrary/Music/Why Did I Choose You.mp3",
+                                "size": 8220262,
+                                "container": "mp3"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/12102/thumb/1753367936"
+                    },
+                    {
+                        "alt": "",
+                        "type": "background",
+                        "url": "/library/metadata/12102/art/1753367936"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "16237",
+                "key": "/library/metadata/16237",
+                "parentRatingKey": "16230",
+                "grandparentRatingKey": "12102",
+                "guid": "local://16237",
+                "parentGuid": "local://16230",
+                "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5ec9",
+                "type": "track",
+                "title": "",
+                "titleSort": "Epiphany",
+                "grandparentKey": "/library/metadata/12102",
+                "parentKey": "/library/metadata/16230",
+                "grandparentTitle": "Various Artists",
+                "summary": "",
+                "parentIndex": 1,
+                "art": "/library/metadata/12102/art/1753367936",
+                "grandparentThumb": "/library/metadata/12102/thumb/1753367936",
+                "grandparentArt": "/library/metadata/12102/art/1753367936",
+                "duration": 213864,
+                "addedAt": 1773607138,
+                "updatedAt": 1773607144,
+                "Media": [
+                    {
+                        "id": 18312,
+                        "duration": 213864,
+                        "bitrate": 192,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 18376,
+                                "key": "/library/parts/18376/1773606315/file.mp3",
+                                "duration": 213864,
+                                "file": "/data/media/MediaLibrary/Music/Epiphany.mp3",
+                                "size": 5138913,
+                                "container": "mp3"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/12102/thumb/1753367936"
+                    },
+                    {
+                        "alt": "",
+                        "type": "background",
+                        "url": "/library/metadata/12102/art/1753367936"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "16238",
+                "key": "/library/metadata/16238",
+                "parentRatingKey": "16230",
+                "grandparentRatingKey": "12102",
+                "guid": "local://16238",
+                "parentGuid": "local://16230",
+                "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5ec9",
+                "type": "track",
+                "title": "",
+                "titleSort": "Evening Song",
+                "grandparentKey": "/library/metadata/12102",
+                "parentKey": "/library/metadata/16230",
+                "grandparentTitle": "Various Artists",
+                "summary": "",
+                "parentIndex": 1,
+                "art": "/library/metadata/12102/art/1753367936",
+                "grandparentThumb": "/library/metadata/12102/thumb/1753367936",
+                "grandparentArt": "/library/metadata/12102/art/1753367936",
+                "duration": 167941,
+                "addedAt": 1773607138,
+                "updatedAt": 1773607144,
+                "Media": [
+                    {
+                        "id": 18313,
+                        "duration": 167941,
+                        "bitrate": 192,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 18377,
+                                "key": "/library/parts/18377/1773606070/file.mp3",
+                                "duration": 167941,
+                                "file": "/data/media/MediaLibrary/Music/Evening Song.mp3",
+                                "size": 4035653,
+                                "container": "mp3"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/12102/thumb/1753367936"
+                    },
+                    {
+                        "alt": "",
+                        "type": "background",
+                        "url": "/library/metadata/12102/art/1753367936"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "16239",
+                "key": "/library/metadata/16239",
+                "parentRatingKey": "16230",
+                "grandparentRatingKey": "12102",
+                "guid": "local://16239",
+                "parentGuid": "local://16230",
+                "grandparentGuid": "plex://artist/5d07bbfc403c6402904a5ec9",
+                "type": "track",
+                "title": "",
+                "titleSort": "Giovanni Ceccarelli, Ferruccio Spinetti, Andre Ceccarelli - Les delinquants",
+                "grandparentKey": "/library/metadata/12102",
+                "parentKey": "/library/metadata/16230",
+                "grandparentTitle": "Various Artists",
+                "summary": "",
+                "parentIndex": 1,
+                "art": "/library/metadata/12102/art/1753367936",
+                "grandparentThumb": "/library/metadata/12102/thumb/1753367936",
+                "grandparentArt": "/library/metadata/12102/art/1753367936",
+                "duration": 371069,
+                "addedAt": 1773607138,
+                "updatedAt": 1773607144,
+                "Media": [
+                    {
+                        "id": 18314,
+                        "duration": 371069,
+                        "bitrate": 128,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 18378,
+                                "key": "/library/parts/18378/1773606251/file.mp3",
+                                "duration": 371069,
+                                "file": "/data/media/MediaLibrary/Music/Giovanni Ceccarelli, Ferruccio Spinetti, Andr\u00e9 Ceccarelli - Les d\u00e9linquants.mp3",
+                                "size": 5944498,
+                                "container": "mp3"
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/12102/thumb/1753367936"
+                    },
+                    {
+                        "alt": "",
+                        "type": "background",
+                        "url": "/library/metadata/12102/art/1753367936"
+                    }
+                ]
+            }
+        ]
+    }
+}
