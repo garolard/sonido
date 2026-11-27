@@ -49,7 +49,7 @@ Full spec and token tables: `docs/design.md`. Read it before building or changin
 Non-negotiables:
 
 - **The artwork is the room.** Backgrounds come from an `AmbientPalette` extracted from the current
-  artwork (tvOS browse: the focused item), rendered as a `MeshGradient` over a dark `ground`.
+  artwork (tvOS browse: the focused item), rendered as slow-sliding flat geometric slabs over a dark `ground`.
   Fallback ground `#0D1B24`. No brand colour fills, no stock system look (no default `List`/`Form`
   styling, no plain grouped backgrounds).
 - **Colour:** text `#F3F7F8` at 100 / 85 / 68% opacity (primary / secondary / tertiary). Fills are

@@ -111,11 +111,6 @@ struct TVNowPlayingView: View {
             ArtworkView(path: track.artworkPath, size: .large, shape: .round)
                 .frame(width: Sizes.nowPlayingArt, height: Sizes.nowPlayingArt)
                 .sonidoShadow(.art, tint: palette.shadowColor)
-            Circle()
-                .fill(palette.groundColor)
-                .frame(width: Sizes.spindle, height: Sizes.spindle)
-                .overlay(Circle().stroke(SonidoColor.textPrimary.opacity(0.25), lineWidth: Spacing.xs))
-                .accessibilityHidden(true)
         }
         .frame(width: Sizes.nowPlayingRing, height: Sizes.nowPlayingRing)
         .animation(.easeInOut(duration: 0.4), value: celebrating)

@@ -8,6 +8,11 @@ import SonidoKit
 public final class AmbientTint {
     public private(set) var palette: AmbientPalette
     public private(set) var path: String?
+    /// Goes up by one each time the followed item (the playing track) changes, so the
+    /// background can change its shapes per track, even within one album.
+    public private(set) var variation = 0
+
+    @ObservationIgnored private var item: String?
 
     @ObservationIgnored private let store: PaletteStore?
     @ObservationIgnored private var task: Task<Void, Never>?
@@ -17,8 +22,13 @@ public final class AmbientTint {
         self.palette = palette
     }
 
-    /// No artwork (or nothing playing) goes back to the fallback room.
-    public func follow(path: String?) {
+    /// No artwork (or nothing playing) goes back to the fallback room. A new non-nil `item`
+    /// (a track id) bumps `variation`; nil leaves it alone (tvOS focus browsing).
+    public func follow(path: String?, item: String? = nil) {
+        if let item, item != self.item {
+            if self.item != nil { variation += 1 }
+            self.item = item
+        }
         guard path != self.path else { return }
         self.path = path
         task?.cancel()

@@ -63,11 +63,6 @@ struct NowPlayingView: View {
             ArtworkView(path: track.artworkPath, size: .medium, shape: .round)
                 .frame(width: Sizes.nowPlayingArt, height: Sizes.nowPlayingArt)
                 .sonidoShadow(.art, tint: palette.shadowColor)
-            Circle()
-                .fill(palette.groundColor)
-                .frame(width: Sizes.spindle, height: Sizes.spindle)
-                .overlay(Circle().stroke(SonidoColor.textPrimary.opacity(0.25), lineWidth: 6))
-                .accessibilityHidden(true)
         }
         .frame(width: Sizes.nowPlayingRing, height: Sizes.nowPlayingRing)
         .scaleEffect(engine.isPlaying ? 1 : 0.92)

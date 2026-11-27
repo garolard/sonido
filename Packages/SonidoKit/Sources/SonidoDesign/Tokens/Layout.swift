@@ -57,11 +57,9 @@ public enum Sizes {
     public static let nowPlayingArt: CGFloat = 380
     public static let nowPlayingRing: CGFloat = 440
     public static let ringWidth: CGFloat = 5
-    public static let spindle: CGFloat = 40
     #else
     public static let nowPlayingArt: CGFloat = 272
     public static let nowPlayingRing: CGFloat = 320
     public static let ringWidth: CGFloat = 4
-    public static let spindle: CGFloat = 28
     #endif
 }

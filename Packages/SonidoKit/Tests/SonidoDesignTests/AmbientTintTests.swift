@@ -33,4 +33,16 @@ struct AmbientTintTests {
         tint.follow(path: nil)
         #expect(tint.palette == .fallback)
     }
+
+    @Test func newTrackChangesTheShapes() {
+        let tint = AmbientTint(store: nil)
+        tint.follow(path: "/thumb/1", item: "a")
+        #expect(tint.variation == 0)
+        tint.follow(path: "/thumb/1", item: "a")
+        #expect(tint.variation == 0)
+        tint.follow(path: "/thumb/1", item: "b")  // same album art, next track
+        #expect(tint.variation == 1)
+        tint.follow(path: nil)
+        #expect(tint.variation == 1)
+    }
 }

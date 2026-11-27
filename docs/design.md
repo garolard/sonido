@@ -59,8 +59,13 @@ SonidoKit extracts an `AmbientPalette` from each artwork: `dominant`, `secondary
 | `field.secondary` | `secondary`, opacity 0.25–0.45 | `#F2B8A0` |
 | `field.deep` | `deep`, opacity 0.9 | `#1B2A4A` |
 
-Rendering: on iOS/tvOS use `MeshGradient` (3×3) with the fields at off-centre points over
-`ground`. The mockups fake it with blurred circles. Fields drift slowly (one cycle ≈ 20 s).
+Rendering: large, flat, hard-edged slanted slabs of the fields (composited opaque over `ground`),
+sliding past each other in opposite directions (main shape ≈ 14 s per slide, eased, back and
+forth, ~14% of the width each way). Every new track morphs the shapes into the next set
+(slanted bands → rectangular blocks → triangles → wedges), springing over ≈ 1.4 s as the colours
+crossfade. Think Zune, not lava lamp: no gradients, no blur. It is cheap on purpose, since
+only the slabs' translation changes per frame, which matters on Apple TV. Palette changes animate
+the slab colours in place. (The mockups predate this and show blurred circles.)
 
 **Contrast guard:** `text.primary` must keep ≥ 4.5:1 against the lightest point of the background
 and `text.tertiary` ≥ 4.5:1 against `ground`. If a palette fails, darken the fields until it

@@ -17,6 +17,8 @@ public enum Motion {
     public static let toastDuration: Duration = .seconds(3)
     /// tvOS Now Playing: idle time before ambient mode.
     public static let ambientIdle: Duration = .seconds(30)
-    /// One full drift cycle of the ambient mesh.
-    public static let driftPeriod: TimeInterval = 20
+    /// One slide of the ambient background's main shape; the others use multiples of it.
+    public static let driftPeriod: TimeInterval = 14
+    /// The ambient background's shapes morphing into the next set on a new track.
+    public static let morph = Animation.spring(duration: 1.4, bounce: 0.15)
 }

@@ -14,13 +14,10 @@ extension AmbientPalette {
     /// For tinted shadows (`Elevation`).
     public var shadowColor: Color { Color(shadow) }
 
-    /// The 3×3 mesh colours, composited over the ground (row by row, top-left first).
-    var meshColors: [Color] {
-        let g = Color(ground)
-        let p = Color(composite(primary))
-        let s = Color(composite(secondary))
-        let d = Color(composite(deep))
-        return [p, p, d, p, s, g, g, d, g]
+    /// The background slab colours, composited over the ground (opaque, so overlapping
+    /// slabs never make a colour the contrast guard didn't check).
+    var slabColors: (primary: Color, secondary: Color, deep: Color) {
+        (Color(composite(primary)), Color(composite(secondary)), Color(composite(deep)))
     }
 
     /// Example rooms for previews.

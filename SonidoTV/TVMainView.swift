@@ -19,8 +19,8 @@ struct TVMainView: View {
             // Coming back to the app while music plays: go straight to Now Playing.
             if phase == .active, engine.isPlaying { showsNowPlaying = true }
         }
-        .onChange(of: engine.currentTrack?.artworkPath, initial: true) { _, path in
-            session.ambient.follow(path: path)
+        .onChange(of: engine.currentTrack, initial: true) { _, track in
+            session.ambient.follow(path: track?.artworkPath, item: track?.id)
         }
     }
 }

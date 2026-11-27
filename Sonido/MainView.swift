@@ -26,8 +26,8 @@ struct MainView: View {
             NowPlayingView()
                 .navigationTransition(.zoom(sourceID: "nowPlaying", in: transition))
         }
-        .onChange(of: engine.currentTrack?.artworkPath, initial: true) { _, path in
-            session.ambient.follow(path: path)
+        .onChange(of: engine.currentTrack, initial: true) { _, track in
+            session.ambient.follow(path: track?.artworkPath, item: track?.id)
         }
     }
 }
