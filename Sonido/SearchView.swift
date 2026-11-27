@@ -7,9 +7,8 @@ import SwiftUI
 /// in the navigation bar, so the bar must stay visible (transparent) here.
 struct SearchView: View {
     @Environment(SearchStore.self) private var search
-    @Environment(LibraryStore.self) private var library
     @Environment(PlaybackEngine.self) private var engine
-    @State private var path: [SearchRoute] = []
+    @State private var path: [Route] = []
 
     var body: some View {
         @Bindable var search = search
@@ -32,12 +31,7 @@ struct SearchView: View {
             .overlay { stateOverlay }
             .safeAreaInset(edge: .top) { errorBanner }
             .toolbarBackgroundVisibility(.hidden, for: .navigationBar)
-            .navigationDestination(for: SearchRoute.self) { route in
-                switch route {
-                case .artist(let artist): ArtistView(artist: artist, tracks: library.trackList(for: artist))
-                case .album(let album): AlbumView(album: album, tracks: library.trackList(for: album))
-                }
-            }
+            .routeDestinations()
         }
         .searchable(text: $search.query, prompt: "Artists, songs, albums")
     }
@@ -105,6 +99,22 @@ struct SearchView: View {
                 }
             }
         }
+        if !results.playlists.isEmpty {
+            sectionHeader("Playlists")
+            tileRow {
+                ForEach(results.playlists) { playlist in
+                    Button {
+                        open(.playlist(playlist))
+                    } label: {
+                        Tile(
+                            title: playlist.title, subtitle: playlist.trackCount.trackCount,
+                            artworkPath: playlist.artworkPath, size: Sizes.albumTile, badge: playlist.isSmart ? "Smart" : nil)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("\(playlist.title), playlist")
+                }
+            }
+        }
         if !results.artists.isEmpty {
             sectionHeader("Artists")
             tileRow {
@@ -112,7 +122,7 @@ struct SearchView: View {
                     Button {
                         open(.artist(artist))
                     } label: {
-                        ResultTile(title: artist.title, subtitle: nil, artworkPath: artist.artworkPath, size: Sizes.artistTile)
+                        Tile(title: artist.title, artworkPath: artist.artworkPath, size: Sizes.artistTile)
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("\(artist.title), artist")
@@ -126,7 +136,7 @@ struct SearchView: View {
                     Button {
                         open(.album(album))
                     } label: {
-                        ResultTile(title: album.title, subtitle: album.byline, artworkPath: album.artworkPath, size: Sizes.albumTile)
+                        Tile(title: album.title, subtitle: album.byline, artworkPath: album.artworkPath, size: Sizes.albumTile)
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("\(album.title), album by \(album.artist)")
@@ -135,7 +145,7 @@ struct SearchView: View {
         }
     }
 
-    private func open(_ route: SearchRoute) {
+    private func open(_ route: Route) {
         search.didSelectResult()
         path.append(route)
     }
@@ -190,33 +200,6 @@ struct SearchView: View {
                 .glassCapsule()
                 .padding(.horizontal, Spacing.md)
         }
-    }
-}
-
-/// An artist or album in a results row: rounded-square artwork, title, optional second line.
-private struct ResultTile: View {
-    let title: String
-    let subtitle: String?
-    let artworkPath: String?
-    let size: CGFloat
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.xxs) {
-            ArtworkView(path: artworkPath, size: .medium, shape: .rounded(Radius.artTile))
-                .frame(width: size, height: size)
-                .padding(.bottom, Spacing.xxs)
-            Text(title)
-                .sonidoText(.caption, .semibold)
-                .lineLimit(1)
-            if let subtitle {
-                Text(subtitle)
-                    .sonidoText(.caption)
-                    .foregroundStyle(SonidoColor.textTertiary)
-                    .lineLimit(1)
-            }
-        }
-        .frame(width: size, alignment: .leading)
-        .contentShape(.rect)
     }
 }
 

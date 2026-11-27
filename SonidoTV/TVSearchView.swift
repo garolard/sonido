@@ -10,7 +10,7 @@ struct TVSearchView: View {
     @Environment(LibraryStore.self) private var library
     @Environment(PlaybackEngine.self) private var engine
     @Environment(FavoritesStore.self) private var favorites
-    @State private var path: [SearchRoute] = []
+    @State private var path: [Route] = []
     @State private var focusTint: AmbientTint
     @State private var followsFocus = false
     @FocusState private var focus: Focus?
@@ -48,12 +48,14 @@ struct TVSearchView: View {
                 followsFocus = true
                 focusTint.follow(path: artworkPath(for: newValue))
             }
-            .navigationDestination(for: SearchRoute.self) { route in
+            .navigationDestination(for: Route.self) { route in
                 switch route {
                 case .artist(let artist):
                     TVArtistView(artist: artist, tracks: library.trackList(for: artist), openNowPlaying: openNowPlaying)
                 case .album(let album):
                     TVAlbumView(album: album, tracks: library.trackList(for: album), openNowPlaying: openNowPlaying)
+                default:
+                    EmptyView()  // Library routes arrive on tvOS in the next step.
                 }
             }
         }
@@ -171,7 +173,7 @@ struct TVSearchView: View {
         }
     }
 
-    private func open(_ route: SearchRoute) {
+    private func open(_ route: Route) {
         search.didSelectResult()
         path.append(route)
     }

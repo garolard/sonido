@@ -15,6 +15,9 @@ struct MainView: View {
                     FavoritesView(serverName: session.server.name)
                 }
             }
+            Tab("Library", systemImage: "square.stack.fill") {
+                LibraryView()
+            }
             Tab("Search", systemImage: "magnifyingglass", role: .search) {
                 SearchView()
             }
