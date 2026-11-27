@@ -52,6 +52,7 @@ struct TrackRow: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("\(track.title), \(subtitle ?? track.artist)")
+            .unavailableOffline(track)
             if accessory == .heart {
                 HeartButton(isFavorite: favorites.isFavorite(track)) {
                     Task { await favorites.toggleFavorite(track) }

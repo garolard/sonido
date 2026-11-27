@@ -6,6 +6,7 @@ import SwiftUI
 struct NowPlayingView: View {
     @Environment(PlaybackEngine.self) private var engine
     @Environment(FavoritesStore.self) private var favorites
+    @Environment(Connectivity.self) private var connectivity: Connectivity?
     @Environment(LyricsStore.self) private var lyrics: LyricsStore?
     @Environment(AmbientTint.self) private var tint: AmbientTint?
     @Environment(\.dismiss) private var dismiss
@@ -120,7 +121,9 @@ struct NowPlayingView: View {
             guard becomesFavorite, favorites.isFavorite(track) else { return }
             toasts.show(
                 ToastMessage(
-                    "Favorite #\(favorites.favoriteCount)", detail: "synced to Plex", systemImage: "heart.fill",
+                    "Favorite #\(favorites.favoriteCount)",
+                    detail: connectivity?.isOnline == false ? "will sync to Plex" : "synced to Plex",
+                    systemImage: "heart.fill",
                     actionTitle: "Undo"
                 ) {
                     Task { await favorites.toggleFavorite(track) }

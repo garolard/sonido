@@ -26,6 +26,7 @@ struct RootView: View {
                 .environment(session.engine)
                 .environment(session.ambient)
                 .environment(session.downloads)
+                .environment(session.connectivity)
                 .environment(\.artworkLoader, session.artwork)
         }
     }

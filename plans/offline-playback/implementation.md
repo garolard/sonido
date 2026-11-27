@@ -200,10 +200,49 @@ New in `SonidoKit/Offline/`:
 Differences from the plan:
 - `FavoritesStore` is unchanged. Hearts are queued by the routing (offline, or a Plex call
   that finds the server gone), so the store never sees an error to roll back.
-- **To verify:** the scrobble endpoint isn't checked live yet: it's a write, so it needs the
-  user's OK (one throwaway track).
+- Scrobble checked live with the user's OK, on "Student Discount (Bangkok Night)": HTTP 200,
+  `viewCount` 63 → 64 and `lastViewedAt` updated. One call, one play.
 
 Tests: "Pending actions" (5), "Offline library" (4), "Routing library" (5), "Offline plays" (3),
 "Connectivity" (2), "Scrobble request" (1). 243 pass, both apps build.
 
 ✅ **COMMIT** `feat(kit): offline library, routing, connectivity and pending actions`
+
+## Step 6: App: offline launch and reconnect
+
+- `AppModel.start()`: when the server can't be found (`restoreSession` fails, not 401) and the
+  saved server has downloaded tracks, open the session with `startsOffline: true` instead of
+  the offline screen. Without downloads, the offline screen is unchanged.
+- `LibrarySession` (iOS, where there's a downloader):
+  - **Stores:** `FavoritesStore`, `SearchStore` and `LibraryStore` use a `RoutingLibrary`
+    (Plex ↔ `OfflineLibrary`).
+  - **Connectivity:** probes with `reconnect`, which is `SessionService.restoreSession()`: the
+    saved address, else plex.tv. When the server comes back at a new address,
+    `PlexClient.move(to:)` swaps it in place. The session, engine and queue survive, so
+    playback isn't interrupted.
+  - **On a change:** routing switches, and pins stop or resume following their collections.
+    Back online, `PendingActions` are flushed before Favorites and Library reload, so they
+    show the offline hearts, then downloads resume.
+  - **Playback:** offline, `urlForTrack` gives nil for tracks that aren't downloaded (skipped
+    at once, no stream timeout). The reporter gets `scrobbles: pending` and `isOnline` from
+    the routing.
+  - **Foreground:** `becameActive()` (from `MainView` on `.active`) probes at once when
+    offline.
+  - tvOS: no downloader, so no connectivity or routing. Unchanged.
+- `DownloadStore.followsCollections`: off while offline. Offline lists come from the downloads,
+  and following them would drop favorites that aren't downloaded yet.
+- `PlexClient.baseURL` is behind a `Mutex`, with `move(to:)`.
+- UI:
+  - **Offline line:** "Offline · 312 downloaded tracks", in place of Favorites' count/server
+    line and above "Library".
+  - **Unavailable rows:** offline, a `TrackRow` / `AlbumTrackRow` whose track isn't downloaded
+    fades to `SonidoColor.unavailable` (0.4, a new token) and doesn't respond. Hearts still
+    work and are queued.
+  - **Heart toast:** "will sync to Plex" while offline.
+  - **Waiting for Wi-Fi:** `DownloadButton(isWaiting:)` shows `wifi.slash` inside the ring
+    when there's no network, or only cellular with cellular downloads off.
+  - The Artists shelf hides by itself offline (empty).
+- Tests: `followsCollections` off keeps the pin as it was; a moved client streams from the new
+  host. 245 pass, both apps build.
+
+✅ **STOP & COMMIT** `feat(ios): offline launch, offline browsing and reconnect`

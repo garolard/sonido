@@ -55,8 +55,19 @@ final class AppModel {
             sessionService.signOut()
             phase = .signedOut
         } catch {
-            phase = .offline(error)
+            // No server, but music on the device (airplane mode): open with the downloads.
+            if let saved = sessionService.account.server, await hasDownloads(for: saved) {
+                becomeReady(with: saved, offline: true)
+            } else {
+                phase = .offline(error)
+            }
         }
+    }
+
+    private func hasDownloads(for server: ServerConnection) async -> Bool {
+        guard downloader != nil else { return false }
+        let engine = DownloadEngine(directory: DownloadEngine.defaultDirectory(server: server.machineIdentifier))
+        return await engine.snapshot.downloadedCount > 0
     }
 
     /// Gets a code, shows it, and waits. A new code is fetched automatically when one expires.
@@ -96,10 +107,15 @@ final class AppModel {
         phase = .signedOut
     }
 
-    private func becomeReady(with server: ServerConnection) {
+    private func becomeReady(with server: ServerConnection, offline: Bool = false) {
         signInError = nil
+        let sessionService = sessionService
         phase = .ready(
             LibrarySession(
-                server: server, client: sessionService.client(for: server), settings: settings, downloader: downloader))
+                server: server, client: sessionService.client(for: server), settings: settings, downloader: downloader,
+                startsOffline: offline
+            ) {
+                try? await sessionService.restoreSession()
+            })
     }
 }

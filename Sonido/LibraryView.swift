@@ -7,16 +7,25 @@ import SwiftUI
 struct LibraryView: View {
     @Environment(LibraryStore.self) private var library
     @Environment(PlaybackEngine.self) private var engine
+    @Environment(Connectivity.self) private var connectivity: Connectivity?
+    @Environment(DownloadStore.self) private var downloads: DownloadStore?
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
-                    Text("Library")
-                        .sonidoText(.display)
-                        .accessibilityAddTraits(.isHeader)
-                        .padding(.horizontal, Spacing.xs)
-                        .padding(.top, Spacing.screenTop)
+                    VStack(alignment: .leading, spacing: Spacing.xs) {
+                        if connectivity?.isOnline == false {
+                            Text(OfflineLine.text(downloads))
+                                .sonidoText(.caption)
+                                .foregroundStyle(SonidoColor.textTertiary)
+                        }
+                        Text("Library")
+                            .sonidoText(.display)
+                            .accessibilityAddTraits(.isHeader)
+                    }
+                    .padding(.horizontal, Spacing.xs)
+                    .padding(.top, Spacing.screenTop)
                     recentShelf
                     playlistShelf
                     artistShelf

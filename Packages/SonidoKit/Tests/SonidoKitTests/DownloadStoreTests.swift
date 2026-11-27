@@ -186,6 +186,18 @@ struct DownloadStoreTests {
         #expect(store.fraction(of: .favorites) == 0.25)
     }
 
+    @Test func offlineListsDontReshapePins() async {
+        let transport = FakeDownloadTransport()
+        let store = await makeStore(transport: transport)
+        await store.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: ["1", "2"].map(track))
+        await store.settle()
+        store.followsCollections = false
+        // Offline, Favorites lists only what's downloaded.
+        await store.refresh(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("1")])
+        await store.settle()
+        #expect(store.manifest.collection(.favorites)?.trackIDs == ["1", "2"])
+    }
+
     @Test func unpinningCancelsItsTransfersAndDeletesFiles() async throws {
         let transport = FakeDownloadTransport()
         let store = await makeStore(transport: transport)

@@ -1,8 +1,12 @@
 import Foundation
+import Synchronization
 
 /// Talks to one Plex Media Server with one access token.
 public actor PlexClient {
-    public nonisolated let baseURL: URL
+    /// Where the server is. It can move (a new IP, home LAN vs remote) without a new client,
+    /// so a reconnect doesn't rebuild the session and stop playback.
+    public nonisolated var baseURL: URL { base.withLock { $0 } }
+    private nonisolated let base: Mutex<URL>
     private nonisolated let token: String
     private let http: PlexHTTP
     /// Smart playlist id → whether it's Plex's ❤️ Tracks (needs a detail request, so cached).
@@ -15,9 +19,14 @@ public actor PlexClient {
         baseURL: URL, token: String, clientInfo: PlexClientInfo,
         transport: any HTTPTransport = URLSession.shared
     ) {
-        self.baseURL = baseURL
+        self.base = Mutex(baseURL)
         self.token = token
         self.http = PlexHTTP(transport: transport, clientInfo: clientInfo)
+    }
+
+    /// The server answers at a new address from now on.
+    public nonisolated func move(to baseURL: URL) {
+        base.withLock { $0 = baseURL }
     }
 
     /// All music-type libraries on the server.

@@ -42,7 +42,11 @@ struct MainView: View {
             Task { await session.downloads?.refresh(.favorites, title: "Favorites", artworkPath: nil, tracks: fresh) }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { Task { await session.downloads?.resume() } }
+            guard phase == .active else { return }
+            Task {
+                await session.becameActive()
+                await session.downloads?.resume()
+            }
         }
         .onChange(of: engine.currentTrack, initial: true) { _, track in
             session.ambient.follow(path: track?.artworkPath, item: track?.id)

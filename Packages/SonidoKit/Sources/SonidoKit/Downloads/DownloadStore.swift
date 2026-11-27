@@ -51,6 +51,9 @@ public final class DownloadStore {
     public private(set) var manifest = DownloadManifest()
     /// Fraction received per track being downloaded.
     public private(set) var progress: [Track.ID: Double] = [:]
+    /// Whether `refresh` follows collections. Off while offline: the lists screens show then come
+    /// from the downloads themselves, and following them would drop what isn't downloaded yet.
+    @ObservationIgnored public var followsCollections = true
 
     @ObservationIgnored private let engine: DownloadEngine
     @ObservationIgnored private let transport: any DownloadTransport
@@ -162,7 +165,7 @@ public final class DownloadStore {
 
     /// The collection was loaded again: follow it if it's pinned (adds download, removals go).
     public func refresh(_ pin: DownloadPin, title: String, artworkPath: String?, tracks: [Track]) async {
-        guard manifest.isPinned(pin) else { return }
+        guard followsCollections, manifest.isPinned(pin) else { return }
         await self.pin(pin, title: title, artworkPath: artworkPath, tracks: tracks)
     }
 

@@ -114,6 +114,7 @@ private struct AlbumTrackRow: View {
                 .contentShape(.rect)
             }
             .buttonStyle(.plain)
+            .unavailableOffline(track)
             .accessibilityLabel("\(number). \(track.title)")
             HeartButton(isFavorite: favorites.isFavorite(track)) {
                 Task { await favorites.toggleFavorite(track) }

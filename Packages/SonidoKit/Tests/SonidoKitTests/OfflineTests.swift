@@ -333,6 +333,13 @@ struct ConnectivityTests {
 
 @Suite("Scrobble request")
 struct ScrobbleRequestTests {
+    @Test func aClientCanMoveWithoutBeingRebuilt() throws {
+        let client = PlexClient.stubbed(StubTransport([]))
+        let track = PlayQueueTests.tracks[0]
+        client.move(to: URL(string: "https://remote.example:32400")!)
+        #expect(client.streamURL(for: track)?.host() == "remote.example")
+    }
+
     @Test func scrobbleMarksTheTrackPlayed() async throws {
         let transport = StubTransport([.ok(Data())])
         try await PlexClient.stubbed(transport).scrobble(trackID: "10661")

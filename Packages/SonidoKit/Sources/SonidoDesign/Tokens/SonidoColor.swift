@@ -9,6 +9,8 @@ public enum SonidoColor {
     public static let fillSubtle = textPrimary.opacity(0.12)
     public static let fillSelected = textPrimary.opacity(0.16)
     public static let lyricsVeil: Double = 0.4
+    /// Rows that can't play right now (offline and not downloaded): the whole row fades.
+    public static let unavailable: Double = 0.4
     public static let hairline = Color.white.opacity(0.12)
     /// The only accent. Favorites only.
     public static let heart = Color(hex: 0xFF8FA3)

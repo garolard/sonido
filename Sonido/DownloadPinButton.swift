@@ -15,11 +15,22 @@ struct DownloadableCollection {
 struct DownloadPinButton: View {
     let collection: DownloadableCollection
     @Environment(DownloadStore.self) private var downloads: DownloadStore?
+    @Environment(Connectivity.self) private var connectivity: Connectivity?
+    @Environment(AppModel.self) private var model
     @State private var confirmsRemoval = false
+
+    /// Downloads wait: no network at all, or only cellular with cellular downloads off.
+    private var isWaitingForWiFi: Bool {
+        guard let connectivity else { return false }
+        return !connectivity.hasNetwork || (connectivity.isExpensive && !model.settings.downloadsOverCellular)
+    }
 
     var body: some View {
         if let downloads {
-            DownloadButton(state: downloads.state(of: collection.pin), progress: downloads.fraction(of: collection.pin)) {
+            DownloadButton(
+                state: downloads.state(of: collection.pin), progress: downloads.fraction(of: collection.pin),
+                isWaiting: isWaitingForWiFi
+            ) {
                 if downloads.state(of: collection.pin) == .notPinned {
                     Task {
                         await downloads.pin(
@@ -60,5 +71,34 @@ struct DownloadedMark: View {
                 .foregroundStyle(SonidoColor.textTertiary)
                 .accessibilityLabel("Downloaded")
         }
+    }
+}
+
+/// Offline, a track that isn't on the device can't play: its row fades and doesn't respond.
+private struct UnavailableOffline: ViewModifier {
+    let track: Track
+    @Environment(Connectivity.self) private var connectivity: Connectivity?
+    @Environment(DownloadStore.self) private var downloads: DownloadStore?
+
+    func body(content: Content) -> some View {
+        let unavailable = connectivity?.isOnline == false && downloads?.isDownloaded(track) != true
+        content
+            .disabled(unavailable)
+            .opacity(unavailable ? SonidoColor.unavailable : 1)
+            .accessibilityHint(unavailable ? "Not downloaded. Plays when online." : "")
+    }
+}
+
+extension View {
+    func unavailableOffline(_ track: Track) -> some View {
+        modifier(UnavailableOffline(track: track))
+    }
+}
+
+/// "Offline · 312 downloaded tracks", in place of the server name while the server is away.
+struct OfflineLine {
+    static func text(_ downloads: DownloadStore?) -> String {
+        let count = downloads?.downloadedCount ?? 0
+        return "Offline · \(count == 1 ? "1 downloaded track" : "\(count) downloaded tracks")"
     }
 }

@@ -8,6 +8,8 @@ struct FavoritesView: View {
     @Environment(FavoritesStore.self) private var favorites
     @Environment(PlaybackEngine.self) private var engine
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(Connectivity.self) private var connectivity: Connectivity?
+    @Environment(DownloadStore.self) private var downloads: DownloadStore?
     @State private var showsSettings = false
 
     var body: some View {
@@ -67,7 +69,8 @@ struct FavoritesView: View {
     }
 
     private var countLine: String {
-        favorites.tracks.isEmpty ? serverName : "\(favorites.tracks.count) favorites · \(serverName)"
+        if connectivity?.isOnline == false { return OfflineLine.text(downloads) }
+        return favorites.tracks.isEmpty ? serverName : "\(favorites.tracks.count) favorites · \(serverName)"
     }
 
     private var playButtons: some View {
