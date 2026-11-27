@@ -25,6 +25,7 @@ struct RootView: View {
                 .environment(session.lyrics)
                 .environment(session.engine)
                 .environment(session.ambient)
+                .environment(session.downloads)
                 .environment(\.artworkLoader, session.artwork)
         }
     }

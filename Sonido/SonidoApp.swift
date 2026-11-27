@@ -1,10 +1,11 @@
 import SonidoDesign
+import SonidoKit
 import SwiftUI
 import UIKit
 
 @main
 struct SonidoApp: App {
-    @State private var model = AppModel(deviceName: UIDevice.current.name)
+    @State private var model = AppModel(deviceName: UIDevice.current.name, offlineDownloads: true)
 
     init() {
         FontRegistry.registerBundledFonts()
@@ -16,6 +17,10 @@ struct SonidoApp: App {
                 .environment(model)
                 .preferredColorScheme(.dark)
                 .task { await model.start() }
+        }
+        // Downloads finished while the app was suspended: the system relaunches it to hand them over.
+        .backgroundTask(.urlSession(BackgroundDownloader.sessionIdentifier)) {
+            await model.downloader?.waitForBackgroundEvents()
         }
     }
 }

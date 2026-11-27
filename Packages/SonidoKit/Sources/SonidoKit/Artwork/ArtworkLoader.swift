@@ -50,8 +50,10 @@ public actor ArtworkLoader {
         if let task = inFlight[key] { return await task.value }
 
         let task = Task { [transport, urlFor] () -> CGImage? in
-            guard let url = urlFor(path, size.rawValue),
-                let (data, response) = try? await transport.data(for: URLRequest(url: url)),
+            guard let url = urlFor(path, size.rawValue) else { return nil }
+            // A copy saved with a download: read it from disk.
+            if url.isFileURL { return (try? Data(contentsOf: url)).flatMap(Self.decode) }
+            guard let (data, response) = try? await transport.data(for: URLRequest(url: url)),
                 (response as? HTTPURLResponse)?.statusCode == 200
             else { return nil }
             return Self.decode(data)

@@ -1,5 +1,6 @@
 import Foundation
 import Synchronization
+import os
 
 /// Something a download transfer reports.
 public enum DownloadEvent: Sendable, Equatable {
@@ -7,6 +8,10 @@ public enum DownloadEvent: Sendable, Equatable {
     /// `file` is the finished download, moved somewhere the receiver now owns.
     case finished(id: String, file: URL)
     case failed(id: String)
+
+    var isProgress: Bool {
+        if case .progress = self { true } else { false }
+    }
 }
 
 /// Moves files over the network for `DownloadStore`. The real one is a background `URLSession`
@@ -26,9 +31,12 @@ public protocol DownloadTransport: Sendable {
 /// identifier), so it outlives library sessions.
 public final class BackgroundDownloader: NSObject, DownloadTransport, URLSessionDownloadDelegate {
     public static let sessionIdentifier = "com.sonido.downloads"
+    private static let log = Logger(subsystem: "com.sonido", category: "downloads")
 
     private struct State {
         var handler: (@Sendable (DownloadEvent) async -> Void)?
+        /// Events that arrived before a store was listening (a relaunch in the background).
+        var early: [DownloadEvent] = []
         var backgroundEventsDone: [CheckedContinuation<Void, Never>] = []
         /// The session finished its events before anyone waited.
         var finishedEarly = false
@@ -49,7 +57,13 @@ public final class BackgroundDownloader: NSObject, DownloadTransport, URLSession
     }
 
     public func setHandler(_ handler: @escaping @Sendable (DownloadEvent) async -> Void) {
-        state.withLock { $0.handler = handler }
+        let early = state.withLock { state in
+            state.handler = handler
+            defer { state.early = [] }
+            return state.early
+        }
+        guard !early.isEmpty else { return }
+        Task { for event in early { await handler(event) } }
     }
 
     public func start(_ request: URLRequest, id: String) async {
@@ -85,7 +99,12 @@ public final class BackgroundDownloader: NSObject, DownloadTransport, URLSession
     }
 
     private func emit(_ event: DownloadEvent) {
-        guard let handler = state.withLock({ $0.handler }) else { return }
+        let handler = state.withLock { state in
+            // Progress is only worth showing live; finished and failed events must not be lost.
+            if state.handler == nil, !event.isProgress { state.early.append(event) }
+            return state.handler
+        }
+        guard let handler else { return }
         Task { await handler(event) }
     }
 
@@ -95,7 +114,12 @@ public final class BackgroundDownloader: NSObject, DownloadTransport, URLSession
         _ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL
     ) {
         guard let id = downloadTask.taskDescription else { return }
-        guard (downloadTask.response as? HTTPURLResponse)?.statusCode == 200 else {
+        let response = downloadTask.response as? HTTPURLResponse
+        let status = response?.statusCode ?? 0
+        // A transfer the system resumed after an interruption ends in 206 (it fetched the rest
+        // with a Range request); the file at `location` is still the whole thing.
+        guard status == 200 || (status == 206 && Self.isWholeFile(location, response: response)) else {
+            Self.log.error("transfer \(id, privacy: .public) got HTTP \(status)")
             emit(.failed(id: id))
             return
         }
@@ -110,6 +134,16 @@ public final class BackgroundDownloader: NSObject, DownloadTransport, URLSession
         }
     }
 
+    /// A 206 is only a finished download if the file is as long as `Content-Range` says the
+    /// whole one is (`bytes 1000-1999/2000`).
+    static func isWholeFile(_ file: URL, response: HTTPURLResponse?) -> Bool {
+        guard let range = response?.value(forHTTPHeaderField: "Content-Range"),
+            let total = range.split(separator: "/").last.flatMap({ Int64($0) }),
+            let size = (try? file.resourceValues(forKeys: [.fileSizeKey]))?.fileSize
+        else { return false }
+        return Int64(size) == total
+    }
+
     public func urlSession(
         _ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64,
         totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64
@@ -119,7 +153,8 @@ public final class BackgroundDownloader: NSObject, DownloadTransport, URLSession
     }
 
     public func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: (any Error)?) {
-        guard error != nil, let id = task.taskDescription else { return }
+        guard let error, let id = task.taskDescription else { return }
+        Self.log.error("transfer \(id, privacy: .public) failed: \(error.localizedDescription, privacy: .public)")
         emit(.failed(id: id))
     }
 

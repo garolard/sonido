@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import os
 
 /// Where a downloaded track's artwork and lyrics copies come from.
 public protocol DownloadExtrasSource: Sendable {
@@ -35,7 +36,8 @@ public struct PlexDownloadExtras: DownloadExtrasSource {
 
 /// Offline downloads for the UI: pins, their progress, and which tracks are on disk. Keeps a few
 /// transfers going at a time, in pin order; after each audio file it saves the track's artwork
-/// and lyrics. A failed track isn't retried until `resume()` (app foregrounded, pin refreshed).
+/// and lyrics. A failed track is retried a few times with a growing pause, then waits for
+/// `resume()` (app foregrounded, pin refreshed).
 @Observable
 @MainActor
 public final class DownloadStore {
@@ -58,18 +60,33 @@ public final class DownloadStore {
     @ObservationIgnored private let maxTransfers: Int
     /// Transfers started (or adopted after a relaunch), by transport id.
     @ObservationIgnored private var inFlight: [String: Track] = [:]
+    /// Tracks waiting out a failure: not started again until their retry (or `resume()`).
     @ObservationIgnored private var failed: Set<Track.ID> = []
+    /// Failures in a row per track, for the retry pause.
+    @ObservationIgnored private var attempts: [Track.ID: Int] = [:]
+    @ObservationIgnored private let retryDelay: @Sendable (Int) -> Duration
     @ObservationIgnored private var savingExtras: [Track.ID: Task<Void, Never>] = [:]
     /// Events and commands run one after another, so the manifest never races itself.
     @ObservationIgnored private var work: Task<Void, Never>?
 
     public static let artworkSizes = ArtworkSize.allCases.map(\.rawValue)
+    /// Automatic retries per track before it waits for `resume()`.
+    public static let maxRetries = 4
+
+    /// 15 s, 30 s, 1 min, 2 min.
+    public static let defaultRetryDelay: @Sendable (Int) -> Duration = { attempt in
+        .seconds(15 * (1 << min(attempt - 1, 4)))
+    }
+
+    private static let log = Logger(subsystem: "com.sonido", category: "downloads")
 
     public init(
         engine: DownloadEngine, transport: any DownloadTransport, extras: any DownloadExtrasSource,
         allowsCellular: @escaping @MainActor () -> Bool, maxTransfers: Int = 3,
+        retryDelay: @escaping @Sendable (Int) -> Duration = DownloadStore.defaultRetryDelay,
         request: @escaping @Sendable (Track) -> URLRequest?
     ) {
+        self.retryDelay = retryDelay
         self.engine = engine
         self.transport = transport
         self.extras = extras
@@ -87,6 +104,24 @@ public final class DownloadStore {
         let playable = collection.trackIDs.filter { manifest.entries[$0]?.track.streamPath != nil }
         let done = playable.count { manifest.entries[$0]?.isDownloaded == true }
         return done == playable.count ? .downloaded(total: playable.count) : .downloading(done: done, total: playable.count)
+    }
+
+    /// How far a pin is, counting the part of each track already received (for the ring).
+    public func fraction(of pin: DownloadPin) -> Double {
+        guard let collection = manifest.collection(pin) else { return 0 }
+        let playable = collection.trackIDs.filter { manifest.entries[$0]?.track.streamPath != nil }
+        guard !playable.isEmpty else { return 1 }
+        let received = playable.reduce(0.0) { sum, id in
+            sum + (manifest.entries[id]?.isDownloaded == true ? 1 : (progress[id] ?? 0))
+        }
+        return received / Double(playable.count)
+    }
+
+    /// What a pin has on disk (for "Remove Download?"). Tracks another pin also holds count too.
+    public func downloadedSize(of pin: DownloadPin) -> (count: Int, bytes: Int64) {
+        let entries = (manifest.collection(pin)?.trackIDs ?? []).uniqued().compactMap { manifest.entries[$0] }
+            .filter(\.isDownloaded)
+        return (entries.count, entries.reduce(0) { $0 + ($1.track.fileSize ?? 0) })
     }
 
     public func isDownloaded(_ track: Track) -> Bool {
@@ -120,7 +155,7 @@ public final class DownloadStore {
             _ = try? await store.engine.pin(pin, title: title, artworkPath: artworkPath, tracks: tracks)
             await store.reload()
             await store.cancelUnwanted()
-            store.failed = []
+            store.clearFailures()
             await store.schedule()
         }
     }
@@ -151,7 +186,7 @@ public final class DownloadStore {
     /// Retries what failed and fills free transfer slots.
     public func resume() async {
         await run { store in
-            store.failed = []
+            store.clearFailures()
             await store.schedule()
         }
     }
@@ -185,14 +220,20 @@ public final class DownloadStore {
             inFlight[id] = nil
             progress[trackID] = nil
             let stored = (try? await engine.store(trackID, part: part, from: file)) ?? false
-            if !stored { try? FileManager.default.removeItem(at: file) }
+            if stored {
+                attempts[trackID] = nil
+            } else {
+                try? FileManager.default.removeItem(at: file)
+                // Still wanted but not kept (wrong size): try again later rather than at once.
+                if manifest.entries[trackID]?.track.streamPath == part { noteFailure(trackID, what: "store") }
+            }
             await reload()
         case .failed(let id):
             // A cancelled transfer was already forgotten; anything else is a real failure.
             guard inFlight.removeValue(forKey: id) != nil else { return }
             let (trackID, _) = Self.parse(id)
             progress[trackID] = nil
-            failed.insert(trackID)
+            noteFailure(trackID, what: "download")
         }
         await schedule()
     }
@@ -239,7 +280,7 @@ public final class DownloadStore {
         do throws(PlexError) {
             lyrics = try await extras.lyrics(for: track)
         } catch {
-            failed.insert(track.id)
+            noteFailure(track.id, what: "lyrics (\(error))")
             return
         }
         var artwork: [DownloadEngine.ArtworkCopy] = []
@@ -256,6 +297,29 @@ public final class DownloadStore {
             try? await store.engine.storeExtras(track.id, lyrics: lyrics, artwork: artwork)
             await store.reload()
         }
+    }
+
+    /// Holds a failed track back, and retries it after a pause unless it failed too often.
+    private func noteFailure(_ trackID: Track.ID, what: String) {
+        let attempt = (attempts[trackID] ?? 0) + 1
+        attempts[trackID] = attempt
+        failed.insert(trackID)
+        Self.log.error("\(what, privacy: .public) failed for track \(trackID, privacy: .public), attempt \(attempt)")
+        guard attempt <= Self.maxRetries else { return }
+        let delay = retryDelay(attempt)
+        Task { [weak self] in
+            try? await Task.sleep(for: delay)
+            await self?.run { store in
+                // A resume or pin in the meantime already let it go.
+                guard store.attempts[trackID] == attempt, store.failed.remove(trackID) != nil else { return }
+                await store.schedule()
+            }
+        }
+    }
+
+    private func clearFailures() {
+        failed = []
+        attempts = [:]
     }
 
     /// Stops transfers for tracks no pin wants any more.

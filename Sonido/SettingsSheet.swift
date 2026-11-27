@@ -6,7 +6,9 @@ import SwiftUI
 struct SettingsSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(AmbientTint.self) private var tint: AmbientTint?
+    @Environment(DownloadStore.self) private var downloads: DownloadStore?
     @Environment(\.dismiss) private var dismiss
+    @State private var confirmsRemoveAll = false
 
     var body: some View {
         @Bindable var settings = model.settings
@@ -21,12 +23,32 @@ struct SettingsSheet: View {
                     HStack(spacing: Spacing.md) {
                         label("Storage")
                         Spacer(minLength: 0)
-                        Text("No downloads")
-                            .sonidoText(.caption)
+                        Text(storageLine)
+                            .font(.sonido(.caption).monospacedDigit())
                             .foregroundStyle(SonidoColor.textTertiary)
                     }
                     .frame(minHeight: Sizes.tapTarget)
                     .accessibilityElement(children: .combine)
+                    if let downloads, !downloads.isEmpty {
+                        divider
+                        Button {
+                            confirmsRemoveAll = true
+                        } label: {
+                            label("Remove All Downloads")
+                                .frame(maxWidth: .infinity, minHeight: Sizes.tapTarget, alignment: .leading)
+                                .contentShape(.rect)
+                        }
+                        .buttonStyle(.plain)
+                        .confirmationDialog(
+                            "Remove All Downloads?", isPresented: $confirmsRemoveAll, titleVisibility: .visible
+                        ) {
+                            Button("Remove All Downloads", role: .destructive) {
+                                Task { await downloads.removeAll() }
+                            }
+                        } message: {
+                            Text("Every downloaded track is deleted from this iPhone. They stream again when online.")
+                        }
+                    }
                 }
                 section("Lyrics") {
                     Toggle(isOn: $settings.lrclibEnabled) {
@@ -39,6 +61,9 @@ struct SettingsSheet: View {
             .padding(Spacing.lg)
         }
         .scrollIndicators(.hidden)
+        .onChange(of: settings.downloadsOverCellular) {
+            Task { await downloads?.networkRulesChanged() }
+        }
         .toggleStyle(.sonido)
         .foregroundStyle(SonidoColor.textPrimary)
         .presentationDetents([.medium, .large])
@@ -49,6 +74,11 @@ struct SettingsSheet: View {
                 Rectangle().fill((tint?.palette ?? .fallback).groundColor.opacity(0.72))
             }
         }
+    }
+
+    private var storageLine: String {
+        guard let downloads, downloads.downloadedCount > 0 else { return "No downloads" }
+        return "\(downloads.downloadedBytes.formatted(.byteCount(style: .file))) · \(downloads.downloadedCount.trackCount)"
     }
 
     private var header: some View {

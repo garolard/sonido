@@ -41,6 +41,7 @@ struct TrackRow: View {
                             .symbolEffect(.variableColor.iterative, isActive: engine.isPlaying)
                             .accessibilityLabel("Now playing")
                     }
+                    DownloadedMark(track: track)
                     if accessory == .duration {
                         Text(track.duration.playbackTime)
                             .font(.sonido(.caption).monospacedDigit())

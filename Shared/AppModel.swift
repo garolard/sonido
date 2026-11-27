@@ -23,11 +23,15 @@ final class AppModel {
     /// The Settings screen's choices; outlive sign-out and server changes.
     let settings = AppSettings()
 
+    /// Offline downloads (iOS only): one background session for the app's whole life.
+    let downloader: BackgroundDownloader?
+
     @ObservationIgnored private let sessionService: SessionService
     @ObservationIgnored private var signInTask: Task<Void, Never>?
 
-    init(deviceName: String, account: AccountStore = AccountStore()) {
+    init(deviceName: String, account: AccountStore = AccountStore(), offlineDownloads: Bool = false) {
         sessionService = SessionService(account: account, deviceName: deviceName)
+        downloader = offlineDownloads ? BackgroundDownloader() : nil
     }
 
     var session: LibrarySession? {
@@ -94,6 +98,8 @@ final class AppModel {
 
     private func becomeReady(with server: ServerConnection) {
         signInError = nil
-        phase = .ready(LibrarySession(server: server, client: sessionService.client(for: server)))
+        phase = .ready(
+            LibrarySession(
+                server: server, client: sessionService.client(for: server), settings: settings, downloader: downloader))
     }
 }

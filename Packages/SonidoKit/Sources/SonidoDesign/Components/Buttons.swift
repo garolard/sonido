@@ -4,32 +4,39 @@ import SwiftUI
 /// The screen's main action: a white capsule with dark content and a glow in the room colour.
 public struct PrimaryCapsuleButtonStyle: ButtonStyle {
     let height: CGFloat
+    let padding: CGFloat
 
-    public init(height: CGFloat = Sizes.capsule) {
+    /// `padding` is the space either side of the label; rows short of room pass `Spacing.sm`.
+    public init(height: CGFloat = Sizes.capsule, padding: CGFloat = Spacing.lg) {
         self.height = height
+        self.padding = padding
     }
 
     public func makeBody(configuration: Configuration) -> some View {
-        CapsuleButton(configuration: configuration, height: height, prominent: true)
+        CapsuleButton(configuration: configuration, height: height, padding: padding, prominent: true)
     }
 }
 
 /// Secondary actions: a 12% capsule with a hairline. On tvOS it turns white when focused.
 public struct SecondaryCapsuleButtonStyle: ButtonStyle {
     let height: CGFloat
+    let padding: CGFloat
 
-    public init(height: CGFloat = Sizes.capsule) {
+    /// `padding` is the space either side of the label; rows short of room pass `Spacing.sm`.
+    public init(height: CGFloat = Sizes.capsule, padding: CGFloat = Spacing.lg) {
         self.height = height
+        self.padding = padding
     }
 
     public func makeBody(configuration: Configuration) -> some View {
-        CapsuleButton(configuration: configuration, height: height, prominent: false)
+        CapsuleButton(configuration: configuration, height: height, padding: padding, prominent: false)
     }
 }
 
 private struct CapsuleButton: View {
     let configuration: ButtonStyleConfiguration
     let height: CGFloat
+    let padding: CGFloat
     let prominent: Bool
 
     @Environment(AmbientTint.self) private var tint: AmbientTint?
@@ -41,8 +48,9 @@ private struct CapsuleButton: View {
         let filled = prominent || isFocused
         configuration.label
             .sonidoText(.body, .semibold)
+            .lineLimit(1)
             .foregroundStyle(filled ? palette.groundColor : SonidoColor.textPrimary)
-            .padding(.horizontal, Spacing.lg)
+            .padding(.horizontal, padding)
             .frame(minHeight: height)
             .background {
                 Capsule().fill(filled ? SonidoColor.textPrimary : SonidoColor.fillSubtle)
@@ -122,12 +130,16 @@ private struct IconButton: View {
 
 extension ButtonStyle where Self == PrimaryCapsuleButtonStyle {
     public static var sonidoPrimary: Self { PrimaryCapsuleButtonStyle() }
-    public static func sonidoPrimary(height: CGFloat) -> Self { PrimaryCapsuleButtonStyle(height: height) }
+    public static func sonidoPrimary(height: CGFloat = Sizes.capsule, padding: CGFloat = Spacing.lg) -> Self {
+        PrimaryCapsuleButtonStyle(height: height, padding: padding)
+    }
 }
 
 extension ButtonStyle where Self == SecondaryCapsuleButtonStyle {
     public static var sonidoSecondary: Self { SecondaryCapsuleButtonStyle() }
-    public static func sonidoSecondary(height: CGFloat) -> Self { SecondaryCapsuleButtonStyle(height: height) }
+    public static func sonidoSecondary(height: CGFloat = Sizes.capsule, padding: CGFloat = Spacing.lg) -> Self {
+        SecondaryCapsuleButtonStyle(height: height, padding: padding)
+    }
 }
 
 extension ButtonStyle where Self == IconButtonStyle {

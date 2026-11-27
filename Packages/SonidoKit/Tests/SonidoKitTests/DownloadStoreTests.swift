@@ -50,7 +50,7 @@ final class FakeDownloadTransport: DownloadTransport {
     /// Finishes transfer `id` with a small temporary file.
     func finish(_ id: String) async throws {
         let file = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
-        try Data("audio".utf8).write(to: file)
+        try Data(count: 100).write(to: file)  // the size the test tracks list
         state.withLock { _ = $0.running.remove(id) }
         await emit(.finished(id: id, file: file))
     }
@@ -83,11 +83,11 @@ struct DownloadStoreTests {
 
     private func makeStore(
         transport: FakeDownloadTransport, extras: FakeExtras = FakeExtras(), cellular: Bool = false,
-        maxTransfers: Int = 2
+        maxTransfers: Int = 2, retryDelay: Duration = .seconds(3600)
     ) async -> DownloadStore {
         let store = DownloadStore(
             engine: DownloadEngine(directory: directory), transport: transport, extras: extras,
-            allowsCellular: { cellular }, maxTransfers: maxTransfers
+            allowsCellular: { cellular }, maxTransfers: maxTransfers, retryDelay: { _ in retryDelay }
         ) { track in
             var request = URLRequest(url: URL(string: "https://nas.example\(track.streamPath ?? "")")!)
             request.setValue("token", forHTTPHeaderField: "X-Plex-Token")
@@ -151,6 +151,39 @@ struct DownloadStoreTests {
         await store.resume()
         await store.settle()
         #expect(transport.startedIDs == [id("1"), id("2"), id("1")])
+    }
+
+    @Test func aFailedTrackIsRetriedAFewTimesOnItsOwn() async {
+        let transport = FakeDownloadTransport()
+        let store = await makeStore(transport: transport, maxTransfers: 1, retryDelay: .milliseconds(1))
+        await store.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("1")])
+        await store.settle()
+
+        for attempt in 1...(DownloadStore.maxRetries + 1) {
+            await transport.emit(.failed(id: id("1")))
+            let expected = min(attempt, DownloadStore.maxRetries) + 1
+            for _ in 0..<50 where transport.startedIDs.count < expected {
+                try? await Task.sleep(for: .milliseconds(5))
+                await store.settle()
+            }
+            #expect(transport.startedIDs.count == expected)
+        }
+        // Out of retries: it waits for the app to come back.
+        await store.resume()
+        await store.settle()
+        #expect(transport.startedIDs.count == DownloadStore.maxRetries + 2)
+    }
+
+    @Test func theRingCountsPartlyReceivedTracks() async {
+        let transport = FakeDownloadTransport()
+        let store = await makeStore(transport: transport)
+        await store.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: ["1", "2"].map(track))
+        await store.settle()
+        #expect(store.fraction(of: .favorites) == 0)
+
+        await transport.emit(.progress(id: id("1"), received: 50, expected: 100))
+        await store.settle()
+        #expect(store.fraction(of: .favorites) == 0.25)
     }
 
     @Test func unpinningCancelsItsTransfersAndDeletesFiles() async throws {
@@ -258,5 +291,48 @@ struct DownloadStoreTests {
     @Test func transferIDsRoundTrip() {
         let id = DownloadStore.id(trackID: "10661", part: "/library/parts/12728/1735069902/file.mp3")
         #expect(DownloadStore.parse(id) == ("10661", "/library/parts/12728/1735069902/file.mp3"))
+    }
+}
+
+@Suite("Downloaded copies in use")
+@MainActor
+struct DownloadedCopiesTests {
+    @Test func artworkSavedOnTheDeviceIsReadFromDisk() async throws {
+        let file = FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString).jpg")
+        try Fixture.data("artwork-120", extension: "jpg").write(to: file)
+        let transport = ArtworkTransport(body: Data())
+        let loader = ArtworkLoader(transport: transport) { _, _ in file }
+        let image = await loader.image(path: "/thumb/1", size: .small)
+        #expect(image?.width == 120)
+        #expect(transport.requests == 0)
+    }
+
+    @Test func savedLyricsWinOverTheNetwork() async throws {
+        let directory = FileManager.default.temporaryDirectory
+            .appending(path: "DownloadedCopiesTests-\(UUID().uuidString)", directoryHint: .isDirectory)
+        let transport = FakeDownloadTransport()
+        let store = DownloadStore(
+            engine: DownloadEngine(directory: directory), transport: transport, extras: FakeExtras(),
+            allowsCellular: { true }
+        ) { _ in URLRequest(url: URL(string: "https://nas.example/x")!) }
+        let one = Track(
+            id: "1", title: "One", artist: "A", album: "B", duration: 60, artworkPath: nil,
+            streamPath: "/library/parts/1/1/file.m4a", isFavorite: false)
+        let two = Track(
+            id: "2", title: "Two", artist: "A", album: "B", duration: 60, artworkPath: nil,
+            streamPath: "/library/parts/2/1/file.m4a", isFavorite: false)
+        await store.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: [one, two])
+        try await transport.finish(DownloadStore.id(trackID: "1", part: "/library/parts/1/1/file.m4a"))
+        try await transport.finish(DownloadStore.id(trackID: "2", part: "/library/parts/2/1/file.m4a"))
+        await store.settle()
+
+        let network = StubLyrics()
+        await network.set("1", .success(LRCParser.parse("[00:01.00]From the network")))
+        await network.set("2", .success(LRCParser.parse("[00:01.00]From the network")))
+        let service = DownloadedLyricsService(downloads: store, fallback: network)
+        #expect(try await service.lyrics(for: one)?.lines.first?.text == "Hola")
+        // Saved as "no lyrics": offline it doesn't ask the network either.
+        #expect(try await service.lyrics(for: two) == nil)
+        #expect(await network.requests.isEmpty)
     }
 }

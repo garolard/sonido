@@ -5,6 +5,7 @@ import SwiftUI
 struct MainView: View {
     let session: LibrarySession
     @Environment(PlaybackEngine.self) private var engine
+    @Environment(\.scenePhase) private var scenePhase
     @State private var showsNowPlaying = false
     /// Confirms queue actions (Play Next, Add to Queue) from any tab.
     @State private var toasts = ToastCenter()
@@ -35,6 +36,13 @@ struct MainView: View {
         .sheet(isPresented: $showsNowPlaying) {
             NowPlayingView()
                 .navigationTransition(.zoom(sourceID: "nowPlaying", in: transition))
+        }
+        .onChange(of: session.favorites.tracks) { _, fresh in
+            // Pinned Favorites follow hearts: refreshed on pull, on opening and on foregrounding.
+            Task { await session.downloads?.refresh(.favorites, title: "Favorites", artworkPath: nil, tracks: fresh) }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { Task { await session.downloads?.resume() } }
         }
         .onChange(of: engine.currentTrack, initial: true) { _, track in
             session.ambient.follow(path: track?.artworkPath, item: track?.id)

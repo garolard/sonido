@@ -104,7 +104,8 @@ struct DownloadEngineTests {
     private let directory = FileManager.default.temporaryDirectory
         .appending(path: "DownloadEngineTests-\(UUID().uuidString)", directoryHint: .isDirectory)
 
-    private func temporaryFile(_ contents: String = "audio") throws -> URL {
+    /// 1,000 bytes by default: the size the test tracks list.
+    private func temporaryFile(_ contents: String = String(repeating: "a", count: 1_000)) throws -> URL {
         let url = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
         try Data(contents.utf8).write(to: url)
         return url
@@ -181,5 +182,23 @@ struct DownloadEngineTests {
         try await engine.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: [])
         let values = try directory.resourceValues(forKeys: [.isExcludedFromBackupKey])
         #expect(values.isExcludedFromBackup == true)
+    }
+
+    @Test func aFileCutShortIsNotKept() async throws {
+        let engine = DownloadEngine(directory: directory)
+        try await engine.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("1")])
+        let short = try temporaryFile("audio")
+        #expect(try await !engine.store("1", part: "/library/parts/1/1/file.m4a", from: short))
+        #expect(await engine.pending.map(\.id) == ["1"])
+        #expect(!FileManager.default.fileExists(atPath: short.path))
+    }
+
+    @Test(arguments: [("bytes 400-999/1000", true), ("bytes 400-999/2000", false), (nil, false)])
+    func aResumedTransferCountsOnlyWhenTheFileIsWhole(range: String?, whole: Bool) throws {
+        let file = try temporaryFile()
+        let response = HTTPURLResponse(
+            url: URL(string: "https://nas.example/library/parts/1/1/file.m4a")!, statusCode: 206, httpVersion: nil,
+            headerFields: range.map { ["Content-Range": $0] })
+        #expect(BackgroundDownloader.isWholeFile(file, response: response) == whole)
     }
 }

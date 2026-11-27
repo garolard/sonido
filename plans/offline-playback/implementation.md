@@ -102,3 +102,62 @@ Notes:
 - Per-request cellular flags on a background session: on the device test list.
 
 **STOP & COMMIT** ✅ `feat(kit): background downloader and download store`
+
+---
+
+## Step 4: App: download buttons and playing from disk
+
+- [x] Wiring: `AppModel(…, offlineDownloads:)` owns the one `BackgroundDownloader` (iOS passes
+      `true`, tvOS keeps the default `false`: no downloader, no store, no buttons).
+      `LibrarySession(server:client:settings:downloader:)` builds `downloads: DownloadStore?`
+      (folder per server machine id, `client.downloadRequest`, `PlexDownloadExtras` with the
+      lyrics chain, cellular from `AppSettings`). `RootView` puts it in the environment (optional).
+- [x] Playing from disk: `urlForTrack` = local file ?? stream URL. `ArtworkLoader`'s URL builder
+      returns the saved file when there is one, and the loader reads `file://` URLs from disk.
+      `DownloadedLyricsService` (kit) answers from the saved copy, else the lyrics chain.
+- [x] `BackgroundDownloader` keeps finished/failed events that arrive before a store listens (a
+      background relaunch) and delivers them on `setHandler`. `SonidoApp` adds
+      `.backgroundTask(.urlSession(BackgroundDownloader.sessionIdentifier))`.
+- [x] `SonidoDesign/Components/DownloadButton.swift`: icon capsule (`.sonidoIcon(size: .capsule)`):
+      `arrow.down` → half-width `ProgressRing` around a small arrow (done / total) → `checkmark`.
+      VoiceOver: "Download" / "Remove Download", value "Downloading, 3 of 10" / "Downloaded".
+- [x] `Sonido/DownloadPinButton.swift`: `DownloadableCollection`, `DownloadPinButton` (pins on
+      tap; pinned → "Remove Download?" dialog with count and size), `DownloadedMark`
+      (`arrow.down.circle.fill`, tertiary).
+- [x] Buttons: Favorites (after Play / Shuffle), playlists and albums (`PlayShuffleButtons`'
+      new `download:` parameter, before "…"). Not on artist pages or search.
+- [x] Following collections: `MainView` refreshes the Favorites pin whenever `favorites.tracks`
+      reloads (pull, opening, foregrounding); `AlbumView` / `PlaylistView` on `tracks` reload.
+      `MainView` calls `downloads.resume()` when the app becomes active.
+- [x] `TrackRow` and album rows show `DownloadedMark` before the duration.
+- [x] Settings: storage line ("1.4 GB · 160 tracks", monospaced digits), "Remove All Downloads"
+      row with a confirmation, cellular switch → `networkRulesChanged()`.
+- [x] `DownloadStore.downloadedSize(of:)` for the removal dialog.
+- [x] Tests: "Downloaded copies in use" (artwork read from disk without a request; saved lyrics,
+      including "none", win over the network). `scripts/test.sh` (219) and `scripts/build.sh all`
+      pass.
+
+Notes (refine the plan):
+- Hearting a track while Favorites is pinned downloads it at the next Favorites refresh (pull,
+      foreground), not instantly: `FavoritesStore.tracks` only changes on refresh so the list
+      doesn't jump.
+- Saved lyrics win over Plex for downloaded tracks (fast and offline-safe); a `.lrc` added on
+      the NAS later reaches a downloaded track only after re-download. Step 5 can prefer the
+      network when online.
+- "Waiting for Wi-Fi" needs the network path: it comes with `Connectivity` in step 5.
+
+After the first device test:
+- The ring looked stuck: it only moved when a whole track finished. It now counts bytes received
+  (`DownloadStore.fraction(of:)`).
+- Failed tracks waited for the app to come to the front again. They now retry by themselves
+  (15 s, 30 s, 1 min, 2 min), then wait for `resume()`. Failures are logged (`com.sonido`,
+  category `downloads`) with the URL error or HTTP status.
+- On a 6.1" phone, Play / Shuffle / Download / … wrapped "Shuffle" onto two lines. Capsule labels
+  are one line now, and `PlayShuffleButtons` tightens the capsules, then drops the icons, when the
+  row doesn't fit. Favorites uses the same row (without "…").
+- Second device run: some transfers "failed" with HTTP 206. A background session resumes an
+  interrupted transfer with a Range request and ends on 206, though the file is whole. 206 is
+  accepted when the file is as long as `Content-Range` says, and the engine refuses any file whose
+  size isn't the Part's `size` (cut short), retrying it later. Lyrics failures log their error.
+
+✅ **STOP & COMMIT** `feat(ios): download buttons, play downloads from disk`

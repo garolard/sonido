@@ -88,12 +88,19 @@ public actor DownloadEngine {
     }
 
     /// Moves a finished download (`temporary`, e.g. a URLSession download location) into the
-    /// folder. Returns false, deleting it, if the track isn't wanted any more.
+    /// folder. Returns false, deleting it, if the track isn't wanted any more or the file isn't
+    /// the size Plex lists (a transfer cut short).
     @discardableResult
     public func store(_ trackID: String, part: String, from temporary: URL) throws(DownloadError) -> Bool {
         let name = Self.fileName(trackID: trackID, part: part)
         let destination = directory.appending(path: name)
         let fileManager = FileManager.default
+        if let expected = manifest.entries[trackID]?.track.fileSize,
+            let size = (try? temporary.resourceValues(forKeys: [.fileSizeKey]))?.fileSize, Int64(size) != expected
+        {
+            try? fileManager.removeItem(at: temporary)
+            return false
+        }
         do {
             try prepareDirectory()
             if fileManager.fileExists(atPath: destination.path) { try fileManager.removeItem(at: destination) }

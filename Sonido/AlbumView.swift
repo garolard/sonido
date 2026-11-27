@@ -8,6 +8,7 @@ struct AlbumView: View {
     @State private var tracks: TrackListStore
     @Environment(PlaybackEngine.self) private var engine
     @Environment(AmbientTint.self) private var tint: AmbientTint?
+    @Environment(DownloadStore.self) private var downloads: DownloadStore?
 
     init(album: Album, tracks: TrackListStore) {
         self.album = album
@@ -19,7 +20,7 @@ struct AlbumView: View {
             LazyVStack(alignment: .leading, spacing: 0) {
                 header
                 if !tracks.tracks.isEmpty {
-                    PlayShuffleButtons(tracks: tracks.tracks, source: album.title)
+                    PlayShuffleButtons(tracks: tracks.tracks, source: album.title, download: downloadable)
                         .padding(.top, Spacing.lg)
                         .padding(.bottom, Spacing.md)
                     ForEach(Array(tracks.tracks.enumerated()), id: \.element.id) { index, track in
@@ -40,6 +41,15 @@ struct AlbumView: View {
         .navigationBarTitleDisplayMode(.inline)
         .refreshable { await tracks.refresh() }
         .task { if tracks.state == .idle { await tracks.refresh() } }
+        .onChange(of: tracks.tracks) { _, fresh in
+            // A pinned album follows changes on the server.
+            Task { await downloads?.refresh(.album(id: album.id), title: album.title, artworkPath: album.artworkPath, tracks: fresh) }
+        }
+    }
+
+    private var downloadable: DownloadableCollection {
+        DownloadableCollection(
+            pin: .album(id: album.id), title: album.title, artworkPath: album.artworkPath, tracks: tracks.tracks)
     }
 
     private var header: some View {
@@ -96,6 +106,7 @@ private struct AlbumTrackRow: View {
                         .sonidoText(.body, .semibold)
                         .lineLimit(1)
                     Spacer(minLength: 0)
+                    DownloadedMark(track: track)
                     Text(track.duration.playbackTime)
                         .font(.sonido(.caption).monospacedDigit())
                         .foregroundStyle(SonidoColor.textTertiary)

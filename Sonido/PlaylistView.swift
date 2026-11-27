@@ -8,6 +8,7 @@ struct PlaylistView: View {
     @State private var tracks: TrackListStore
     @Environment(PlaybackEngine.self) private var engine
     @Environment(AmbientTint.self) private var tint: AmbientTint?
+    @Environment(DownloadStore.self) private var downloads: DownloadStore?
 
     init(playlist: Playlist, tracks: TrackListStore) {
         self.playlist = playlist
@@ -19,7 +20,7 @@ struct PlaylistView: View {
             LazyVStack(alignment: .leading, spacing: 0) {
                 header
                 if !tracks.tracks.isEmpty {
-                    PlayShuffleButtons(tracks: tracks.tracks, source: playlist.title)
+                    PlayShuffleButtons(tracks: tracks.tracks, source: playlist.title, download: downloadable)
                         .padding(.top, Spacing.lg)
                         .padding(.bottom, Spacing.md)
                     ForEach(Array(tracks.tracks.enumerated()), id: \.element.id) { index, track in
@@ -40,6 +41,19 @@ struct PlaylistView: View {
         .navigationBarTitleDisplayMode(.inline)
         .refreshable { await tracks.refresh() }
         .task { if tracks.state == .idle { await tracks.refresh() } }
+        .onChange(of: tracks.tracks) { _, fresh in
+            // A pinned playlist follows its edits.
+            Task {
+                await downloads?.refresh(
+                    .playlist(id: playlist.id), title: playlist.title, artworkPath: playlist.artworkPath, tracks: fresh)
+            }
+        }
+    }
+
+    private var downloadable: DownloadableCollection {
+        DownloadableCollection(
+            pin: .playlist(id: playlist.id), title: playlist.title, artworkPath: playlist.artworkPath,
+            tracks: tracks.tracks)
     }
 
     private var header: some View {

@@ -71,21 +71,10 @@ struct FavoritesView: View {
     }
 
     private var playButtons: some View {
-        HStack(spacing: Spacing.xs) {
-            Button {
-                engine.play(favorites.tracks, from: "Favorites")
-            } label: {
-                Label("Play", systemImage: "play.fill").frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.sonidoPrimary)
-            Button {
-                engine.play(favorites.tracks, shuffled: true, from: "Favorites")
-            } label: {
-                Label("Shuffle", systemImage: "shuffle").frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.sonidoSecondary)
-        }
-        .padding(.horizontal, Spacing.xs)
+        PlayShuffleButtons(
+            tracks: favorites.tracks, source: "Favorites",
+            download: DownloadableCollection(pin: .favorites, title: "Favorites", artworkPath: nil, tracks: favorites.tracks),
+            showsMore: false)
     }
 
     private var accountMenu: some View {
