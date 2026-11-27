@@ -17,7 +17,7 @@ out=$(curl -fsS -H "Accept: application/json" \
   "$PLEX_URL$path" | python3 -m json.tool)
 echo "$out"
 if [[ -n "${2:-}" ]]; then
-  # Strip the token from anything that echoes it back before saving.
-  echo "$out" | sed "s/$PLEX_TOKEN/REDACTED/g" > "Packages/SonidoKit/Tests/SonidoKitTests/Fixtures/$2.json"
+  # The repo is public: strip the token, ids, names, addresses and file paths before saving.
+  echo "$out" | python3 -I scripts/redact-fixture.py > "Packages/SonidoKit/Tests/SonidoKitTests/Fixtures/$2.json"
   echo "saved fixture: $2.json" >&2
 fi

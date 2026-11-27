@@ -10,7 +10,7 @@ Music only: library type `artist` (sectionType 8). Ignore movie/show/photo endpo
 ## Conventions
 - Always send `Accept: application/json` (default is XML).
 - Required headers: `X-Plex-Token`, `X-Plex-Client-Identifier` (stable per install), `X-Plex-Product`, `X-Plex-Version`, `X-Plex-Platform`, `X-Plex-Device-Name`.
-- Real responses captured from the dev server live in `Packages/SonidoKit/Tests/SonidoKitTests/Fixtures/` (via `scripts/plex.sh <path> <name>`), with tokens redacted.
+- Real responses captured from the dev server live in `Packages/SonidoKit/Tests/SonidoKitTests/Fixtures/` (via `scripts/plex.sh <path> <name>`), redacted by `scripts/redact-fixture.py` (tokens, ids, names, addresses, file paths).
 
 ## Endpoints (fill in as we verify them against the real server)
 | Purpose | Endpoint | Verified |

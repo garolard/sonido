@@ -18,6 +18,7 @@ Packages/*/.swiftpm/
 *.env
 !*.example.env
 Config/Secrets.xcconfig
+Config/fixture-redactions.local.txt
 
 # Tooling
 .codegraph/

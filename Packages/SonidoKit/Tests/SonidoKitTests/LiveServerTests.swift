@@ -16,7 +16,11 @@ struct LiveServerTests {
         let connection = try await discovery.connect(to: discovery.ownedServer(accountToken: token))
         let elapsed = ContinuousClock.now - started
         print("connected to \(connection.name) via \(connection.baseURL.host() ?? "?") in \(elapsed)")
-        #expect(connection.baseURL.host()?.hasPrefix("192-168-0-10") == true)
+        // The LAN address comes from dev.env (the repo is public), e.g. 192.168.1.5 → "192-168-1-5.<hash>.plex.direct".
+        let lan = (ProcessInfo.processInfo.environment["PLEX_LAN_URL"] ?? "")
+            .replacing(/^[a-z]+:\/\//, with: "").split(separator: ":").first.map(String.init) ?? ""
+        #expect(!lan.isEmpty)
+        #expect(connection.baseURL.host()?.hasPrefix(lan.replacing(".", with: "-")) == true)
         #expect(elapsed < .seconds(3))
     }
 

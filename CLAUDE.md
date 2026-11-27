@@ -76,6 +76,9 @@ Non-negotiables:
 
 - Plex URL/token live in `dev.env` at repo root (gitignored; template `Config/Secrets.example.env`).
 - Never commit tokens, never write them into source, fixtures or docs. `plex.sh` redacts them in fixtures.
+- **The repo is public.** Fixtures go through `scripts/redact-fixture.py` (token, machine ids, UUIDs,
+  server name, other users, public/LAN IPs, media file paths). Real→fake pairs are kept in the
+  gitignored `Config/fixture-redactions.local.txt` so fakes stay consistent across fixtures.
 
 ## Xcode project file (Xcode 27 text format)
 
