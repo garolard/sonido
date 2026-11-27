@@ -1007,14 +1007,14 @@ struct PaletteStoreTests {
 
 ## Step 4: Ambient rendering and components (SonidoDesign)
 
-- [ ] Add every file below.
-- [ ] Delete `Shared/ArtworkView.swift` (it moves to SonidoDesign).
-- [ ] Keep the apps building. In every app file that uses `ArtworkView` or `\.artworkLoader`
+- [x] Add every file below.
+- [x] Delete `Shared/ArtworkView.swift` (it moves to SonidoDesign).
+- [x] Keep the apps building. In every app file that uses `ArtworkView` or `\.artworkLoader`
       (`Sonido/RootView`, `FavoritesView`, `MiniPlayer`, `NowPlayingView`; `SonidoTV/TVRootView`,
       `TVFavoritesView`, `TVNowPlayingView`), add `import SonidoDesign` and replace
       `cornerRadius: N)` with `shape: .rounded(N))` in `ArtworkView(…)` calls. Steps 5–6 rewrite
       these screens.
-- [ ] `scripts/test.sh` and `scripts/build.sh all` pass.
+- [x] `scripts/test.sh` and `scripts/build.sh all` pass.
 
 #### `Packages/SonidoKit/Sources/SonidoDesign/Ambient/AmbientPalette+SwiftUI.swift`
 ```swift
@@ -1586,6 +1586,7 @@ public struct HeartButton: View {
     }
 
     public var body: some View {
+        let still = reduceMotion
         Button {
             let becomesFavorite = !isFavorite
             action()
@@ -1609,7 +1610,7 @@ public struct HeartButton: View {
                         }
                     }
                     .keyframeAnimator(initialValue: 1.0, trigger: burst) { content, scale in
-                        content.scaleEffect(reduceMotion ? 1 : scale)
+                        content.scaleEffect(still ? 1 : scale)
                     } keyframes: { _ in
                         SpringKeyframe(1.25, duration: 0.15)
                         SpringKeyframe(1.0, spring: Motion.heartSpring)

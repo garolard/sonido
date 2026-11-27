@@ -1,3 +1,4 @@
+import SonidoDesign
 import SonidoKit
 import SwiftUI
 
@@ -117,7 +118,7 @@ struct TrackRow: View {
         HStack(spacing: 12) {
             Button(action: play) {
                 HStack(spacing: 12) {
-                    ArtworkView(path: track.artworkPath, size: .small, cornerRadius: 6)
+                    ArtworkView(path: track.artworkPath, size: .small, shape: .rounded(6))
                         .frame(width: 48, height: 48)
                         .overlay {
                             if isCurrent {

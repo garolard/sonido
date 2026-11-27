@@ -1,3 +1,4 @@
+import SonidoDesign
 import SonidoKit
 import SwiftUI
 

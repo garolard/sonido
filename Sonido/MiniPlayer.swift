@@ -1,3 +1,4 @@
+import SonidoDesign
 import SonidoKit
 import SwiftUI
 
@@ -10,7 +11,7 @@ struct MiniPlayer: View {
     var body: some View {
         if let track = engine.currentTrack {
             HStack(spacing: 10) {
-                ArtworkView(path: track.artworkPath, size: .small, cornerRadius: 4)
+                ArtworkView(path: track.artworkPath, size: .small, shape: .rounded(4))
                     .frame(width: 32, height: 32)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(track.title).font(.subheadline.weight(.medium))

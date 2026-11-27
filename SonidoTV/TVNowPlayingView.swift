@@ -1,3 +1,4 @@
+import SonidoDesign
 import SonidoKit
 import SwiftUI
 
@@ -15,7 +16,7 @@ struct TVNowPlayingView: View {
             backdrop
             if let track = engine.currentTrack {
                 HStack(spacing: 100) {
-                    ArtworkView(path: track.artworkPath, size: .large, cornerRadius: 20)
+                    ArtworkView(path: track.artworkPath, size: .large, shape: .rounded(20))
                         .frame(width: isAmbient ? 720 : 620, height: isAmbient ? 720 : 620)
                         .shadow(color: .black.opacity(0.5), radius: 40, y: 20)
                     VStack(alignment: .leading, spacing: 20) {
@@ -81,7 +82,7 @@ struct TVNowPlayingView: View {
     }
 
     private var backdrop: some View {
-        ArtworkView(path: engine.currentTrack?.artworkPath, size: .small, cornerRadius: 0)
+        ArtworkView(path: engine.currentTrack?.artworkPath, size: .small, shape: .rounded(0))
             .scaleEffect(1.6)
             .blur(radius: 90)
             .saturation(1.5)

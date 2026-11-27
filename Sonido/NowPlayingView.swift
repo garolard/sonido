@@ -1,4 +1,5 @@
 import AVKit
+import SonidoDesign
 import SonidoKit
 import SwiftUI
 
@@ -9,7 +10,7 @@ struct NowPlayingView: View {
         if let track = engine.currentTrack {
             VStack(spacing: 28) {
                 Spacer(minLength: 8)
-                ArtworkView(path: track.artworkPath, size: .medium, cornerRadius: 14)
+                ArtworkView(path: track.artworkPath, size: .medium, shape: .rounded(14))
                     .shadow(color: .black.opacity(0.35), radius: 24, y: 12)
                     .scaleEffect(engine.isPlaying ? 1 : 0.84)
                     .animation(.spring(duration: 0.45, bounce: 0.3), value: engine.isPlaying)
@@ -45,7 +46,7 @@ private struct ArtworkBackdrop: View {
     let path: String?
 
     var body: some View {
-        ArtworkView(path: path, size: .small, cornerRadius: 0)
+        ArtworkView(path: path, size: .small, shape: .rounded(0))
             .scaleEffect(2.2)
             .blur(radius: 50)
             .saturation(1.5)

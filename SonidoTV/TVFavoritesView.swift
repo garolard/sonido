@@ -1,3 +1,4 @@
+import SonidoDesign
 import SonidoKit
 import SwiftUI
 
@@ -58,7 +59,7 @@ struct TVFavoritesView: View {
                 if let current = engine.currentTrack {
                     Button(action: openNowPlaying) {
                         HStack(spacing: 16) {
-                            ArtworkView(path: current.artworkPath, size: .small, cornerRadius: 6)
+                            ArtworkView(path: current.artworkPath, size: .small, shape: .rounded(6))
                                 .frame(width: 56, height: 56)
                             VStack(alignment: .leading) {
                                 Text("Now Playing").font(.caption).foregroundStyle(.secondary)
@@ -116,7 +117,7 @@ struct TVFavoritesView: View {
 
     /// The playing track's artwork, blurred, behind everything.
     private var backdrop: some View {
-        ArtworkView(path: engine.currentTrack?.artworkPath, size: .small, cornerRadius: 0)
+        ArtworkView(path: engine.currentTrack?.artworkPath, size: .small, shape: .rounded(0))
             .scaleEffect(1.6)
             .blur(radius: 80)
             .saturation(1.4)
@@ -137,7 +138,7 @@ private struct TVTrackRow: View {
         let isFavorite = favorites.isFavorite(track)
         Button(action: play) {
             HStack(spacing: 24) {
-                ArtworkView(path: track.artworkPath, size: .small, cornerRadius: 8)
+                ArtworkView(path: track.artworkPath, size: .small, shape: .rounded(8))
                     .frame(width: 80, height: 80)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(track.title)
