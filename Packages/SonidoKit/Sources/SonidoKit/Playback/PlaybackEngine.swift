@@ -25,6 +25,10 @@ public final class PlaybackEngine {
     public var duration: TimeInterval { currentTrack?.duration ?? 0 }
     public var repeatMode: RepeatMode { queue.repeatMode }
     public var isShuffled: Bool { queue.isShuffled }
+    /// Where the queue came from, for "Playing from …" (nil for a lone track).
+    public var sourceTitle: String? { queue.sourceTitle }
+    /// What plays after the current track, in order (Up Next).
+    public var upNext: [QueueEntry] { queue.upcomingEntries }
 
     @ObservationIgnored private let player: any AudioPlayer
     @ObservationIgnored private let urlForTrack: (Track) -> URL?
@@ -34,6 +38,8 @@ public final class PlaybackEngine {
     /// Set when every track failed: further failures are ignored until the user acts,
     /// so a paused, unplayable item can't restart the skipping loop.
     @ObservationIgnored private var gaveUp = false
+    /// The entry the player has preloaded as next, so edits only swap it when it changes.
+    @ObservationIgnored private var preloadedEntryID: UUID?
 
     public init(player: any AudioPlayer, urlForTrack: @escaping (Track) -> URL?) {
         self.player = player
@@ -47,13 +53,55 @@ public final class PlaybackEngine {
 
     // MARK: Commands
 
-    /// Starts `tracks` at `index` (the tapped track), optionally shuffled.
-    public func play(_ tracks: [Track], at index: Int? = nil, shuffled: Bool = false) {
+    /// Starts `tracks` at `index` (the tapped track), optionally shuffled. `source` names the list
+    /// ("Favorites", a playlist…) for "Playing from …" and Up Next.
+    public func play(_ tracks: [Track], at index: Int? = nil, shuffled: Bool = false, from source: String? = nil) {
         resetFailures()
         let previous = currentTrack
         let previousElapsed = elapsed
-        queue.start(tracks, at: index, shuffled: shuffled)
+        queue.start(tracks, at: index, shuffled: shuffled, from: source)
         loadCurrent(autoplay: true, previous: previous, previousElapsed: previousElapsed)
+    }
+
+    // MARK: Up Next
+
+    /// Plays `tracks` right after the current one. With nothing playing, plays them now.
+    public func playNext(_ tracks: [Track]) {
+        guard !tracks.isEmpty else { return }
+        guard currentTrack != nil else { return play(tracks) }
+        queue.playNext(tracks)
+        preloadIfChanged()
+    }
+
+    /// Adds `tracks` at the end of the queue. With nothing playing, plays them now.
+    public func addToQueue(_ tracks: [Track]) {
+        guard !tracks.isEmpty else { return }
+        guard currentTrack != nil else { return play(tracks) }
+        queue.addToQueue(tracks)
+        preloadIfChanged()
+    }
+
+    /// Offsets are within `upNext`.
+    public func moveUpNext(fromOffsets offsets: IndexSet, toOffset destination: Int) {
+        queue.moveUpcoming(fromOffsets: offsets, toOffset: destination)
+        preloadIfChanged()
+    }
+
+    /// Offsets are within `upNext`.
+    public func removeUpNext(atOffsets offsets: IndexSet) {
+        queue.removeUpcoming(atOffsets: offsets)
+        preloadIfChanged()
+    }
+
+    public func clearUpNext() {
+        queue.clearUpcoming()
+        preloadIfChanged()
+    }
+
+    /// Plays the entry at `offset` in `upNext`.
+    public func jump(toUpNext offset: Int) {
+        guard let position = queue.position else { return }
+        jump(to: position + 1 + offset)
     }
 
     public func togglePlayPause() {
@@ -138,7 +186,9 @@ public final class PlaybackEngine {
     }
 
     private func nextURL() -> URL? {
-        queue.upcoming(1).first.flatMap(urlForTrack)
+        let next = queue.upcoming(entries: 1).first
+        preloadedEntryID = next?.id
+        return next.flatMap { urlForTrack($0.track) }
     }
 
     private func preloadNext() {
@@ -146,10 +196,18 @@ public final class PlaybackEngine {
         player.replaceNext(nextURL())
     }
 
+    /// After an Up Next edit: swap the preloaded item only if what plays next changed, so gapless
+    /// playback isn't disturbed by edits further down the queue.
+    private func preloadIfChanged() {
+        guard queue.upcoming(entries: 1).first?.id != preloadedEntryID else { return }
+        preloadNext()
+    }
+
     /// End of queue: stay on the last track, paused at the start, ready to play again.
     private func stopAtStartOfCurrent() {
         elapsed = 0
         if let track = currentTrack, let url = urlForTrack(track) {
+            preloadedEntryID = nil
             player.load(current: url, next: nil, autoplay: false)
         }
         isPlaying = false

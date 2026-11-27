@@ -197,3 +197,106 @@ struct PlayQueueTests {
         #expect(queue.current?.id == "4")
     }
 }
+
+@Suite("Play queue editing")
+struct PlayQueueEditingTests {
+    static let tracks = PlayQueueTests.tracks  // ids "0"..."5"
+    static let extra = Track(
+        id: "x", title: "Extra", artist: "", album: "", duration: 60, artworkPath: nil, streamPath: "/x", isFavorite: false)
+
+    func ids(_ tracks: [Track]) -> [String] { tracks.map(\.id) }
+
+    func queue(at index: Int = 1, shuffled: Bool = false) -> PlayQueue {
+        var queue = PlayQueue()
+        var rng = SeededGenerator(seed: 7)
+        queue.start(Self.tracks, at: index, shuffled: shuffled, from: "Mix", using: &rng)
+        return queue
+    }
+
+    @Test func startRecordsTheSource() {
+        #expect(queue().sourceTitle == "Mix")
+        #expect(!queue().isEdited)
+        #expect(ids(queue().upcomingEntries.map(\.track)) == ["2", "3", "4", "5"])
+    }
+
+    @Test func playNextGoesRightAfterTheCurrentTrack() {
+        var queue = queue()
+        queue.playNext([Self.extra])
+        #expect(queue.current?.id == "1")
+        #expect(ids(queue.tracks) == ["0", "1", "x", "2", "3", "4", "5"])
+        #expect(queue.upcoming(1).first?.id == "x")
+        #expect(queue.isEdited)
+    }
+
+    @Test func addToQueueGoesAtTheEndAndAllowsDuplicates() {
+        var queue = queue()
+        queue.addToQueue([Self.tracks[2]])
+        #expect(ids(queue.tracks) == ["0", "1", "2", "3", "4", "5", "2"])
+        let entries = queue.entries
+        #expect(Set(entries.map(\.id)).count == entries.count)  // the two "2"s are different entries
+    }
+
+    @Test func editingAnEmptyQueueStartsIt() {
+        var queue = PlayQueue()
+        queue.addToQueue([Self.extra])
+        #expect(queue.current?.id == "x")
+        #expect(queue.sourceTitle == nil)
+        #expect(!queue.isEdited)
+    }
+
+    @Test func moveOnlyTouchesUpcoming() {
+        var queue = queue()  // playing "1"; upcoming 2 3 4 5
+        queue.moveUpcoming(fromOffsets: [3], toOffset: 0)  // "5" to the top
+        #expect(ids(queue.tracks) == ["0", "1", "5", "2", "3", "4"])
+        queue.moveUpcoming(fromOffsets: [0], toOffset: 4)  // and back to the end (List's onMove offsets)
+        #expect(ids(queue.tracks) == ["0", "1", "2", "3", "4", "5"])
+        #expect(queue.current?.id == "1")
+    }
+
+    @Test func removeAndClearOnlyTouchUpcoming() {
+        var queue = queue()
+        queue.removeUpcoming(atOffsets: [0, 2])  // "2" and "4"
+        #expect(ids(queue.tracks) == ["0", "1", "3", "5"])
+        queue.clearUpcoming()
+        #expect(ids(queue.tracks) == ["0", "1"])
+        #expect(queue.upcomingEntries.isEmpty)
+        #expect(queue.next() == nil)
+    }
+
+    @Test func editsSurviveShuffleOff() {
+        var queue = queue(at: 0, shuffled: true)
+        queue.addToQueue([Self.extra])
+        let edited = ids(queue.tracks)
+        var rng = SeededGenerator(seed: 1)
+        queue.toggleShuffle(using: &rng)
+        #expect(!queue.isShuffled)
+        #expect(ids(queue.tracks) == edited)
+    }
+
+    @Test func withoutEditsShuffleOffStillRestoresTheSourceOrder() {
+        var queue = queue(at: 3, shuffled: true)
+        var rng = SeededGenerator(seed: 1)
+        queue.toggleShuffle(using: &rng)
+        #expect(ids(queue.tracks) == ids(Self.tracks))
+        #expect(queue.current?.id == "3")
+    }
+
+    @Test func shuffleOnAfterEditsKeepsTheCurrentEntryFirstAndEverything() {
+        var queue = queue()
+        queue.playNext([Self.extra])
+        queue.removeUpcoming(atOffsets: [1])  // drop "2"
+        let all = Set(queue.entries.map(\.id))
+        var rng = SeededGenerator(seed: 3)
+        queue.toggleShuffle(using: &rng)
+        #expect(queue.position == 0)
+        #expect(queue.current?.id == "1")
+        #expect(Set(queue.entries.map(\.id)) == all)
+    }
+
+    @Test func repeatAllWrapsOverTheEditedQueue() {
+        var queue = queue(at: 5)
+        queue.repeatMode = .all
+        queue.addToQueue([Self.extra])
+        #expect(ids(queue.upcoming(2)) == ["x", "0"])
+    }
+}

@@ -196,3 +196,80 @@ extension FakeAudioPlayer.Call {
         return false
     }
 }
+
+@MainActor
+@Suite("Playback engine Up Next")
+struct PlaybackEngineUpNextTests {
+    let player = FakeAudioPlayer()
+    let engine: PlaybackEngine
+    static let tracks = PlayQueueTests.tracks  // ids "0"..."5", streamPath "/<id>"
+
+    init() {
+        engine = PlaybackEngine(player: player) { track in
+            track.streamPath.flatMap { URL(string: "http://server\($0)") }
+        }
+    }
+
+    @Test func playRecordsTheSource() {
+        engine.play(Self.tracks, at: 1, from: "Coffee Table Jazz")
+        #expect(engine.sourceTitle == "Coffee Table Jazz")
+        #expect(engine.upNext.map(\.track.id) == ["2", "3", "4", "5"])
+    }
+
+    @Test func playNextSwapsThePreloadedTrack() {
+        engine.play(Self.tracks, at: 1)
+        player.clearCalls()
+        engine.playNext([Self.tracks[4]])
+        #expect(player.calls == [.replaceNext("4")])
+        #expect(engine.currentTrack?.id == "1")  // keeps playing
+    }
+
+    @Test func editsFurtherDownDoNotTouchThePreloadedTrack() {
+        engine.play(Self.tracks, at: 1)
+        player.clearCalls()
+        engine.addToQueue([Self.tracks[0]])
+        engine.moveUpNext(fromOffsets: [3], toOffset: 1)
+        engine.removeUpNext(atOffsets: [2])
+        #expect(player.calls.isEmpty)  // "2" is still next
+    }
+
+    @Test func removingOrMovingTheNextTrackSwapsIt() {
+        engine.play(Self.tracks, at: 1)
+        player.clearCalls()
+        engine.removeUpNext(atOffsets: [0])
+        #expect(player.calls == [.replaceNext("3")])
+        player.clearCalls()
+        engine.moveUpNext(fromOffsets: [2], toOffset: 0)
+        #expect(player.calls == [.replaceNext("5")])
+    }
+
+    @Test func clearingLeavesNothingPreloaded() {
+        engine.play(Self.tracks, at: 1)
+        player.clearCalls()
+        engine.clearUpNext()
+        #expect(player.calls == [.replaceNext(nil)])
+        #expect(engine.upNext.isEmpty)
+    }
+
+    @Test func queueingWithNothingPlayingStartsPlayback() {
+        engine.addToQueue([Self.tracks[3]])
+        #expect(player.calls == [.load(current: "3", next: nil, autoplay: true)])
+        #expect(engine.currentTrack?.id == "3")
+    }
+
+    @Test func jumpToUpNextPlaysThatEntry() {
+        engine.play(Self.tracks, at: 0)
+        player.clearCalls()
+        engine.jump(toUpNext: 2)
+        #expect(engine.currentTrack?.id == "3")
+        #expect(player.calls == [.load(current: "3", next: "4", autoplay: true)])
+    }
+
+    @Test func naturalAdvanceAfterPlayNextPlaysTheInsertedTrack() {
+        engine.play(Self.tracks, at: 1)
+        engine.playNext([Self.tracks[5]])
+        player.finishCurrentItem()
+        #expect(engine.currentTrack?.id == "5")
+        #expect(engine.upNext.first?.track.id == "2")
+    }
+}
