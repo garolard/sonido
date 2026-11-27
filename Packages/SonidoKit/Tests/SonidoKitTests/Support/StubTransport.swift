@@ -7,6 +7,8 @@ final class StubTransport: HTTPTransport, @unchecked Sendable {
         case ok(Data)
         case status(Int)
         case failure(URLError.Code)
+        /// Any status with headers and a body (e.g. 429 with `Retry-After`).
+        case response(Int, headers: [String: String], body: Data)
     }
 
     private let lock = NSLock()
@@ -20,17 +22,24 @@ final class StubTransport: HTTPTransport, @unchecked Sendable {
             requests.append(request)
             return replies.isEmpty ? .status(500) : replies.removeFirst()
         }
-        switch reply {
-        case .failure(let code):
-            throw URLError(code)
-        case .ok(let data):
-            return (data, HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
-        case .status(let code):
-            return (Data(), HTTPURLResponse(url: request.url!, statusCode: code, httpVersion: nil, headerFields: nil)!)
-        }
+        return try reply.answer(request)
     }
 
     var recorded: [URLRequest] { lock.withLock { requests } }
+}
+
+extension StubTransport.Reply {
+    func answer(_ request: URLRequest) throws -> (Data, URLResponse) {
+        func http(_ status: Int, _ headers: [String: String]? = nil) -> URLResponse {
+            HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: headers)!
+        }
+        switch self {
+        case .failure(let code): throw URLError(code)
+        case .ok(let data): return (data, http(200))
+        case .status(let code): return (Data(), http(code))
+        case .response(let code, let headers, let body): return (body, http(code, headers))
+        }
+    }
 }
 
 extension URLRequest {

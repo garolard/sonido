@@ -1,0 +1,13 @@
+{
+  "id": 19944083,
+  "name": "Still Alive",
+  "trackName": "Still Alive",
+  "artistName": "Jonathan Coulton",
+  "albumName": "Portal",
+  "duration": 176.4832512,
+  "instrumental": false,
+  "hasWordSync": false,
+  "plainLyrics": "This was a triumph\nI'm making a note here\nHuge success",
+  "syncedLyrics": "[00:00.28] This was a triumph\n[00:04.17] I'm making a note here\n[00:06.04] Huge success",
+  "lyricsfile": "version: '1.0'\nmetadata:\n  title: Still Alive\n  artist: Jonathan Coulton\n  album: Portal\n  duration_ms: 176483\n  instrumental: false"
+}

@@ -1,0 +1,140 @@
+import Foundation
+import Testing
+
+@testable import SonidoKit
+
+/// A clock tests can move.
+final class TestClock: @unchecked Sendable {
+    private let lock = NSLock()
+    private var date = Date(timeIntervalSinceReferenceDate: 800_000_000)
+    var now: Date { lock.withLock { date } }
+    func advance(_ seconds: TimeInterval) { lock.withLock { date += seconds } }
+}
+
+@Suite("LRCLIB")
+struct LRCLIBTests {
+    static func client(_ transport: StubTransport, clock: TestClock = TestClock(), appID: String? = "test-app")
+        -> LRCLIBClient
+    {
+        LRCLIBClient(configuration: .init(appID: appID), transport: transport, now: { clock.now })
+    }
+
+    /// The real `/api/get` record ("Still Alive", lyrics cut to three lines), edited.
+    static func record(_ edit: (inout [String: Any]) -> Void = { _ in }) throws -> Data {
+        var json = try JSONSerialization.jsonObject(with: Fixture.data("lrclib-get")) as! [String: Any]
+        edit(&json)
+        return try JSONSerialization.data(withJSONObject: json)
+    }
+
+    static func lookup(_ client: LRCLIBClient) async throws(LRCLIBError) -> LRCLIBAnswer {
+        try await client.lookup(title: "Still Alive", artist: "Jonathan Coulton", album: "Portal", duration: 176.48)
+    }
+
+    @Test func asksWithTheTrackAndIdentifiesTheApp() async throws {
+        let transport = StubTransport([.ok(try Self.record())])
+        _ = try await Self.lookup(Self.client(transport))
+        let request = try #require(transport.recorded.first)
+        #expect(request.url?.host() == "lrclib.net")
+        #expect(request.url?.path() == "/api/get")
+        #expect(request.queryValue("track_name") == "Still Alive")
+        #expect(request.queryValue("artist_name") == "Jonathan Coulton")
+        #expect(request.queryValue("album_name") == "Portal")
+        #expect(request.queryValue("duration") == "176")
+        #expect(request.value(forHTTPHeaderField: "User-Agent")?.hasPrefix("Sonido v") == true)
+        #expect(request.value(forHTTPHeaderField: "Lrclib-App-Id") == "test-app")
+    }
+
+    @Test func anonymousWithoutAnAppID() async throws {
+        let transport = StubTransport([.ok(try Self.record())])
+        _ = try await Self.lookup(Self.client(transport, appID: ""))
+        #expect(transport.recorded.first?.value(forHTTPHeaderField: "Lrclib-App-Id") == nil)
+    }
+
+    @Test func prefersSyncedLyrics() async throws {
+        let answer = try await Self.lookup(Self.client(StubTransport([.ok(try Self.record())])))
+        guard case .lyrics(let text) = answer else {
+            Issue.record("no lyrics")
+            return
+        }
+        let lyrics = LRCParser.parse(text)
+        #expect(lyrics.kind == .lineSynced)
+        #expect(lyrics.lines.map(\.text) == ["This was a triumph", "I'm making a note here", "Huge success"])
+    }
+
+    @Test func fallsBackToPlainLyrics() async throws {
+        let data = try Self.record { $0["syncedLyrics"] = NSNull() }
+        let answer = try await Self.lookup(Self.client(StubTransport([.ok(data)])))
+        guard case .lyrics(let text) = answer else {
+            Issue.record("no lyrics")
+            return
+        }
+        #expect(LRCParser.parse(text).kind == .plain)
+    }
+
+    @Test func instrumentalsHaveNoLyrics() async throws {
+        let data = try Self.record {
+            $0["instrumental"] = true
+            $0["syncedLyrics"] = NSNull()
+            $0["plainLyrics"] = NSNull()
+        }
+        #expect(try await Self.lookup(Self.client(StubTransport([.ok(data)]))) == .none)
+    }
+
+    @Test func notFoundIsNoLyrics() async throws {
+        let body = try Fixture.data("lrclib-not-found")
+        let transport = StubTransport([.response(404, headers: ["Content-Type": "application/json"], body: body)])
+        #expect(try await Self.lookup(Self.client(transport)) == .none)
+    }
+
+    @Test func honoursRetryAfter() async throws {
+        let clock = TestClock()
+        let transport = StubTransport([
+            .response(429, headers: ["Retry-After": "30"], body: Data()), .ok(try Self.record()),
+        ])
+        let client = Self.client(transport, clock: clock)
+        await #expect(throws: LRCLIBError.busy(until: clock.now + 30)) { try await Self.lookup(client) }
+        clock.advance(10)
+        await #expect(throws: LRCLIBError.busy(until: clock.now + 20)) { try await Self.lookup(client) }
+        #expect(transport.recorded.count == 1)  // stayed quiet
+        clock.advance(21)
+        #expect(try await Self.lookup(client) != .none)
+        #expect(transport.recorded.count == 2)
+    }
+
+    @Test func networkFailuresAreErrors() async {
+        await #expect(throws: LRCLIBError.unreachable) {
+            try await Self.lookup(Self.client(StubTransport([.failure(.notConnectedToInternet)])))
+        }
+    }
+}
+
+@Suite("LRCLIB cache")
+struct LRCLIBCacheTests {
+    static func directory() -> URL {
+        FileManager.default.temporaryDirectory.appending(
+            path: "lrclib-tests-\(UUID().uuidString)", directoryHint: .isDirectory)
+    }
+
+    @Test func keepsLyricsPerServerAndTrack() async {
+        let cache = LRCLIBCache(directory: Self.directory())
+        await cache.store(.lyrics("[00:01.00]Hi"), server: "server-a", trackID: "42")
+        #expect(await cache.answer(server: "server-a", trackID: "42") == .lyrics("[00:01.00]Hi"))
+        #expect(await cache.answer(server: "server-b", trackID: "42") == nil)
+        #expect(await cache.answer(server: "server-a", trackID: "43") == nil)
+        // Survives a relaunch (a new cache on the same folder).
+        let reopened = LRCLIBCache(directory: await cache.directoryForTests)
+        #expect(await reopened.answer(server: "server-a", trackID: "42") == .lyrics("[00:01.00]Hi"))
+    }
+
+    @Test func nothingFoundIsAskedAgainAfterAWeek() async {
+        let clock = TestClock()
+        let cache = LRCLIBCache(directory: Self.directory(), now: { clock.now })
+        await cache.store(.none, server: "s", trackID: "1")
+        await cache.store(.lyrics("x"), server: "s", trackID: "2")
+        clock.advance(LRCLIBCache.noneLifetime - 60)
+        #expect(await cache.answer(server: "s", trackID: "1") == LRCLIBAnswer.none)
+        clock.advance(120)
+        #expect(await cache.answer(server: "s", trackID: "1") == nil)
+        #expect(await cache.answer(server: "s", trackID: "2") == .lyrics("x"))  // found lyrics stay
+    }
+}

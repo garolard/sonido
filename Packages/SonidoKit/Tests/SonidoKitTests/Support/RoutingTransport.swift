@@ -11,13 +11,7 @@ final class RoutingTransport: HTTPTransport, @unchecked Sendable {
 
     func data(for request: URLRequest) async throws -> (Data, URLResponse) {
         lock.withLock { log.append(request) }
-        switch route(request) {
-        case .failure(let code): throw URLError(code)
-        case .ok(let data):
-            return (data, HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
-        case .status(let code):
-            return (Data(), HTTPURLResponse(url: request.url!, statusCode: code, httpVersion: nil, headerFields: nil)!)
-        }
+        return try route(request).answer(request)
     }
 
     var recorded: [URLRequest] { lock.withLock { log } }
