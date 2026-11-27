@@ -181,9 +181,27 @@ public actor PlexClient {
         try await http.send(http.request(.put, url, token: token))
     }
 
+    /// Marks a track played (play count, last played), for plays made offline. Online plays
+    /// don't need it: the timeline's playing → stopped near the end already counts them.
+    public func scrobble(trackID: String) async throws(PlexError) {
+        let url = try baseURL.plexURL(
+            path: "/:/scrobble",
+            query: [
+                URLQueryItem(name: "key", value: trackID),
+                URLQueryItem(name: "identifier", value: "com.plexapp.plugins.library"),
+            ])
+        try await http.send(http.request(.get, url, token: token))
+    }
+
+    /// Whether the server answers at all (`/identity`), within a few seconds.
+    public func isReachable(timeout: TimeInterval = 5) async -> Bool {
+        guard let url = try? baseURL.plexURL(path: "/identity") else { return false }
+        return (try? await http.send(http.request(.get, url, token: token, timeout: timeout))) != nil
+    }
+
     /// Reports playback progress. Plex counts the play by itself once a track reaches the end
     /// (checked live: playing → stopped near the end increments `viewCount`), so there's no
-    /// separate scrobble call; sending one would double-count.
+    /// scrobble call online; sending one would double-count.
     public func reportTimeline(
         trackID: String, state: PlaybackReportState, elapsed: TimeInterval, duration: TimeInterval
     ) async throws(PlexError) {

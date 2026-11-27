@@ -165,3 +165,45 @@ After the first device test:
   206. The manifest records each file's real size, for the storage line.
 
 ✅ **STOP & COMMIT** `feat(ios): download buttons, play downloads from disk`
+
+## Step 5: Kit: offline library and pending actions
+
+New in `SonidoKit/Offline/`:
+- `PendingActions` (actor, `pending.json` in the server's downloads folder): hearts (last per
+  track wins) and plays made offline. `flush(to:)` sends hearts, then plays, oldest first; it
+  stops and keeps the rest while the server is unreachable (or the token is refused), and drops
+  an action Plex rejects otherwise (a track deleted meanwhile). `PlexClient` is the sink.
+- `OfflineLibrary: LibraryService`, read from the manifest:
+  - Favorites: the downloaded favorites, with hearts made offline applied (new ones first).
+  - Pinned playlists and albums, listing every track of a pin, downloaded or not, so step 6
+    can dim the missing ones.
+  - Search: every word, ignoring case and accents, over downloaded tracks, plus pinned
+    playlists and albums.
+  - "All tracks" is the downloaded ones. No artists.
+  - Hearts go to `PendingActions`.
+- `RoutingLibrary: LibraryService`: Plex when online, offline otherwise. A Plex call that
+  throws `.unreachable` is answered offline instead (so a heart is queued, not lost), turns
+  routing offline and calls `onUnreachable`. `MusicSection.offline` stands in for the library
+  offline, and is swapped for the real one (fetched once) when back.
+- `Connectivity` (`@Observable @MainActor`): `NWPathMonitor` path → probe the server. Online
+  only when the probe answers. While there's a path but no server, it probes every 30 s.
+  `serverUnreachable()` (from routing) goes offline at once and keeps looking. `check()` probes
+  on demand. Observers hear every change. It also exposes `hasNetwork` and `isExpensive` for
+  "Waiting for Wi-Fi".
+- `PlexClient.scrobble(trackID:)` (`GET /:/scrobble?key=&identifier=com.plexapp.plugins.library`)
+  and `isReachable()` (`/identity`, 5 s).
+- `PlaybackReporter(sink:scrobbles:isOnline:)`: offline it sends nothing, and a track played
+  ≥ 90% is queued as a scrobble. Online, a finished track's `stopped` report that finds the
+  server gone is queued too. Online plays still count through the timeline only, no
+  double count.
+
+Differences from the plan:
+- `FavoritesStore` is unchanged. Hearts are queued by the routing (offline, or a Plex call
+  that finds the server gone), so the store never sees an error to roll back.
+- **To verify:** the scrobble endpoint isn't checked live yet: it's a write, so it needs the
+  user's OK (one throwaway track).
+
+Tests: "Pending actions" (5), "Offline library" (4), "Routing library" (5), "Offline plays" (3),
+"Connectivity" (2), "Scrobble request" (1). 243 pass, both apps build.
+
+✅ **COMMIT** `feat(kit): offline library, routing, connectivity and pending actions`
