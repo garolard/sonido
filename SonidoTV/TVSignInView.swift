@@ -1,3 +1,4 @@
+import SonidoDesign
 import SonidoKit
 import SwiftUI
 
@@ -5,48 +6,53 @@ struct TVSignInView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        HStack(spacing: 120) {
-            VStack(alignment: .leading, spacing: 24) {
+        HStack(spacing: Spacing.huge) {
+            VStack(alignment: .leading, spacing: Spacing.lg) {
                 Image(systemName: "waveform")
-                    .font(.system(size: 120, weight: .semibold))
-                    .foregroundStyle(.tint)
-                Text("Sonido")
-                    .font(.system(size: 96, weight: .bold))
+                    .font(.sonido(.display))
+                    .imageScale(.large)
+                Text("Sonido").sonidoText(.display)
                 Text("Your Plex music, simply.")
-                    .font(.title2)
-                    .foregroundStyle(.secondary)
+                    .sonidoText(.title)
+                    .foregroundStyle(SonidoColor.textSecondary)
             }
 
-            VStack(alignment: .leading, spacing: 40) {
+            VStack(alignment: .leading, spacing: Spacing.lg) {
                 if case .awaitingCode(let pin) = model.phase {
                     Text("On your phone or computer, go to")
-                        .font(.title3)
-                        .foregroundStyle(.secondary)
-                    Text("plex.tv/link")
-                        .font(.system(size: 64, weight: .semibold))
+                        .sonidoText(.title)
+                        .foregroundStyle(SonidoColor.textSecondary)
+                    Text("plex.tv/link").sonidoText(.displayHero)
                     Text("and enter this code:")
-                        .font(.title3)
-                        .foregroundStyle(.secondary)
+                        .sonidoText(.title)
+                        .foregroundStyle(SonidoColor.textSecondary)
                     Text(pin.code)
-                        .font(.system(size: 140, weight: .bold, design: .monospaced))
-                        .tracking(24)
-                        .foregroundStyle(.tint)
-                    HStack(spacing: 16) {
-                        ProgressView()
-                        Text("Waiting for the code…").foregroundStyle(.secondary)
+                        .font(.sonido(.display))
+                        .tracking(Spacing.lg)
+                        .padding(.vertical, Spacing.md)
+                    HStack(spacing: Spacing.md) {
+                        ProgressView().tint(SonidoColor.textPrimary)
+                        Text("Waiting for the code…").foregroundStyle(SonidoColor.textTertiary)
                     }
+                    .sonidoText(.body)
                     Button("Cancel") { model.cancelSignIn() }
+                        .buttonStyle(.sonidoSecondary)
                 } else {
                     if let error = model.signInError {
-                        Text(error.message)
-                            .foregroundStyle(.red)
+                        Label(error.message, systemImage: "exclamationmark.triangle")
+                            .sonidoText(.body)
+                            .foregroundStyle(SonidoColor.textSecondary)
                     }
                     Button("Sign in with Plex") { model.beginSignIn() }
+                        .buttonStyle(.sonidoPrimary(height: Sizes.capsuleLarge))
                 }
             }
-            .frame(minWidth: 700, alignment: .leading)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(80)
+        .padding(Spacing.huge)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .foregroundStyle(SonidoColor.textPrimary)
+        .background { AmbientBackground(palette: .fallback) }
         .task {
             // On TV, show a code right away instead of making the user press a button first.
             if case .signedOut = model.phase, model.signInError == nil { model.beginSignIn() }

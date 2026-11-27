@@ -2,48 +2,28 @@ import SonidoDesign
 import SonidoKit
 import SwiftUI
 
-/// Full-screen Now Playing. After a while without remote input it fades into an ambient
-/// "background music" look (artwork and title only); any input brings the controls back.
+/// Full-screen Now Playing. After `Motion.ambientIdle` without remote input it fades into
+/// ambient mode (artwork, title and a progress line); any input brings the controls back.
 struct TVNowPlayingView: View {
     @Environment(PlaybackEngine.self) private var engine
+    @Environment(FavoritesStore.self) private var favorites
+    @Environment(AmbientTint.self) private var tint: AmbientTint?
     @State private var isAmbient = false
     @State private var lastInput = Date()
-
-    static let idleDelay: TimeInterval = 10
+    @State private var celebrating = false
+    @State private var toasts = ToastCenter()
 
     var body: some View {
         ZStack {
-            backdrop
+            AmbientBackground()
             if let track = engine.currentTrack {
-                HStack(spacing: 100) {
-                    ArtworkView(path: track.artworkPath, size: .large, shape: .rounded(20))
-                        .frame(width: isAmbient ? 720 : 620, height: isAmbient ? 720 : 620)
-                        .shadow(color: .black.opacity(0.5), radius: 40, y: 20)
-                    VStack(alignment: .leading, spacing: 20) {
-                        Text(track.title)
-                            .font(.system(size: isAmbient ? 64 : 56, weight: .bold))
-                            .lineLimit(2)
-                        Text(track.artist)
-                            .font(.title2)
-                            .foregroundStyle(.secondary)
-                        if !track.album.isEmpty {
-                            Text(track.album)
-                                .font(.title3)
-                                .foregroundStyle(.tertiary)
-                        }
-                        TVProgress()
-                            .padding(.top, 30)
-                        if !isAmbient {
-                            TVControls(onInput: registerInput)
-                                .padding(.top, 20)
-                                .transition(.opacity)
-                        }
-                    }
-                    .frame(maxWidth: 900, alignment: .leading)
+                if isAmbient {
+                    ambientLayout(track).transition(.opacity)
+                } else {
+                    fullLayout(track).transition(.opacity)
                 }
-                .padding(100)
             } else {
-                Text("Nothing playing").font(.title)
+                Text("Nothing playing").sonidoText(.title)
             }
 
             if isAmbient {
@@ -53,7 +33,9 @@ struct TVNowPlayingView: View {
                     .ignoresSafeArea()
             }
         }
-        .animation(.easeInOut(duration: 0.8), value: isAmbient)
+        .foregroundStyle(SonidoColor.textPrimary)
+        .toastHost(toasts)
+        .animation(Motion.chromeFade, value: isAmbient)
         .onPlayPauseCommand {
             engine.togglePlayPause()
             if !isAmbient { registerInput() }
@@ -68,7 +50,7 @@ struct TVNowPlayingView: View {
             }
         }
         .task(id: lastInput) {
-            try? await Task.sleep(for: .seconds(Self.idleDelay))
+            try? await Task.sleep(for: Motion.ambientIdle)
             if !Task.isCancelled, engine.isPlaying { isAmbient = true }
         }
         .onChange(of: engine.isPlaying) { _, playing in
@@ -81,14 +63,111 @@ struct TVNowPlayingView: View {
         lastInput = Date()
     }
 
-    private var backdrop: some View {
-        ArtworkView(path: engine.currentTrack?.artworkPath, size: .small, shape: .rounded(0))
-            .scaleEffect(1.6)
-            .blur(radius: 90)
-            .saturation(1.5)
-            .overlay(Color.black.opacity(isAmbient ? 0.55 : 0.4))
-            .ignoresSafeArea()
-            .animation(.easeInOut(duration: 1), value: engine.currentTrack?.id)
+    private var progress: Double {
+        engine.duration > 0 ? engine.elapsed / engine.duration : 0
+    }
+
+    private var upNext: Track? {
+        let queue = engine.queue
+        guard let position = queue.position, position + 1 < queue.tracks.count else { return nil }
+        return queue.tracks[position + 1]
+    }
+
+    private func fullLayout(_ track: Track) -> some View {
+        HStack(spacing: Spacing.huge) {
+            record(track)
+            VStack(alignment: .leading, spacing: Spacing.sm) {
+                Text("Playing from Favorites")
+                    .sonidoText(.caption)
+                    .foregroundStyle(SonidoColor.textSecondary)
+                Text(track.title)
+                    .sonidoText(.display)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.6)
+                Text(track.artist)
+                    .sonidoText(.title)
+                    .foregroundStyle(SonidoColor.textSecondary)
+                if !track.album.isEmpty {
+                    Text(track.album)
+                        .sonidoText(.body)
+                        .foregroundStyle(SonidoColor.textTertiary)
+                }
+                TVProgress()
+                    .padding(.top, Spacing.xl)
+                TVControls(onInput: registerInput, onFavorited: favorited)
+                    .padding(.top, Spacing.lg)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(Spacing.huge)
+    }
+
+    private func record(_ track: Track) -> some View {
+        let palette = tint?.palette ?? .fallback
+        return ZStack {
+            ProgressRing(progress: progress, tint: celebrating ? SonidoColor.heart : SonidoColor.textPrimary)
+                .sonidoShadow(.glowHeart, tint: celebrating ? SonidoColor.heart : .clear)
+                .animation(.linear(duration: 0.5), value: progress)
+            ArtworkView(path: track.artworkPath, size: .large, shape: .round)
+                .frame(width: Sizes.nowPlayingArt, height: Sizes.nowPlayingArt)
+                .sonidoShadow(.art, tint: palette.shadowColor)
+            Circle()
+                .fill(palette.groundColor)
+                .frame(width: Sizes.spindle, height: Sizes.spindle)
+                .overlay(Circle().stroke(SonidoColor.textPrimary.opacity(0.25), lineWidth: Spacing.xs))
+                .accessibilityHidden(true)
+        }
+        .frame(width: Sizes.nowPlayingRing, height: Sizes.nowPlayingRing)
+        .animation(.easeInOut(duration: 0.4), value: celebrating)
+    }
+
+    private func ambientLayout(_ track: Track) -> some View {
+        let palette = tint?.palette ?? .fallback
+        return ZStack {
+            ZStack {
+                Circle()
+                    .stroke(SonidoColor.textPrimary.opacity(0.05), lineWidth: 1)
+                    .frame(width: Sizes.nowPlayingRing * 1.75, height: Sizes.nowPlayingRing * 1.75)
+                Circle()
+                    .stroke(SonidoColor.textPrimary.opacity(0.08), lineWidth: 1)
+                    .frame(width: Sizes.nowPlayingRing * 1.2, height: Sizes.nowPlayingRing * 1.2)
+                ArtworkView(path: track.artworkPath, size: .large, shape: .round)
+                    .frame(width: Sizes.nowPlayingArt, height: Sizes.nowPlayingArt)
+                    .sonidoShadow(.art, tint: palette.shadowColor)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .offset(y: -Spacing.xxl)
+
+            VStack(alignment: .leading, spacing: Spacing.md) {
+                HStack(alignment: .bottom) {
+                    VStack(alignment: .leading, spacing: Spacing.xxs) {
+                        Text(track.title).sonidoText(.ambientTitle)
+                        Text(track.artist)
+                            .sonidoText(.body)
+                            .foregroundStyle(SonidoColor.textSecondary)
+                    }
+                    Spacer()
+                    if let upNext {
+                        Text("Next · \(upNext.title)")
+                            .sonidoText(.caption)
+                            .foregroundStyle(SonidoColor.textSecondary)
+                    }
+                }
+                ProgressLine(progress: progress)
+            }
+            .padding(.horizontal, Spacing.huge)
+            .padding(.bottom, Spacing.xxl)
+            .frame(maxHeight: .infinity, alignment: .bottom)
+        }
+    }
+
+    private func favorited() {
+        celebrating = true
+        Task {
+            try? await Task.sleep(for: Motion.celebration)
+            celebrating = false
+        }
+        toasts.show(ToastMessage("Favorite #\(favorites.favoriteCount)", detail: "synced to Plex", systemImage: "heart.fill"))
     }
 }
 
@@ -98,27 +177,45 @@ private struct AmbientButtonStyle: ButtonStyle {
     }
 }
 
+private struct ProgressLine: View {
+    let progress: Double
+
+    var body: some View {
+        GeometryReader { geometry in
+            ZStack(alignment: .leading) {
+                Capsule().fill(SonidoColor.fillSelected)
+                Capsule()
+                    .fill(SonidoColor.textPrimary)
+                    .frame(width: geometry.size.width * min(max(progress, 0), 1))
+            }
+        }
+        .frame(height: Spacing.xxs)
+        .animation(.linear(duration: 0.5), value: progress)
+        .accessibilityHidden(true)
+    }
+}
+
 private struct TVProgress: View {
     @Environment(PlaybackEngine.self) private var engine
 
     var body: some View {
         let duration = max(engine.duration, 1)
-        VStack(spacing: 10) {
-            ProgressView(value: min(engine.elapsed, duration), total: duration)
-                .tint(.white)
+        VStack(spacing: Spacing.sm) {
+            ProgressLine(progress: engine.elapsed / duration)
             HStack {
                 Text(engine.elapsed.playbackTime)
                 Spacer()
                 Text("-" + (duration - engine.elapsed).playbackTime)
             }
-            .font(.caption.monospacedDigit())
-            .foregroundStyle(.secondary)
+            .font(.sonido(.body).monospacedDigit())
+            .foregroundStyle(SonidoColor.textTertiary)
         }
     }
 }
 
 private struct TVControls: View {
     let onInput: () -> Void
+    let onFavorited: () -> Void
     @Environment(PlaybackEngine.self) private var engine
     @Environment(FavoritesStore.self) private var favorites
     @FocusState private var focused: Control?
@@ -126,23 +223,37 @@ private struct TVControls: View {
     enum Control: Hashable { case previous, playPause, next, shuffle, repeatMode, heart }
 
     var body: some View {
-        HStack(spacing: 28) {
+        HStack(spacing: Spacing.lg) {
             control(.previous, "backward.fill", label: "Previous") { engine.previous() }
-            control(.playPause, engine.isPlaying ? "pause.fill" : "play.fill", label: engine.isPlaying ? "Pause" : "Play") {
+            control(
+                .playPause, engine.isPlaying ? "pause.fill" : "play.fill", label: engine.isPlaying ? "Pause" : "Play",
+                fill: .prominent
+            ) {
                 engine.togglePlayPause()
             }
             control(.next, "forward.fill", label: "Next") { engine.next() }
-            Spacer().frame(width: 40)
-            control(.shuffle, "shuffle", label: "Shuffle", active: engine.isShuffled) { engine.toggleShuffle() }
+            Spacer().frame(width: Spacing.xl)
+            control(.shuffle, "shuffle", label: "Shuffle", isActive: engine.isShuffled) { engine.toggleShuffle() }
             control(
                 .repeatMode, engine.repeatMode == .one ? "repeat.1" : "repeat", label: "Repeat",
-                active: engine.repeatMode != .off
+                isActive: engine.repeatMode != .off
             ) { engine.cycleRepeat() }
             if let track = engine.currentTrack {
                 let isFavorite = favorites.isFavorite(track)
-                control(.heart, isFavorite ? "heart.fill" : "heart", label: "Favorite", active: isFavorite) {
-                    Task { await favorites.toggleFavorite(track) }
+                Button {
+                    onInput()
+                    Task {
+                        await favorites.toggleFavorite(track)
+                        if !isFavorite, favorites.isFavorite(track) { onFavorited() }
+                    }
+                } label: {
+                    Image(systemName: isFavorite ? "heart.fill" : "heart")
+                        .foregroundStyle(isFavorite ? SonidoColor.heart : SonidoColor.textPrimary)
+                        .contentTransition(.symbolEffect(.replace))
                 }
+                .buttonStyle(.sonidoIcon(size: Sizes.transport))
+                .focused($focused, equals: .heart)
+                .accessibilityLabel(isFavorite ? "Remove from favorites" : "Add to favorites")
             }
         }
         .defaultFocus($focused, .playPause)
@@ -150,19 +261,16 @@ private struct TVControls: View {
     }
 
     private func control(
-        _ id: Control, _ symbol: String, label: String, active: Bool = false, action: @escaping () -> Void
+        _ id: Control, _ symbol: String, label: String, isActive: Bool = true, fill: IconButtonStyle.Fill = .subtle,
+        action: @escaping () -> Void
     ) -> some View {
         Button {
             action()
             onInput()
         } label: {
-            Image(systemName: symbol)
-                .font(.title2)
-                .foregroundStyle(active ? AnyShapeStyle(.tint) : AnyShapeStyle(.primary))
-                .contentTransition(.symbolEffect(.replace))
-                .frame(width: 60, height: 60)
+            Image(systemName: symbol).contentTransition(.symbolEffect(.replace))
         }
-        .buttonBorderShape(.circle)
+        .buttonStyle(.sonidoIcon(size: fill == .prominent ? Sizes.play : Sizes.transport, fill: fill, isActive: isActive))
         .focused($focused, equals: id)
         .accessibilityLabel(label)
     }

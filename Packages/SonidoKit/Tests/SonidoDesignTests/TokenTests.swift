@@ -9,10 +9,14 @@ struct TokenTests {
         }
     }
 
-    /// `swift test` runs on macOS, which uses the iOS scale.
-    @Test func phoneTypeScaleHasFourSizes() {
+    /// Four sizes on iOS (and macOS, where `swift test` runs); tvOS adds the hero and ambient sizes.
+    @Test func typeScaleMatchesThePlatform() {
         let sizes = Set(SonidoTextStyle.allCases.map(\.size))
+        #if os(tvOS)
+        #expect(sizes == [84, 72, 36, 28, 22, 18])
+        #else
         #expect(sizes == [32, 17, 15, 13])
+        #endif
     }
 
     @Test func onlyDisplayStylesAreTracked() {

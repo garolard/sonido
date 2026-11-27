@@ -9,23 +9,51 @@ struct TVFavoritesView: View {
     @Environment(FavoritesStore.self) private var favorites
     @Environment(PlaybackEngine.self) private var engine
     @Environment(\.scenePhase) private var scenePhase
-    @FocusState private var focusedButton: SidebarButton?
+    @State private var focusTint: AmbientTint
+    @State private var heroTrackID: Track.ID?
+    @FocusState private var focus: Focus?
 
-    enum SidebarButton: Hashable { case play }
+    enum Focus: Hashable {
+        case play
+        case shuffle
+        case nowPlaying
+        case track(Track.ID)
+    }
+
+    init(serverName: String, palettes: PaletteStore, openNowPlaying: @escaping () -> Void) {
+        self.serverName = serverName
+        self.openNowPlaying = openNowPlaying
+        _focusTint = State(initialValue: AmbientTint(store: palettes))
+    }
+
+    private var heroTrack: Track? {
+        heroTrackID.flatMap { id in favorites.tracks.first { $0.id == id } }
+    }
 
     var body: some View {
-        HStack(alignment: .top, spacing: 80) {
-            sidebar
-                .frame(width: 520)
-            content
+        VStack(alignment: .leading, spacing: 0) {
+            topBar
+            Spacer(minLength: Spacing.xxl)
+            hero
+            if !favorites.tracks.isEmpty {
+                tiles.padding(.top, Spacing.lg)
+            }
         }
-        .padding(.horizontal, 80)
-        .background { backdrop }
-        .defaultFocus($focusedButton, .play)
+        .padding(.top, Spacing.screenTop)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .foregroundStyle(SonidoColor.textPrimary)
+        .background { background }
+        .overlay { stateOverlay }
+        .defaultFocus($focus, .play)
         .onChange(of: favorites.tracks.isEmpty) { _, isEmpty in
             // Play is disabled while loading, so focus first lands elsewhere; move it once
             // there's something to play.
-            if !isEmpty { focusedButton = .play }
+            if !isEmpty { focus = .play }
+        }
+        .onChange(of: focus) { _, newValue in
+            guard case .track(let id) = newValue else { return }
+            heroTrackID = id
+            focusTint.follow(path: favorites.tracks.first { $0.id == id }?.artworkPath)
         }
         .task { if favorites.state == .idle { await favorites.refresh() } }
         .onChange(of: scenePhase) { _, phase in
@@ -33,137 +61,135 @@ struct TVFavoritesView: View {
         }
     }
 
-    private var sidebar: some View {
-        VStack(alignment: .leading, spacing: 32) {
-            Text("Favorites")
-                .font(.system(size: 76, weight: .bold))
-            if !favorites.tracks.isEmpty {
-                Text("\(favorites.tracks.count) songs")
-                    .font(.title3)
-                    .foregroundStyle(.secondary)
+    /// The room follows the focused tile; before any tile was focused, the playing track.
+    @ViewBuilder private var background: some View {
+        if heroTrackID != nil {
+            AmbientBackground(palette: focusTint.palette, animation: Motion.focusTint)
+        } else {
+            AmbientBackground()
+        }
+    }
+
+    private var topBar: some View {
+        HStack(spacing: Spacing.md) {
+            Button {
+                engine.play(favorites.tracks)
+                openNowPlaying()
+            } label: {
+                Label("Play", systemImage: "play.fill")
             }
-            VStack(alignment: .leading, spacing: 20) {
-                Button {
-                    engine.play(favorites.tracks)
-                    openNowPlaying()
-                } label: {
-                    Label("Play", systemImage: "play.fill").frame(maxWidth: .infinity, alignment: .leading)
-                }
-                .focused($focusedButton, equals: .play)
-                Button {
-                    engine.play(favorites.tracks, shuffled: true)
-                    openNowPlaying()
-                } label: {
-                    Label("Shuffle", systemImage: "shuffle").frame(maxWidth: .infinity, alignment: .leading)
-                }
-                if let current = engine.currentTrack {
-                    Button(action: openNowPlaying) {
-                        HStack(spacing: 16) {
-                            ArtworkView(path: current.artworkPath, size: .small, shape: .rounded(6))
-                                .frame(width: 56, height: 56)
-                            VStack(alignment: .leading) {
-                                Text("Now Playing").font(.caption).foregroundStyle(.secondary)
-                                Text(current.title).lineLimit(1)
-                            }
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
+            .buttonStyle(.sonidoPrimary)
+            .focused($focus, equals: .play)
+            Button {
+                engine.play(favorites.tracks, shuffled: true)
+                openNowPlaying()
+            } label: {
+                Label("Shuffle", systemImage: "shuffle")
+            }
+            .buttonStyle(.sonidoSecondary)
+            .focused($focus, equals: .shuffle)
+            Spacer()
+            if let current = engine.currentTrack {
+                Button(action: openNowPlaying) {
+                    HStack(spacing: Spacing.sm) {
+                        ArtworkView(path: current.artworkPath, size: .small, shape: .round)
+                            .frame(width: Sizes.miniRing, height: Sizes.miniRing)
+                        Text(current.title).lineLimit(1)
+                        Image(systemName: "waveform")
+                            .symbolEffect(.variableColor.iterative, isActive: engine.isPlaying)
                     }
                 }
+                .buttonStyle(.sonidoSecondary(height: Sizes.capsuleLarge))
+                .focused($focus, equals: .nowPlaying)
+                .accessibilityLabel("Now playing: \(current.title)")
             }
-            .disabled(favorites.tracks.isEmpty)
-            Spacer()
             Menu {
                 Button("Sign Out", role: .destructive) { model.signOut() }
             } label: {
                 Label(serverName, systemImage: "server.rack")
-                    .font(.callout)
             }
+            .menuStyle(.button)
+            .buttonStyle(.sonidoSecondary)
         }
-        .padding(.top, 60)
+        .disabled(favorites.tracks.isEmpty && engine.currentTrack == nil)
+        .padding(.horizontal, Spacing.screen)
     }
 
-    @ViewBuilder private var content: some View {
-        if favorites.tracks.isEmpty {
-            Group {
-                switch favorites.state {
-                case .idle, .loading:
-                    ProgressView()
-                case .failed(let error):
-                    ContentUnavailableView {
-                        Label("Couldn't load favorites", systemImage: "exclamationmark.triangle")
-                    } description: {
-                        Text(error.message)
-                    } actions: {
-                        Button("Try Again") { Task { await favorites.refresh() } }
-                    }
-                case .loaded:
-                    ContentUnavailableView(
-                        "No favorites yet", systemImage: "heart",
-                        description: Text("Heart songs in Sonido or any Plex app and they'll show up here."))
-                }
+    private var hero: some View {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
+            Text(favorites.tracks.isEmpty ? serverName : "\(favorites.tracks.count) favorites")
+                .sonidoText(.caption)
+                .foregroundStyle(SonidoColor.textSecondary)
+            Text(heroTrack?.title ?? "Favorites")
+                .sonidoText(.displayHero)
+                .lineLimit(1)
+            if let heroTrack {
+                Text([heroTrack.artist, heroTrack.album].filter { !$0.isEmpty }.joined(separator: " · "))
+                    .sonidoText(.title)
+                    .foregroundStyle(SonidoColor.textSecondary)
+                    .lineLimit(1)
+                Text("Press to play · hold for options")
+                    .sonidoText(.caption)
+                    .foregroundStyle(SonidoColor.textTertiary)
+                    .padding(.top, Spacing.xs)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-        } else {
-            List {
+        }
+        .padding(.horizontal, Spacing.screen)
+        .animation(Motion.focusTint, value: heroTrackID)
+    }
+
+    private var tiles: some View {
+        ScrollView(.horizontal) {
+            LazyHStack(alignment: .bottom, spacing: Spacing.tileGap) {
                 ForEach(Array(favorites.tracks.enumerated()), id: \.element.id) { index, track in
-                    TVTrackRow(track: track) {
+                    TVFocusTile(track: track, isCurrent: engine.currentTrack?.id == track.id) {
                         engine.play(favorites.tracks, at: index)
                         openNowPlaying()
                     }
+                    .focused($focus, equals: .track(track.id))
+                    .contextMenu {
+                        let isFavorite = favorites.isFavorite(track)
+                        Button(
+                            isFavorite ? "Remove from Favorites" : "Add to Favorites",
+                            systemImage: isFavorite ? "heart.slash" : "heart"
+                        ) {
+                            Task { await favorites.toggleFavorite(track) }
+                        }
+                    }
                 }
             }
+            .padding(.top, Spacing.huge)  // room for the focus lift
+            .padding(.bottom, Spacing.xxl)
         }
+        .contentMargins(.horizontal, Spacing.screen, for: .scrollContent)
+        .scrollClipDisabled()
+        .scrollIndicators(.hidden)
     }
 
-    /// The playing track's artwork, blurred, behind everything.
-    private var backdrop: some View {
-        ArtworkView(path: engine.currentTrack?.artworkPath, size: .small, shape: .rounded(0))
-            .scaleEffect(1.6)
-            .blur(radius: 80)
-            .saturation(1.4)
-            .opacity(engine.currentTrack == nil ? 0 : 0.5)
-            .ignoresSafeArea()
-            .animation(.easeInOut(duration: 0.8), value: engine.currentTrack?.id)
-    }
-}
-
-private struct TVTrackRow: View {
-    let track: Track
-    let play: () -> Void
-    @Environment(FavoritesStore.self) private var favorites
-    @Environment(PlaybackEngine.self) private var engine
-
-    var body: some View {
-        let isCurrent = engine.currentTrack?.id == track.id
-        let isFavorite = favorites.isFavorite(track)
-        Button(action: play) {
-            HStack(spacing: 24) {
-                ArtworkView(path: track.artworkPath, size: .small, shape: .rounded(8))
-                    .frame(width: 80, height: 80)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(track.title)
-                        .fontWeight(isCurrent ? .bold : .regular)
-                    Text(track.artist)
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
+    @ViewBuilder private var stateOverlay: some View {
+        if favorites.tracks.isEmpty {
+            switch favorites.state {
+            case .idle, .loading:
+                ProgressView().tint(SonidoColor.textPrimary)
+            case .failed(let error):
+                VStack(spacing: Spacing.md) {
+                    Text("Couldn't load favorites").sonidoText(.title, .semibold)
+                    Text(error.message)
+                        .sonidoText(.body)
+                        .foregroundStyle(SonidoColor.textSecondary)
+                    Button("Try Again") { Task { await favorites.refresh() } }
+                        .buttonStyle(.sonidoSecondary)
                 }
-                .lineLimit(1)
-                Spacer()
-                if isCurrent {
-                    Image(systemName: "waveform")
-                        .symbolEffect(.variableColor.iterative, isActive: engine.isPlaying)
+            case .loaded:
+                VStack(spacing: Spacing.md) {
+                    Image(systemName: "heart")
+                        .font(.sonido(.display))
+                        .foregroundStyle(SonidoColor.heart)
+                    Text("No favorites yet").sonidoText(.title, .semibold)
+                    Text("Heart songs in Sonido or any Plex app and they'll show up here.")
+                        .sonidoText(.body)
+                        .foregroundStyle(SonidoColor.textSecondary)
                 }
-                Text(track.duration.playbackTime)
-                    .font(.callout.monospacedDigit())
-                    .foregroundStyle(.secondary)
-                Image(systemName: isFavorite ? "heart.fill" : "heart")
-                    .foregroundStyle(isFavorite ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
-            }
-        }
-        .contextMenu {
-            Button(isFavorite ? "Remove from Favorites" : "Add to Favorites",
-                   systemImage: isFavorite ? "heart.slash" : "heart") {
-                Task { await favorites.toggleFavorite(track) }
             }
         }
     }

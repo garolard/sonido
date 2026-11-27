@@ -470,10 +470,14 @@ struct TokenTests {
         }
     }
 
-    /// `swift test` runs on macOS, which uses the iOS scale.
-    @Test func phoneTypeScaleHasFourSizes() {
+    /// Four sizes on iOS (and macOS, where `swift test` runs); tvOS adds the hero and ambient sizes.
+    @Test func typeScaleMatchesThePlatform() {
         let sizes = Set(SonidoTextStyle.allCases.map(\.size))
+        #if os(tvOS)
+        #expect(sizes == [84, 72, 36, 28, 22, 18])
+        #else
         #expect(sizes == [32, 17, 15, 13])
+        #endif
     }
 
     @Test func onlyDisplayStylesAreTracked() {
@@ -2664,9 +2668,9 @@ struct SignInView: View {
 
 ## Step 6: tvOS restyle
 
-- [ ] Replace the tvOS files below and add `SonidoTV/TVFocusTile.swift`.
-- [ ] `scripts/build.sh all` passes.
-- [ ] tvOS simulator screenshots: Favorites with a focused tile, Now Playing, ambient mode
+- [x] Replace the tvOS files below and add `SonidoTV/TVFocusTile.swift`.
+- [x] `scripts/build.sh all` passes.
+- [x] tvOS simulator screenshots: Favorites with a focused tile, Now Playing, ambient mode
       (compared against B2-TVFavorites, B-TV and B2-TVAmbient).
 
 #### `SonidoTV/SonidoTVApp.swift`
@@ -2755,6 +2759,7 @@ private struct TVOfflineView: View {
 
 #### `SonidoTV/TVMainView.swift`
 ```swift
+import SonidoDesign
 import SonidoKit
 import SwiftUI
 
@@ -3404,8 +3409,8 @@ struct TVSignInView: View {
 
 ## Final verification (after step 6)
 
-- [ ] `scripts/test.sh` and `scripts/build.sh all` pass with no warnings.
-- [ ] `grep -rnE 'Color\(red:|\.font\(\.system\(|Color\.black|\.padding\([0-9]' Sonido SonidoTV Shared`
+- [x] `scripts/test.sh` and `scripts/build.sh all` pass with no warnings.
+- [x] `grep -rnE 'Color\(red:|\.font\(\.system\(|Color\.black|\.padding\([0-9]' Sonido SonidoTV Shared`
       finds nothing.
 - [ ] Simulator checks from the plan's Verification section (real artwork including a very bright
       and a near-black cover, largest Dynamic Type, VoiceOver labels, Reduce Motion).

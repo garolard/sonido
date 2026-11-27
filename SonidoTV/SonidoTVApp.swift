@@ -14,6 +14,7 @@ struct SonidoTVApp: App {
         WindowGroup {
             TVRootView()
                 .environment(model)
+                .preferredColorScheme(.dark)
                 .task { await model.start() }
         }
     }

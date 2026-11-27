@@ -1,3 +1,4 @@
+import SonidoDesign
 import SonidoKit
 import SwiftUI
 
@@ -9,7 +10,7 @@ struct TVMainView: View {
 
     var body: some View {
         NavigationStack {
-            TVFavoritesView(serverName: session.server.name) { showsNowPlaying = true }
+            TVFavoritesView(serverName: session.server.name, palettes: session.palettes) { showsNowPlaying = true }
         }
         .fullScreenCover(isPresented: $showsNowPlaying) {
             TVNowPlayingView()
@@ -17,6 +18,9 @@ struct TVMainView: View {
         .onChange(of: scenePhase) { _, phase in
             // Coming back to the app while music plays: go straight to Now Playing.
             if phase == .active, engine.isPlaying { showsNowPlaying = true }
+        }
+        .onChange(of: engine.currentTrack?.artworkPath, initial: true) { _, path in
+            session.ambient.follow(path: path)
         }
     }
 }

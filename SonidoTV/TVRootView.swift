@@ -9,22 +9,47 @@ struct TVRootView: View {
         switch model.phase {
         case .launching, .connecting:
             ProgressView()
+                .tint(SonidoColor.textPrimary)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background { AmbientBackground() }
         case .signedOut, .awaitingCode:
             TVSignInView()
         case .offline(let error):
-            ContentUnavailableView {
-                Label("Server unavailable", systemImage: "wifi.exclamationmark")
-            } description: {
-                Text(error.message)
-            } actions: {
-                Button("Try Again") { Task { await model.start() } }
-                Button("Sign Out", role: .destructive) { model.signOut() }
-            }
+            TVOfflineView(error: error)
         case .ready(let session):
             TVMainView(session: session)
                 .environment(session.favorites)
                 .environment(session.engine)
+                .environment(session.ambient)
                 .environment(\.artworkLoader, session.artwork)
         }
+    }
+}
+
+private struct TVOfflineView: View {
+    let error: PlexError
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.lg) {
+            Image(systemName: "wifi.exclamationmark")
+                .font(.sonido(.display))
+                .foregroundStyle(SonidoColor.textSecondary)
+            Text("Server unavailable").sonidoText(.displayHero)
+            Text(error.message)
+                .sonidoText(.title)
+                .foregroundStyle(SonidoColor.textSecondary)
+            HStack(spacing: Spacing.md) {
+                Button("Try Again") { Task { await model.start() } }
+                    .buttonStyle(.sonidoPrimary)
+                Button("Sign Out", role: .destructive) { model.signOut() }
+                    .buttonStyle(.sonidoSecondary)
+            }
+            .padding(.top, Spacing.lg)
+        }
+        .padding(Spacing.screen)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        .foregroundStyle(SonidoColor.textPrimary)
+        .background { AmbientBackground() }
     }
 }
