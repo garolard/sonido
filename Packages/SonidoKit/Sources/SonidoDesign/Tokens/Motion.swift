@@ -23,8 +23,10 @@ public enum Motion {
     public static let morph = Animation.spring(duration: 1.4, bounce: 0.15)
     /// Lyrics sliding to the next line: Apple Music's soft, slightly springy glide.
     public static let lyricsSpring = Animation.spring(duration: 0.7, bounce: 0.12)
-    /// Each line below the current one starts this much later than the one above (the cascade).
-    public static let lyricsStagger: TimeInterval = 0.035
+    /// Each line starts its slide this much later than the one above it (the cascade).
+    public static let lyricsStagger: TimeInterval = 0.06
+    /// How many lines the cascade spreads over; lines further down move with the last one.
+    public static let lyricsCascade = 8
     public static let lyricsFade = Animation.easeInOut(duration: 0.2)
     /// After scrolling the lyrics by hand, they follow the song again after this long.
     public static let lyricsResume: Duration = .seconds(3)

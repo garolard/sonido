@@ -51,7 +51,7 @@ public final class AVQueueAudioPlayer: AudioPlayer {
 
     public func load(current: URL, next: URL?, autoplay: Bool) {
         player.removeAllItems()
-        let item = AVPlayerItem(url: current)
+        let item = Self.item(for: current)
         currentItem = item
         observeStatus(of: item)
         player.insert(item, after: nil)
@@ -64,11 +64,17 @@ public final class AVQueueAudioPlayer: AudioPlayer {
         if let nextItem { player.remove(nextItem) }
         nextItem = nil
         guard let url, let currentItem else { return }
-        let item = AVPlayerItem(url: url)
+        let item = Self.item(for: url)
         if player.canInsert(item, after: currentItem) {
             player.insert(item, after: currentItem)
             nextItem = item
         }
+    }
+
+    /// Precise timing: VBR MP3s otherwise seek through their coarse Xing table (100 points), so the
+    /// audio lands up to a second away from the reported time and synced lyrics drift after a seek.
+    private static func item(for url: URL) -> AVPlayerItem {
+        AVPlayerItem(asset: AVURLAsset(url: url, options: [AVURLAssetPreferPreciseDurationAndTimingKey: true]))
     }
 
     /// Live tests run muted.

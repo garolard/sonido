@@ -14,6 +14,12 @@ struct LyricsScroller: View {
     @State private var isManuallyBrowsing = false
     @State private var browsedIndex: Int?
     @State private var resumeTask: Task<Void, Never>?
+    /// Each row's top in the column, for the cascade below.
+    @State private var rowTops: [Int: CGFloat] = [:]
+    /// Following the song, the column jumps to the new line at once and every row is pushed back by
+    /// this much, then springs home with its own delay: lines slide one after another, not as a block.
+    @State private var followShift: CGFloat = 0
+    @State private var followTarget = 0
     @AccessibilityFocusState(for: .voiceOver) private var voiceOverLine: Int?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -46,9 +52,15 @@ struct LyricsScroller: View {
                                         }
                                     }
                                 }
+                                .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.column)).minY } action: {
+                                    rowTops[index] = $0
+                                }
+                                .offset(y: followShift)
+                                .animation(Motion.lyricsSpring.delay(cascadeDelay(index)), value: followShift)
                                 .id(index)
                             }
                         }
+                        .coordinateSpace(.named(Self.column))
                         .padding(.top, geometry.size.height * style.anchor)
                         .padding(.bottom, geometry.size.height * (1 - style.anchor))
                     }
@@ -63,7 +75,11 @@ struct LyricsScroller: View {
                     }
                     .onChange(of: activeIndex, initial: true) { previous, index in
                         if !isManuallyBrowsing {
-                            scrollTo(index ?? 0, using: scroll, animated: previous != index)
+                            if previous != index, !reduceMotion {
+                                follow(from: previous ?? 0, to: index ?? 0, using: scroll, height: geometry.size.height)
+                            } else {
+                                scrollTo(index ?? 0, using: scroll, animated: previous != index)
+                            }
                         }
                         if previous != index, voiceOverLine != nil, let index {
                             var announcement = AttributedString(spokenText(for: lyrics.lines[index]))
@@ -101,10 +117,31 @@ struct LyricsScroller: View {
         .onDisappear { resumeTask?.cancel() }
     }
 
+    private static let column = "lyricsColumn"
+
     private func appearanceAnimation(distance: Int) -> Animation? {
         if isManuallyBrowsing { return nil }
         if reduceMotion { return Motion.lyricsFade }
-        return Motion.lyricsSpring.delay(Double(min(abs(distance), 5)) * Motion.lyricsStagger)
+        return Motion.lyricsSpring.delay(cascadeDelay(followTarget + distance))
+    }
+
+    /// The line before the new one leaves first, then the new line, then each line below it.
+    private func cascadeDelay(_ index: Int) -> TimeInterval {
+        Double(min(max(index - followTarget + 1, 0), Motion.lyricsCascade)) * Motion.lyricsStagger
+    }
+
+    /// Moves the column to `index` at once and lets each row catch up on its own spring.
+    private func follow(from previous: Int, to index: Int, using scroll: ScrollViewProxy, height: CGFloat) {
+        guard lyrics.lines.indices.contains(index) else { return }
+        let travel = (rowTops[index] ?? 0) - (rowTops[previous] ?? 0)
+        var jump = Transaction()
+        jump.disablesAnimations = true
+        withTransaction(jump) {
+            followTarget = index
+            followShift = min(max(travel, -height), height)
+            scroll.scrollTo(index, anchor: UnitPoint(x: 0, y: style.anchor))
+        }
+        Task { followShift = 0 }
     }
 
     private func scrollTo(_ index: Int, using scroll: ScrollViewProxy, animated: Bool = true) {
