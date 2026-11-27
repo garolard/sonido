@@ -3,22 +3,30 @@ import SonidoKit
 import SwiftUI
 
 /// Full-screen Now Playing. After `Motion.ambientIdle` without remote input it fades into
-/// ambient mode (artwork, title and a progress line); any input brings the controls back.
+/// ambient mode, with the current track's lyrics when available.
 struct TVNowPlayingView: View {
     @Environment(PlaybackEngine.self) private var engine
     @Environment(FavoritesStore.self) private var favorites
+    @Environment(LyricsStore.self) private var lyricsStore: LyricsStore?
     @Environment(AmbientTint.self) private var tint: AmbientTint?
     @State private var isAmbient = false
+    @State private var showsLyrics = false
     @State private var lastInput = Date()
     @State private var celebrating = false
     @State private var toasts = ToastCenter()
     @FocusState private var upNextFocus: QueueEntry.ID?
 
     var body: some View {
+        let exitLyrics: (() -> Void)? = showsLyrics ? { closeLyrics() } : nil
         ZStack {
             AmbientBackground()
             if let track = engine.currentTrack {
-                if isAmbient {
+                if displaysLyrics {
+                    TVLyricsView(track: track, lyrics: currentLyrics, isInteractive: showsLyrics)
+                        .id(track.id)
+                        .onExitCommand(perform: exitLyrics)
+                        .transition(.opacity)
+                } else if isAmbient {
                     ambientLayout(track).transition(.opacity)
                 } else {
                     fullScreen(track).transition(.opacity)
@@ -31,18 +39,21 @@ struct TVNowPlayingView: View {
                 // Invisible, focusable layer: the first click or swipe only wakes the controls.
                 Button(action: registerInput) { Color.clear }
                     .buttonStyle(AmbientButtonStyle())
+                    .accessibilityLabel("Show playback controls")
                     .ignoresSafeArea()
             }
         }
         .foregroundStyle(SonidoColor.textPrimary)
         .toastHost(toasts)
         .animation(Motion.chromeFade, value: isAmbient)
+        .animation(Motion.chromeFade, value: displaysLyrics)
         .onPlayPauseCommand {
             engine.togglePlayPause()
             if !isAmbient { registerInput() }
         }
         .onMoveCommand { direction in
             // In ambient mode left/right skip without waking; up/down wake the controls.
+            guard !showsLyrics else { return }
             guard isAmbient else { return registerInput() }
             switch direction {
             case .left: engine.previous()
@@ -52,11 +63,33 @@ struct TVNowPlayingView: View {
         }
         .task(id: lastInput) {
             try? await Task.sleep(for: Motion.ambientIdle)
-            if !Task.isCancelled, engine.isPlaying { isAmbient = true }
+            if !Task.isCancelled, engine.isPlaying, !showsLyrics { isAmbient = true }
         }
         .onChange(of: engine.isPlaying) { _, playing in
-            if !playing { registerInput() }  // paused: keep controls visible
+            if !playing { registerInput() }
         }
+        .onChange(of: engine.currentTrack?.id) { _, trackID in
+            if trackID == nil { closeLyrics() }
+        }
+        .onChange(of: lyricsStore?.state) { _, state in
+            guard showsLyrics else { return }
+            switch state {
+            case .none?, .failed?: closeLyrics()
+            default: break
+            }
+        }
+    }
+
+    private var currentLyrics: Lyrics? {
+        guard lyricsStore?.trackID == engine.currentTrack?.id else { return nil }
+        return lyricsStore?.lyrics
+    }
+
+    private var displaysLyrics: Bool { showsLyrics || (isAmbient && currentLyrics != nil) }
+
+    private func closeLyrics() {
+        showsLyrics = false
+        registerInput()
     }
 
     private func registerInput() {
@@ -95,8 +128,11 @@ struct TVNowPlayingView: View {
                 }
                 TVProgress()
                     .padding(.top, Spacing.xl)
-                TVControls(onInput: registerInput, onFavorited: favorited)
-                    .padding(.top, Spacing.lg)
+                TVControls(
+                    hasLyrics: currentLyrics != nil, onInput: registerInput, onFavorited: favorited,
+                    onLyrics: { showsLyrics = true }
+                )
+                .padding(.top, Spacing.lg)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -241,13 +277,15 @@ private struct TVProgress: View {
 }
 
 private struct TVControls: View {
+    let hasLyrics: Bool
     let onInput: () -> Void
     let onFavorited: () -> Void
+    let onLyrics: () -> Void
     @Environment(PlaybackEngine.self) private var engine
     @Environment(FavoritesStore.self) private var favorites
     @FocusState private var focused: Control?
 
-    enum Control: Hashable { case previous, playPause, next, shuffle, repeatMode, heart }
+    enum Control: Hashable { case previous, playPause, next, lyrics, shuffle, repeatMode, heart }
 
     var body: some View {
         HStack(spacing: Spacing.lg) {
@@ -260,6 +298,7 @@ private struct TVControls: View {
             }
             control(.next, "forward.fill", label: "Next") { engine.next() }
             Spacer().frame(width: Spacing.xl)
+            if hasLyrics { control(.lyrics, "quote.bubble", label: "Lyrics", action: onLyrics) }
             control(.shuffle, "shuffle", label: "Shuffle", isActive: engine.isShuffled) { engine.toggleShuffle() }
             control(
                 .repeatMode, engine.repeatMode == .one ? "repeat.1" : "repeat", label: "Repeat",

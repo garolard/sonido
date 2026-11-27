@@ -8,11 +8,12 @@ struct LyricsScroller: View {
     let style: LyricsStyle
     let isPlaying: Bool
     let currentTime: () -> TimeInterval
-    let seek: (TimeInterval) -> Void
+    let seek: ((TimeInterval) -> Void)?
 
     @State private var rowFrames: [Int: CGRect] = [:]
     @State private var manualOffset: CGFloat?
     @State private var dragOrigin: CGFloat?
+    @State private var browsedIndex: Int?
     @State private var resumeTask: Task<Void, Never>?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -34,19 +35,21 @@ struct LyricsScroller: View {
                             frame.maxY + offset >= -Spacing.huge
                             && frame.minY + offset <= geometry.size.height + Spacing.huge
 
-                        LyricRow(
-                            line: line, style: style, distance: distance, time: isActive ? time : nil,
-                            breathTime: isActive && line.isGap && isPlaying ? context.date : nil,
-                            isManual: manualOffset != nil, isNearViewport: isNearViewport, reduceMotion: reduceMotion
-                        )
-                        .equatable()
-                        .frame(maxWidth: .infinity, minHeight: Sizes.tapTarget, alignment: .leading)
-                        .contentShape(.rect)
-                        .onTapGesture { play(from: line) }
-                        .accessibilityElement(children: .ignore)
-                        .accessibilityLabel(line.isGap ? "Instrumental" : line.text)
-                        .accessibilityAddTraits(isActive ? [.isSelected, .isButton] : .isButton)
-                        .accessibilityAction { play(from: line) }
+                        interactiveRow(line, isActive: isActive) {
+                            LyricRow(
+                                line: line, style: style, distance: distance, time: isActive ? time : nil,
+                                breathTime: isActive && line.isGap && isPlaying ? context.date : nil,
+                                isManual: manualOffset != nil, isNearViewport: isNearViewport,
+                                reduceMotion: reduceMotion
+                            )
+                            .equatable()
+                            .frame(maxWidth: .infinity, minHeight: Sizes.tapTarget, alignment: .leading)
+                            .background {
+                                if index == browsedIndex {
+                                    RoundedRectangle(cornerRadius: Radius.artRow).fill(SonidoColor.fillSelected)
+                                }
+                            }
+                        }
                         .offset(y: offset)
                         .animation(followAnimation(distance: distance), value: activeIndex)
                         .padding(0)  // Measure the layout position outside the visual offset.
@@ -60,7 +63,10 @@ struct LyricsScroller: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .coordinateSpace(.named("lyricRows"))
                 .contentShape(.rect)
-                manualScroll(column, followOffset: followOffset, anchor: anchor)
+                manualScroll(
+                    column, followOffset: followOffset, anchor: anchor,
+                    activeIndex: activeIndex ?? 0, viewport: geometry.size
+                )
             }
             .clipped()
             .mask {
@@ -83,14 +89,34 @@ struct LyricsScroller: View {
     }
 
     private func play(from line: LyricLine) {
-        seek(line.start)
+        seek?(line.start)
         resume(after: .zero)
     }
 
-    private func manualScroll(_ column: some View, followOffset: CGFloat, anchor: CGFloat) -> some View {
+    @ViewBuilder private func interactiveRow(_ line: LyricLine, isActive: Bool, @ViewBuilder content: () -> some View)
+        -> some View
+    {
+        let row = content()
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(line.isGap ? "Instrumental" : line.text)
+            .accessibilityAddTraits(isActive ? .isSelected : [])
+        if seek != nil {
+            row
+                .contentShape(.rect)
+                .onTapGesture { play(from: line) }
+                .accessibilityAddTraits(.isButton)
+                .accessibilityAction { play(from: line) }
+        } else {
+            row
+        }
+    }
+
+    @ViewBuilder private func manualScroll(
+        _ column: some View, followOffset: CGFloat, anchor: CGFloat, activeIndex: Int, viewport: CGSize
+    ) -> some View {
         #if os(iOS)
             let lastTop = lyrics.lines.last.flatMap { rowFrames[$0.id]?.minY } ?? 0
-            return column.gesture(
+            column.gesture(
                 DragGesture(minimumDistance: Spacing.xs)
                     .onChanged { value in
                         if dragOrigin == nil {
@@ -111,9 +137,41 @@ struct LyricsScroller: View {
                         }
                         resume(after: Motion.lyricsResume)
                     })
-        #else
-            return column
+        #elseif os(tvOS)
+            column
+                .overlay(alignment: .topLeading) {
+                    if seek != nil {
+                        Button {
+                            let index = browsedIndex ?? activeIndex
+                            if lyrics.lines.indices.contains(index) { play(from: lyrics.lines[index]) }
+                        } label: {
+                            Color.clear
+                                .frame(width: viewport.width, height: viewport.height)
+                                .contentShape(.rect)
+                        }
+                        .buttonStyle(.plain)
+                        .focusEffectDisabled()
+                        .accessibilityHidden(true)
+                        .onMoveCommand { direction in
+                            switch direction {
+                            case .up: browse(relativeTo: activeIndex, step: -1, anchor: anchor)
+                            case .down: browse(relativeTo: activeIndex, step: 1, anchor: anchor)
+                            default: break
+                            }
+                        }
+                    }
+                }
         #endif
+    }
+
+    private func browse(relativeTo activeIndex: Int, step: Int, anchor: CGFloat) {
+        let index = min(max((browsedIndex ?? activeIndex) + step, 0), lyrics.lines.count - 1)
+        guard lyrics.lines.indices.contains(index), let frame = rowFrames[lyrics.lines[index].id] else { return }
+        withAnimation(reduceMotion ? .easeInOut(duration: 0.25) : Motion.lyricsSpring) {
+            browsedIndex = index
+            manualOffset = anchor - frame.minY
+        }
+        resume(after: Motion.lyricsResume)
     }
 
     private func resume(after delay: Duration) {
@@ -123,6 +181,7 @@ struct LyricsScroller: View {
             guard !Task.isCancelled else { return }
             withAnimation(reduceMotion ? .easeInOut(duration: 0.25) : Motion.lyricsSpring) {
                 manualOffset = nil
+                browsedIndex = nil
             }
         }
     }
@@ -237,6 +296,7 @@ private struct WordFill: TextRenderer {
 struct PlainLyricsView: View {
     let lyrics: Lyrics
     let style: LyricsStyle
+    var allowsLineFocus = false
 
     var body: some View {
         ScrollView {
@@ -250,6 +310,7 @@ struct PlainLyricsView: View {
                         Text(line.text)
                             .font(style.backingFont)
                             .foregroundStyle(SonidoColor.textSecondary)
+                            .focusable(allowsLineFocus)
                     }
                 }
             }
