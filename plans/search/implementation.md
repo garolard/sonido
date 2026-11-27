@@ -606,8 +606,8 @@ struct SearchClientTests {
 
 ## Step 2: Kit: SearchStore, RecentSearches, TrackListStore
 
-- [ ] Add the three files and `SearchStoreTests.swift` (below).
-- [ ] `scripts/test.sh` passes.
+- [x] Add the three files and `SearchStoreTests.swift` (below).
+- [x] `scripts/test.sh` passes.
 
 #### `Packages/SonidoKit/Sources/SonidoKit/Library/SearchStore.swift`
 
