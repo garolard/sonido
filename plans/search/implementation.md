@@ -1739,11 +1739,11 @@ struct MainView: View {
 
 ## Step 4: tvOS: top tabs, search, artist and album screens
 
-- [ ] Replace `SonidoTV/TVMainView.swift` and `SonidoTV/TVFocusTile.swift`; add
+- [x] Replace `SonidoTV/TVMainView.swift` and `SonidoTV/TVFocusTile.swift`; add
       `SonidoTV/TVSearchView.swift`, `SonidoTV/TVArtistView.swift`, `SonidoTV/TVAlbumView.swift`
       (below). `TVFavoritesView` keeps calling `TVFocusTile(track:isCurrent:action:)` unchanged.
-- [ ] `scripts/build.sh all` passes.
-- [ ] tvOS simulator screenshots: Favorites under the new top tab bar (check its top bar isn't
+- [x] `scripts/build.sh all` passes.
+- [ ] (Not possible here: the tvOS simulator is signed out after the bundle id change, and focus needs the remote. Check on the Apple TV.) tvOS simulator screenshots: Favorites under the new top tab bar (check its top bar isn't
       covered), Search with results and a focused tile, an artist, an album with a focused row.
 
 #### `SonidoTV/TVMainView.swift`

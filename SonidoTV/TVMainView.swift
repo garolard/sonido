@@ -9,8 +9,15 @@ struct TVMainView: View {
     @State private var showsNowPlaying = false
 
     var body: some View {
-        NavigationStack {
-            TVFavoritesView(serverName: session.server.name, palettes: session.palettes) { showsNowPlaying = true }
+        TabView {
+            Tab("Favorites", systemImage: "heart.fill") {
+                NavigationStack {
+                    TVFavoritesView(serverName: session.server.name, palettes: session.palettes) { showsNowPlaying = true }
+                }
+            }
+            Tab("Search", systemImage: "magnifyingglass", role: .search) {
+                TVSearchView(palettes: session.palettes) { showsNowPlaying = true }
+            }
         }
         .fullScreenCover(isPresented: $showsNowPlaying) {
             TVNowPlayingView()
