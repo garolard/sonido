@@ -182,8 +182,8 @@ SwiftUI there)" with "use the tokens and components from `SonidoDesign`".
 
 ## Step 2: Tokens (SonidoDesign)
 
-- [ ] Add the five token files and `TokenTests.swift` (below).
-- [ ] `scripts/test.sh` passes.
+- [x] Add the five token files and `TokenTests.swift` (below).
+- [x] `scripts/test.sh` passes.
 
 #### `Packages/SonidoKit/Sources/SonidoDesign/Tokens/SonidoColor.swift`
 ```swift
