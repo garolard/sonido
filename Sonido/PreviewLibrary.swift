@@ -55,12 +55,16 @@ struct PreviewLibrary: LibraryService {
 final class SilentPlayer: AudioPlayer {
     weak var delegate: (any AudioPlayerDelegate)?
     func load(current: URL, next: URL?, autoplay: Bool) {
+        started = Date()
         if autoplay { delegate?.playerDidChange(isPlaying: true, isBuffering: false) }
     }
     func replaceNext(_ url: URL?) {}
     func play() { delegate?.playerDidChange(isPlaying: true, isBuffering: false) }
     func pause() { delegate?.playerDidChange(isPlaying: false, isBuffering: false) }
     func seek(to seconds: TimeInterval) {}
+    /// Time since the preview started playing, so lyrics previews move.
+    var currentTime: TimeInterval { started.map { Date().timeIntervalSince($0) } ?? 0 }
+    private var started: Date?
 }
 
 extension PlaybackEngine {

@@ -27,6 +27,8 @@ public final class PlaybackEngine {
     public var isShuffled: Bool { queue.isShuffled }
     /// Where the queue came from, for "Playing from …" (nil for a lone track).
     public var sourceTitle: String? { queue.sourceTitle }
+    /// The exact playback position now, read from the player (lyrics read it every frame).
+    public var currentTime: TimeInterval { currentTrack == nil ? 0 : player.currentTime }
     /// What plays after the current track, in order (Up Next).
     public var upNext: [QueueEntry] { queue.upcomingEntries }
 

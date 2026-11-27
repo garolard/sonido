@@ -1,0 +1,114 @@
+{
+    "MediaContainer": {
+        "size": 1,
+        "allowSync": true,
+        "identifier": "com.plexapp.plugins.library",
+        "librarySectionID": 3,
+        "librarySectionTitle": "M\u00fasica",
+        "librarySectionUUID": "00000000-0000-4000-8000-000000000001",
+        "mediaTagPrefix": "/system/bundle/media/flags/",
+        "mediaTagVersion": 1792751779,
+        "Metadata": [
+            {
+                "ratingKey": "16703",
+                "key": "/library/metadata/16703",
+                "parentRatingKey": "16704",
+                "grandparentRatingKey": "16688",
+                "guid": "local://16703",
+                "parentGuid": "local://16704",
+                "grandparentGuid": "local://16688",
+                "type": "track",
+                "title": "Student Discount (Bangkok Night)",
+                "grandparentKey": "/library/metadata/16688",
+                "parentKey": "/library/metadata/16704",
+                "librarySectionTitle": "M\u00fasica",
+                "librarySectionID": 3,
+                "librarySectionKey": "/library/sections/3",
+                "grandparentTitle": "garolard",
+                "originalTitle": "garolard",
+                "summary": "",
+                "index": 1,
+                "parentIndex": 1,
+                "userRating": 10.0,
+                "viewCount": 58,
+                "skipCount": 6,
+                "lastViewedAt": 1795789511,
+                "lastRatedAt": 1795771073,
+                "parentYear": 2026,
+                "thumb": "/library/metadata/16704/thumb/1795789296",
+                "parentThumb": "/library/metadata/16704/thumb/1795789296",
+                "duration": 241224,
+                "addedAt": 1795619416,
+                "updatedAt": 1795789296,
+                "Media": [
+                    {
+                        "id": 19361,
+                        "duration": 241224,
+                        "bitrate": 188,
+                        "audioChannels": 2,
+                        "audioCodec": "mp3",
+                        "container": "mp3",
+                        "hasVoiceActivity": false,
+                        "Part": [
+                            {
+                                "id": 19425,
+                                "key": "/library/parts/19425/1795619349/file.mp3",
+                                "duration": 241224,
+                                "file": "/data/media/Music/HarmonicBot Records/Student Discount (Bangkok Night).mp3",
+                                "size": 6480502,
+                                "container": "mp3",
+                                "hasThumbnail": "1",
+                                "Stream": [
+                                    {
+                                        "id": 35631,
+                                        "streamType": 2,
+                                        "canNormalizeLoudness": false,
+                                        "selected": true,
+                                        "codec": "mp3",
+                                        "index": 0,
+                                        "channels": 2,
+                                        "bitrate": 188,
+                                        "albumGain": "-2.94",
+                                        "albumPeak": "0.720459",
+                                        "albumRange": "4.285841",
+                                        "audioChannelLayout": "stereo",
+                                        "gain": "-2.94",
+                                        "loudness": "-15.06",
+                                        "lra": "4.29",
+                                        "peak": "0.720459",
+                                        "samplingRate": 48000,
+                                        "displayTitle": "MP3 (Stereo)",
+                                        "extendedDisplayTitle": "MP3 (Stereo)"
+                                    },
+                                    {
+                                        "id": 35637,
+                                        "key": "/library/streams/35637",
+                                        "streamType": 4,
+                                        "codec": "lrc",
+                                        "format": "lrc",
+                                        "provider": "com.plexapp.agents.localmedia",
+                                        "displayTitle": "LRC",
+                                        "extendedDisplayTitle": "LRC (External)"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "Image": [
+                    {
+                        "alt": "Student Discount (Bangkok Night)",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/16704/thumb/1795789296"
+                    }
+                ],
+                "Field": [
+                    {
+                        "locked": true,
+                        "name": "originalTitle"
+                    }
+                ]
+            }
+        ]
+    }
+}

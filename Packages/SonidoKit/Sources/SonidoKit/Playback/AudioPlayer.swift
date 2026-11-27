@@ -12,6 +12,9 @@ public protocol AudioPlayer: AnyObject {
     func play()
     func pause()
     func seek(to seconds: TimeInterval)
+    /// Exact position of the current item right now (the delegate's updates come every 0.5 s,
+    /// too coarse for word-by-word lyrics).
+    var currentTime: TimeInterval { get }
 }
 
 @MainActor

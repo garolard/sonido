@@ -152,6 +152,23 @@ public actor PlexClient {
         try await listing(PlexTrackDTO.self, path: "/library/metadata/\(album.id)/children", query: []).items.map(Track.init)
     }
 
+    /// The track's lyrics, or nil when it has none. Plex lists them as `streamType 4` streams on
+    /// the track's detail: a sidecar `.lrc`/`.txt` next to the audio, or Plex Pass (LyricFind).
+    /// Timed (`lrc`) wins over plain text. The file is fetched raw: asking for JSON makes Plex
+    /// split the lines and truncate times, and leaves word tags in the text.
+    public func lyrics(for track: Track) async throws(PlexError) -> Lyrics? {
+        let url = try baseURL.plexURL(path: "/library/metadata/\(track.id)")
+        let detail = try await http.decode(PlexResponse<PlexTrackDTO>.self, from: http.request(.get, url, token: token))
+            .container.items.first
+        let streams = (detail?.media ?? []).flatMap { $0.part ?? [] }.flatMap { $0.streams ?? [] }
+            .filter { $0.streamType == 4 && $0.key != nil }
+        guard let key = (streams.first { $0.codec == "lrc" } ?? streams.first)?.key else { return nil }
+        var request = http.request(.get, try baseURL.plexURL(path: key), token: token)
+        request.setValue("text/plain", forHTTPHeaderField: "Accept")
+        let lyrics = LRCParser.parse(String(decoding: try await http.send(request), as: UTF8.self))
+        return lyrics.lines.isEmpty ? nil : lyrics
+    }
+
     /// Hearts (5 stars) or clears the rating of a track. Syncs with every Plex client.
     public func setFavorite(_ isFavorite: Bool, trackID: String) async throws(PlexError) {
         let url = try baseURL.plexURL(

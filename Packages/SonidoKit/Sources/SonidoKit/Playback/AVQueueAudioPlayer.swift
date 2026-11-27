@@ -77,6 +77,11 @@ public final class AVQueueAudioPlayer: AudioPlayer {
         set { player.isMuted = newValue }
     }
 
+    public var currentTime: TimeInterval {
+        let seconds = player.currentTime().seconds
+        return seconds.isFinite ? max(0, seconds) : 0
+    }
+
     public func play() { player.play() }
     public func pause() { player.pause() }
 

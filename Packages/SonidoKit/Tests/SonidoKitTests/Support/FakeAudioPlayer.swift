@@ -14,6 +14,7 @@ final class FakeAudioPlayer: AudioPlayer {
     }
 
     private(set) var calls: [Call] = []
+    var currentTime: TimeInterval = 0
     private(set) var current: String?
     private(set) var next: String?
 

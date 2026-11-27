@@ -22,6 +22,7 @@ struct RootView: View {
                 .environment(session.favorites)
                 .environment(session.search)
                 .environment(session.library)
+                .environment(session.lyrics)
                 .environment(session.engine)
                 .environment(session.ambient)
                 .environment(\.artworkLoader, session.artwork)

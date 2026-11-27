@@ -65,6 +65,18 @@ struct PlexTrackDTO: Decodable {
 
     struct Part: Decodable {
         let key: String
+        /// Audio, lyrics… Only on the detail request (`/library/metadata/{id}`).
+        let streams: [Stream]?
+        enum CodingKeys: String, CodingKey {
+            case key
+            case streams = "Stream"
+        }
+    }
+
+    struct Stream: Decodable {
+        let streamType: Int
+        let codec: String?
+        let key: String?
     }
 }
 

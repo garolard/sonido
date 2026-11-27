@@ -36,6 +36,7 @@ struct TVMainView: View {
         }
         .onChange(of: engine.currentTrack, initial: true) { _, track in
             session.ambient.follow(path: track?.artworkPath, item: track?.id)
+            session.lyrics.follow(track)
         }
     }
 }

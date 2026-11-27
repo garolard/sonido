@@ -10,6 +10,8 @@ final class LibrarySession {
     let favorites: FavoritesStore
     let search: SearchStore
     let library: LibraryStore
+    /// The playing track's lyrics, fetched on track change.
+    let lyrics: LyricsStore
     let engine: PlaybackEngine
     let artwork: ArtworkLoader
     let palettes: PaletteStore
@@ -26,6 +28,7 @@ final class LibrarySession {
         favorites = FavoritesStore(library: client)
         search = SearchStore(library: client, recents: RecentSearches())
         library = LibraryStore(library: client)
+        lyrics = LyricsStore(service: client)
         engine = PlaybackEngine(player: AVQueueAudioPlayer()) { client.streamURL(for: $0) }
         artwork = ArtworkLoader { client.artworkURL(path: $0, size: $1) }
         palettes = PaletteStore(artwork: artwork)
