@@ -19,6 +19,7 @@ struct TVRootView: View {
         case .ready(let session):
             TVMainView(session: session)
                 .environment(session.favorites)
+                .environment(session.search)
                 .environment(session.engine)
                 .environment(session.ambient)
                 .environment(\.artworkLoader, session.artwork)

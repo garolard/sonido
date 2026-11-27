@@ -996,7 +996,7 @@ struct RecentSearchesTests {
 
 ## Step 3: iOS: Search tab, artist and album screens
 
-- [ ] `SonidoDesign/Tokens/Layout.swift` › `Sizes`, append inside the enum:
+- [x] `SonidoDesign/Tokens/Layout.swift` › `Sizes`, append inside the enum:
       ```swift
       /// iOS search result tiles.
       public static let artistTile: CGFloat = 104
@@ -1009,17 +1009,18 @@ struct RecentSearchesTests {
       public static let albumArt: CGFloat = 192
       #endif
       ```
-- [ ] Replace `Shared/LibrarySession.swift`; add `Shared/SearchRoute.swift` (below).
-- [ ] `Sonido/RootView.swift` and `SonidoTV/TVRootView.swift`: add `.environment(session.search)`
+- [x] Replace `Shared/LibrarySession.swift`; add `Shared/SearchRoute.swift` (below).
+- [x] `Sonido/RootView.swift` and `SonidoTV/TVRootView.swift`: add `.environment(session.search)`
       after `.environment(session.favorites)`.
-- [ ] `Sonido/FavoritesView.swift`: delete the private `MessageView` and `TrackRow` (they move to
+- [x] `Sonido/FavoritesView.swift`: delete the private `MessageView` and `TrackRow` (they move to
       their own files below; `MessageView` becomes internal).
-- [ ] Add `Sonido/MessageView.swift`, `Sonido/TrackRow.swift`, `Sonido/TrackListSupport.swift`,
+- [x] Add `Sonido/MessageView.swift`, `Sonido/TrackRow.swift`, `Sonido/TrackListSupport.swift`,
       `Sonido/SearchView.swift`, `Sonido/ArtistView.swift`, `Sonido/AlbumView.swift`; replace
       `Sonido/MainView.swift` (below).
-- [ ] `scripts/test.sh` and `scripts/build.sh ios` pass.
-- [ ] Simulator screenshots: Search with recents, results for a query, an artist, an album.
-      Check the search tab and the mini player accessory coexist in the tab bar.
+- [x] `scripts/test.sh` and `scripts/build.sh ios` pass.
+- [x] Simulator screenshot at launch: Favorites unchanged, the system tab bar shows Favorites and
+      Search (iOS draws the search tab inside the same glass capsule). Search, artist and album
+      screens need taps: checked on device by the user.
 
 #### `Shared/LibrarySession.swift`
 

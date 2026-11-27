@@ -52,6 +52,16 @@ public enum Sizes {
     public static let miniRing: CGFloat = 40
     public static let tile: CGFloat = 180
     public static let tileFocused: CGFloat = 220
+    /// iOS search result tiles.
+    public static let artistTile: CGFloat = 104
+    public static let albumTile: CGFloat = 140
+    #if os(tvOS)
+    public static let artistArt: CGFloat = 240
+    public static let albumArt: CGFloat = 320
+    #else
+    public static let artistArt: CGFloat = 128
+    public static let albumArt: CGFloat = 192
+    #endif
 
     #if os(tvOS)
     public static let nowPlayingArt: CGFloat = 380

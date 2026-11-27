@@ -15,6 +15,9 @@ struct MainView: View {
                     FavoritesView(serverName: session.server.name)
                 }
             }
+            Tab("Search", systemImage: "magnifyingglass", role: .search) {
+                SearchView()
+            }
         }
         .tint(SonidoColor.heart)
         .tabBarMinimizeBehavior(.onScrollDown)
