@@ -27,6 +27,8 @@ public struct DownloadManifest: Codable, Sendable, Equatable {
         public var file: String?
         /// The Part key the file came from. Plex changes it when the file on the server changes.
         public var downloadedPart: String?
+        /// Artwork and lyrics copies are on disk too.
+        public var extrasSaved = false
 
         public var isDownloaded: Bool { file != nil }
     }
@@ -56,6 +58,19 @@ public struct DownloadManifest: Codable, Sendable, Equatable {
         }
     }
 
+    /// Downloaded tracks whose artwork and lyrics copies are still missing.
+    public var pendingExtras: [Track] {
+        collections.flatMap(\.trackIDs).uniqued().compactMap { id in
+            guard let entry = entries[id], entry.isDownloaded, !entry.extrasSaved else { return nil }
+            return entry.track
+        }
+    }
+
+    /// Artwork paths some pin still shows (tracks and collections).
+    public var artworkPaths: Set<String> {
+        Set(entries.values.compactMap(\.track.artworkPath) + collections.compactMap(\.artworkPath))
+    }
+
     /// Bytes on disk, from Plex's file sizes.
     public var downloadedBytes: Int64 {
         entries.values.filter(\.isDownloaded).reduce(0) { $0 + ($1.track.fileSize ?? 0) }
@@ -75,6 +90,7 @@ public struct DownloadManifest: Codable, Sendable, Equatable {
                     obsolete.append(file)
                     entry.file = nil
                     entry.downloadedPart = nil
+                    entry.extrasSaved = false
                 }
                 entry.track = track
                 entries[track.id] = entry
@@ -111,10 +127,16 @@ public struct DownloadManifest: Codable, Sendable, Equatable {
         return true
     }
 
+    public mutating func markExtrasSaved(_ trackID: String) {
+        guard entries[trackID]?.isDownloaded == true else { return }
+        entries[trackID]?.extrasSaved = true
+    }
+
     /// Forgets the file of a track (it went missing on disk); the track becomes pending again.
     public mutating func markMissing(_ trackID: String) {
         entries[trackID]?.file = nil
         entries[trackID]?.downloadedPart = nil
+        entries[trackID]?.extrasSaved = false
     }
 
     /// Removes entries no pin holds and returns their files.
@@ -126,5 +148,13 @@ public struct DownloadManifest: Codable, Sendable, Equatable {
             if let file = entries.removeValue(forKey: id)?.file { files.append(file) }
         }
         return files
+    }
+}
+
+extension Array where Element: Hashable {
+    /// Keeps the first of each element, in order.
+    func uniqued() -> [Element] {
+        var seen: Set<Element> = []
+        return filter { seen.insert($0).inserted }
     }
 }

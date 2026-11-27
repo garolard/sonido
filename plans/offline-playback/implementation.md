@@ -65,3 +65,40 @@ Notes:
 - `#expect` can't wrap a mutating call; tests bind the result first.
 
 **STOP & COMMIT** `feat(kit): download manifest, pins and on-disk store`
+
+---
+
+## Step 3: Kit: downloader
+
+- [x] Checked live (read-only, first 1 KB): `GET <Part.key>` with `X-Plex-Token` as a **header**
+      → 206 `audio/mpeg`; without it → 401. Background downloads never carry the token in a URL.
+- [x] `PlexClient.downloadRequest(for:)`: Part URL, Plex headers + token header, 60 s timeout.
+- [x] `Lyrics` (and `Kind`, `Source`, `LyricLine`, `LyricWord`): `Codable`, for the saved copies.
+- [x] `DownloadManifest.Entry.extrasSaved`, `pendingExtras`, `markExtrasSaved`, `artworkPaths`.
+- [x] `DownloadEngine`: `storeExtras` (lyrics → `lyrics/<id>.json`, `nil` = "has none";
+      artwork → `artwork/<path>-<size>.jpg`), `lyrics(for:)`, `artworkFile(path:size:)`
+      (nonisolated, synchronous), and clean-up of copies nothing references.
+- [x] `Downloads/DownloadTransport.swift`: `DownloadEvent`, `DownloadTransport`, and
+      `BackgroundDownloader` (background `URLSession`, task id in `taskDescription`, finished
+      files moved to a staging folder before the delegate returns, non-200 = failure,
+      `waitForBackgroundEvents()` for SwiftUI's `.backgroundTask(.urlSession)`). One per app.
+- [x] `Downloads/DownloadStore.swift`: `@Observable @MainActor`. `pin`, `refresh` (only if
+      pinned), `unpin`, `removeAll`, `resume`, `networkRulesChanged`; `state(of:)`
+      (`notPinned` / `downloading(done:total:)` / `downloaded(total:)`), `isDownloaded`,
+      `localURL(for:)`, `artworkFile`, `savedLyrics`, `downloadedBytes`/`Count`. Up to 3
+      transfers in pin order; commands and events run one at a time on a work queue. Transfer ids
+      are `"<trackID> <Part key>"` so a relaunch adopts running transfers. Cellular off →
+      `allowsCellularAccess`, `allowsExpensiveNetworkAccess` and `allowsConstrainedNetworkAccess`
+      all false on each request. `PlexDownloadExtras`: artwork from Plex's transcoder at every
+      `ArtworkSize`, lyrics from the app's lyrics chain.
+- [x] `DownloadStoreTests.swift` (11, fake transport + fake extras): pin order and slot limit,
+      finished → stored with lyrics + artwork → next starts, failure waits for `resume`, unpin
+      cancels and deletes, refresh only follows pinned, cellular flags, rule change restarts,
+      relaunch adoption, extras retry, Remove All, transfer ids.
+- [x] `scripts/test.sh` (217 tests; download suites 5× in a row) and `scripts/build.sh all` pass.
+
+Notes:
+- Lyrics copies are required (a lyrics failure retries the extras later); missing artwork isn't.
+- Per-request cellular flags on a background session: on the device test list.
+
+**STOP & COMMIT** ✅ `feat(kit): background downloader and download store`

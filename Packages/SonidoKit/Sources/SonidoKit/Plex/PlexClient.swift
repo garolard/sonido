@@ -205,6 +205,16 @@ public actor PlexClient {
         return try? baseURL.plexURL(path: path, query: [URLQueryItem(name: "X-Plex-Token", value: token)])
     }
 
+    /// Download of a track's original file (`Part.key`) for offline use. The token goes in a
+    /// header, so it's never part of a URL a background session keeps (checked live: 206 with
+    /// the header, 401 without).
+    public nonisolated func downloadRequest(for track: Track) -> URLRequest? {
+        guard let path = track.streamPath, let url = try? baseURL.plexURL(path: path) else { return nil }
+        var request = http.request(.get, url, token: token, timeout: 60)
+        request.setValue("*/*", forHTTPHeaderField: "Accept")
+        return request
+    }
+
     /// Server-resized square JPEG of `path` (a `thumb`), `size` pixels per side.
     public nonisolated func artworkURL(path: String, size: Int) -> URL? {
         try? baseURL.plexURL(

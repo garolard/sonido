@@ -1,8 +1,8 @@
 import Foundation
 
 /// A track's lyrics, parsed from LRC (or plain text).
-public struct Lyrics: Sendable, Hashable {
-    public enum Kind: Sendable, Hashable {
+public struct Lyrics: Sendable, Hashable, Codable {
+    public enum Kind: Sendable, Hashable, Codable {
         /// Every word has its own time (enhanced LRC): words fill as they're sung.
         case wordSynced
         /// Lines have times: the whole line lights up.
@@ -12,7 +12,7 @@ public struct Lyrics: Sendable, Hashable {
     }
 
     /// Where the lyrics came from: the Plex server (a sidecar `.lrc` or Plex Pass), or LRCLIB.
-    public enum Source: Sendable, Hashable {
+    public enum Source: Sendable, Hashable, Codable {
         case plex
         case lrclib
     }
@@ -31,7 +31,7 @@ public struct Lyrics: Sendable, Hashable {
     public var isSynced: Bool { kind != .plain }
 }
 
-public struct LyricWord: Sendable, Hashable {
+public struct LyricWord: Sendable, Hashable, Codable {
     public let start: TimeInterval
     public let text: String
 
@@ -41,7 +41,7 @@ public struct LyricWord: Sendable, Hashable {
     }
 }
 
-public struct LyricLine: Sendable, Hashable, Identifiable {
+public struct LyricLine: Sendable, Hashable, Identifiable, Codable {
     /// Position among the lyrics' main lines.
     public let id: Int
     public let start: TimeInterval

@@ -1,0 +1,262 @@
+import Foundation
+import Synchronization
+import Testing
+
+@testable import SonidoKit
+
+final class FakeDownloadTransport: DownloadTransport {
+    private struct State {
+        var handler: (@Sendable (DownloadEvent) async -> Void)?
+        var started: [(request: URLRequest, id: String)] = []
+        var cancelled: [String] = []
+        var running: Set<String> = []
+    }
+
+    private let state = Mutex(State())
+
+    init(running: Set<String> = []) {
+        state.withLock { $0.running = running }
+    }
+
+    var started: [(request: URLRequest, id: String)] { state.withLock { $0.started } }
+    var startedIDs: [String] { started.map(\.id) }
+    var cancelled: [String] { state.withLock { $0.cancelled } }
+
+    func setHandler(_ handler: @escaping @Sendable (DownloadEvent) async -> Void) {
+        state.withLock { $0.handler = handler }
+    }
+
+    func start(_ request: URLRequest, id: String) async {
+        state.withLock {
+            $0.started.append((request, id))
+            $0.running.insert(id)
+        }
+    }
+
+    func cancel(id: String) async {
+        state.withLock {
+            $0.cancelled.append(id)
+            $0.running.remove(id)
+        }
+    }
+
+    func runningIDs() async -> Set<String> { state.withLock { $0.running } }
+
+    func emit(_ event: DownloadEvent) async {
+        let handler = state.withLock { $0.handler }
+        await handler?(event)
+    }
+
+    /// Finishes transfer `id` with a small temporary file.
+    func finish(_ id: String) async throws {
+        let file = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        try Data("audio".utf8).write(to: file)
+        state.withLock { _ = $0.running.remove(id) }
+        await emit(.finished(id: id, file: file))
+    }
+}
+
+struct FakeExtras: DownloadExtrasSource {
+    var lyricsFail = false
+
+    func artwork(path: String, size: Int) async -> Data? { Data("jpeg \(path) \(size)".utf8) }
+
+    func lyrics(for track: Track) async throws(PlexError) -> Lyrics? {
+        if lyricsFail { throw .unreachable }
+        return track.id == "1" ? LRCParser.parse("[00:01.00] Hola") : nil
+    }
+}
+
+@Suite("Download store")
+@MainActor
+struct DownloadStoreTests {
+    private let directory = FileManager.default.temporaryDirectory
+        .appending(path: "DownloadStoreTests-\(UUID().uuidString)", directoryHint: .isDirectory)
+
+    private func track(_ id: String) -> Track {
+        Track(
+            id: id, title: "Track \(id)", artist: "Artist", album: "Album", duration: 200, artworkPath: "/art/\(id)",
+            streamPath: "/library/parts/\(id)/1/file.m4a", isFavorite: false, fileSize: 100)
+    }
+
+    private func id(_ trackID: String) -> String { DownloadStore.id(trackID: trackID, part: "/library/parts/\(trackID)/1/file.m4a") }
+
+    private func makeStore(
+        transport: FakeDownloadTransport, extras: FakeExtras = FakeExtras(), cellular: Bool = false,
+        maxTransfers: Int = 2
+    ) async -> DownloadStore {
+        let store = DownloadStore(
+            engine: DownloadEngine(directory: directory), transport: transport, extras: extras,
+            allowsCellular: { cellular }, maxTransfers: maxTransfers
+        ) { track in
+            var request = URLRequest(url: URL(string: "https://nas.example\(track.streamPath ?? "")")!)
+            request.setValue("token", forHTTPHeaderField: "X-Plex-Token")
+            return request
+        }
+        await store.settle()
+        return store
+    }
+
+    @Test func pinningStartsAFewTransfersInPinOrder() async {
+        let transport = FakeDownloadTransport()
+        let store = await makeStore(transport: transport)
+        await store.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: ["1", "2", "3"].map(track))
+        await store.settle()
+        #expect(transport.startedIDs == [id("1"), id("2")])
+        #expect(store.state(of: .favorites) == .downloading(done: 0, total: 3))
+        #expect(transport.started[0].request.value(forHTTPHeaderField: "X-Plex-Token") == "token")
+    }
+
+    @Test func finishedTransfersAreStoredWithTheirExtrasAndTheNextStarts() async throws {
+        let transport = FakeDownloadTransport()
+        let store = await makeStore(transport: transport)
+        await store.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: ["1", "2", "3"].map(track))
+        await store.settle()
+
+        try await transport.finish(id("1"))
+        await store.settle()
+        #expect(store.isDownloaded(track("1")))
+        #expect(store.localURL(for: track("1")).map { FileManager.default.fileExists(atPath: $0.path) } == true)
+        #expect(transport.startedIDs.last == id("3"))
+        #expect(store.state(of: .favorites) == .downloading(done: 1, total: 3))
+
+        #expect(store.manifest.entries["1"]?.extrasSaved == true)
+        #expect(await store.savedLyrics(for: track("1"))??.lines.first?.text == "Hola")
+        for size in DownloadStore.artworkSizes {
+            #expect(store.artworkFile(path: "/art/1", size: size) != nil)
+        }
+
+        try await transport.finish(id("2"))
+        try await transport.finish(id("3"))
+        await store.settle()
+        #expect(store.state(of: .favorites) == .downloaded(total: 3))
+        // A track with no lyrics remembers that, so offline doesn't look for any.
+        #expect(await store.savedLyrics(for: track("2")) == .some(nil))
+    }
+
+    @Test func aFailedTrackWaitsForResume() async {
+        let transport = FakeDownloadTransport()
+        let store = await makeStore(transport: transport, maxTransfers: 1)
+        await store.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: ["1", "2"].map(track))
+        await store.settle()
+
+        await transport.emit(.failed(id: id("1")))
+        await store.settle()
+        #expect(transport.startedIDs == [id("1"), id("2")])
+
+        try? await transport.finish(id("2"))
+        await store.settle()
+        #expect(transport.startedIDs.count == 2)
+
+        await store.resume()
+        await store.settle()
+        #expect(transport.startedIDs == [id("1"), id("2"), id("1")])
+    }
+
+    @Test func unpinningCancelsItsTransfersAndDeletesFiles() async throws {
+        let transport = FakeDownloadTransport()
+        let store = await makeStore(transport: transport)
+        await store.pin(.album(id: "a"), title: "Aries", artworkPath: nil, tracks: ["1", "2"].map(track))
+        await store.settle()
+        try await transport.finish(id("1"))
+        await store.settle()
+        let file = try #require(store.localURL(for: track("1")))
+
+        await store.unpin(.album(id: "a"))
+        await store.settle()
+        #expect(transport.cancelled == [id("2")])
+        #expect(!FileManager.default.fileExists(atPath: file.path))
+        #expect(store.state(of: .album(id: "a")) == .notPinned)
+        #expect(store.isEmpty)
+    }
+
+    @Test func refreshFollowsOnlyPinnedCollections() async {
+        let transport = FakeDownloadTransport()
+        let store = await makeStore(transport: transport)
+        await store.refresh(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("1")])
+        await store.settle()
+        #expect(transport.startedIDs.isEmpty)
+
+        await store.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("1")])
+        await store.refresh(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("2")])
+        await store.settle()
+        #expect(transport.cancelled == [id("1")])
+        #expect(transport.startedIDs == [id("1"), id("2")])
+    }
+
+    @Test func cellularFollowsTheSetting() async {
+        let wifiOnly = FakeDownloadTransport()
+        let store = await makeStore(transport: wifiOnly, cellular: false)
+        await store.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("1")])
+        await store.settle()
+        let request = wifiOnly.started[0].request
+        #expect(!request.allowsCellularAccess && !request.allowsExpensiveNetworkAccess)
+        #expect(!request.allowsConstrainedNetworkAccess)
+
+        let cellular = FakeDownloadTransport()
+        let other = DownloadStoreTests()
+        let cellularStore = await other.makeStore(transport: cellular, cellular: true)
+        await cellularStore.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("1")])
+        await cellularStore.settle()
+        #expect(cellular.started[0].request.allowsCellularAccess)
+    }
+
+    @Test func aChangedRuleRestartsTransfers() async {
+        let transport = FakeDownloadTransport()
+        let store = await makeStore(transport: transport, maxTransfers: 1)
+        await store.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("1")])
+        await store.networkRulesChanged()
+        await store.settle()
+        #expect(transport.cancelled == [id("1")])
+        #expect(transport.startedIDs == [id("1"), id("1")])
+    }
+
+    @Test func transfersRunningAfterARelaunchAreAdopted() async throws {
+        let first = FakeDownloadTransport()
+        let store = await makeStore(transport: first)
+        await store.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: ["1", "2"].map(track))
+        await store.settle()
+
+        // Relaunch: both transfers are still running in the background session.
+        let relaunched = FakeDownloadTransport(running: [id("1"), id("2")])
+        let again = await makeStore(transport: relaunched)
+        #expect(relaunched.startedIDs.isEmpty)
+        try await relaunched.finish(id("1"))
+        await again.settle()
+        #expect(again.isDownloaded(track("1")))
+    }
+
+    @Test func extrasFailuresAreRetriedOnResume() async throws {
+        let transport = FakeDownloadTransport()
+        let store = await makeStore(transport: transport, extras: FakeExtras(lyricsFail: true))
+        await store.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("1")])
+        await store.settle()
+        try await transport.finish(id("1"))
+        await store.settle()
+        #expect(store.isDownloaded(track("1")))
+        #expect(store.manifest.entries["1"]?.extrasSaved == false)
+        #expect(store.manifest.pendingExtras.map(\.id) == ["1"])
+    }
+
+    @Test func removeAllEmptiesEverything() async throws {
+        let transport = FakeDownloadTransport()
+        let store = await makeStore(transport: transport)
+        await store.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("1")])
+        await store.pin(.playlist(id: "p"), title: "Mix", artworkPath: nil, tracks: [track("2")])
+        await store.settle()
+        try await transport.finish(id("1"))
+        await store.settle()
+        #expect(store.downloadedBytes == 100)
+
+        await store.removeAll()
+        await store.settle()
+        #expect(store.isEmpty && store.downloadedCount == 0)
+        #expect(store.artworkFile(path: "/art/1", size: ArtworkSize.small.rawValue) == nil)
+        #expect(transport.cancelled == [id("2")])
+    }
+
+    @Test func transferIDsRoundTrip() {
+        let id = DownloadStore.id(trackID: "10661", part: "/library/parts/12728/1735069902/file.mp3")
+        #expect(DownloadStore.parse(id) == ("10661", "/library/parts/12728/1735069902/file.mp3"))
+    }
+}
