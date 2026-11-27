@@ -7,6 +7,7 @@ import SwiftUI
 /// in the navigation bar, so the bar must stay visible (transparent) here.
 struct SearchView: View {
     @Environment(SearchStore.self) private var search
+    @Environment(LibraryStore.self) private var library
     @Environment(PlaybackEngine.self) private var engine
     @State private var path: [SearchRoute] = []
 
@@ -33,8 +34,8 @@ struct SearchView: View {
             .toolbarBackgroundVisibility(.hidden, for: .navigationBar)
             .navigationDestination(for: SearchRoute.self) { route in
                 switch route {
-                case .artist(let artist): ArtistView(artist: artist, tracks: search.trackList(for: artist))
-                case .album(let album): AlbumView(album: album, tracks: search.trackList(for: album))
+                case .artist(let artist): ArtistView(artist: artist, tracks: library.trackList(for: artist))
+                case .album(let album): AlbumView(album: album, tracks: library.trackList(for: album))
                 }
             }
         }
@@ -234,6 +235,7 @@ private struct ResultTile: View {
         Tab("Search", systemImage: "magnifyingglass", value: 1, role: .search) { SearchView() }
     }
     .environment(SearchStore(library: client, recents: recents))
+    .environment(LibraryStore(library: client))
     .environment(FavoritesStore(library: client))
     .environment(PlaybackEngine(player: AVQueueAudioPlayer()) { _ in nil })
 }

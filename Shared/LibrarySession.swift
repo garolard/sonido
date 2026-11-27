@@ -9,6 +9,7 @@ final class LibrarySession {
     let client: PlexClient
     let favorites: FavoritesStore
     let search: SearchStore
+    let library: LibraryStore
     let engine: PlaybackEngine
     let artwork: ArtworkLoader
     let palettes: PaletteStore
@@ -24,6 +25,7 @@ final class LibrarySession {
         self.client = client
         favorites = FavoritesStore(library: client)
         search = SearchStore(library: client, recents: RecentSearches())
+        library = LibraryStore(library: client)
         engine = PlaybackEngine(player: AVQueueAudioPlayer()) { client.streamURL(for: $0) }
         artwork = ArtworkLoader { client.artworkURL(path: $0, size: $1) }
         palettes = PaletteStore(artwork: artwork)

@@ -55,20 +55,6 @@ public final class SearchStore {
         schedule(immediately: true)
     }
 
-    /// Tracks of an artist from the results, for the artist screen.
-    public func trackList(for artist: Artist) -> TrackListStore {
-        TrackListStore { [library] () async throws(PlexError) -> [Track] in
-            try await library.tracks(ofArtist: artist, in: self.resolveSection())
-        }
-    }
-
-    /// Tracks of an album from the results, for the album screen.
-    public func trackList(for album: Album) -> TrackListStore {
-        TrackListStore { [library] () async throws(PlexError) -> [Track] in
-            try await library.tracks(ofAlbum: album)
-        }
-    }
-
     private func schedule(immediately: Bool = false) {
         task?.cancel()
         let query = trimmedQuery

@@ -118,25 +118,6 @@ struct SearchStoreTests {
         await store.settle()
         #expect(store.state == .failed(.noMusicLibrary))
     }
-
-    @Test func trackListsLoadFromTheLibrary() async throws {
-        let library = StubLibrary()
-        let tracks = try StubLibrary.realFavorites()
-        await library.set(trackList: .success(tracks))
-        let store = Self.makeStore(library)
-
-        let artist = store.trackList(for: Artist(id: "10651", title: "Luis Miguel", artworkPath: nil))
-        await artist.refresh()
-        #expect(artist.state == .loaded)
-        #expect(artist.tracks.count == tracks.count)
-        #expect(await library.artistCalls == ["10651"])
-
-        await library.set(trackList: .failure(.unreachable))
-        let album = store.trackList(for: Album(id: "10652", title: "Aries", artist: "Luis Miguel", year: 1993, artworkPath: nil))
-        await album.refresh()
-        #expect(album.state == .failed(.unreachable))
-        #expect(await library.albumCalls == ["10652"])
-    }
 }
 
 @MainActor

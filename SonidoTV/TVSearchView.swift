@@ -7,6 +7,7 @@ import SwiftUI
 struct TVSearchView: View {
     let openNowPlaying: () -> Void
     @Environment(SearchStore.self) private var search
+    @Environment(LibraryStore.self) private var library
     @Environment(PlaybackEngine.self) private var engine
     @Environment(FavoritesStore.self) private var favorites
     @State private var path: [SearchRoute] = []
@@ -50,9 +51,9 @@ struct TVSearchView: View {
             .navigationDestination(for: SearchRoute.self) { route in
                 switch route {
                 case .artist(let artist):
-                    TVArtistView(artist: artist, tracks: search.trackList(for: artist), openNowPlaying: openNowPlaying)
+                    TVArtistView(artist: artist, tracks: library.trackList(for: artist), openNowPlaying: openNowPlaying)
                 case .album(let album):
-                    TVAlbumView(album: album, tracks: search.trackList(for: album), openNowPlaying: openNowPlaying)
+                    TVAlbumView(album: album, tracks: library.trackList(for: album), openNowPlaying: openNowPlaying)
                 }
             }
         }
