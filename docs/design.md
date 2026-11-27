@@ -170,8 +170,13 @@ the heart.
 `AmbientBackground` · `ArtworkView(shape: .round | .rounded)` · `ProgressRing` ·
 `MiniPlayer` · `TransportCapsule` · `PrimaryCapsuleButton` · `SecondaryCapsuleButton` ·
 `Chip` · `TrackRow(accessory: .duration | .heart)` · `Toast` · `MoodTile` · `GlassSheet` ·
-`TVFocusTile` (tracks, artists, albums). Screens: `SearchView`, `ArtistView`, `AlbumView` and
-their `TV…` counterparts.
+`TVFocusTile` (tracks, artists, albums, playlists) · `Tile` (iOS shelves and grids, optional
+"Smart" badge) · `CatalogListView` (see-all lists: a plain `List` restyled to the room, the only
+way to get the system A–Z index; white index, never pink) · `TVShelf` + `TVSeeAllTile` (tvOS rows).
+Screens: `LibraryView` (shelves: Recently added, Playlists, Artists, Albums, All tracks),
+`PlaylistView`, `ArtistListView`, `AlbumListView`, `AllTracksView`, `PlaylistGridView`,
+`SearchView`, `ArtistView`, `AlbumView` and their `TV…` counterparts (`TVGrid` for see-all).
+Library lists play from the tapped track; Search plays only the tapped track.
 
 ## Where it lives
 

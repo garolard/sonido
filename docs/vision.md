@@ -14,7 +14,7 @@ the whole music library.
 
 ## Priorities
 1. **First milestone:** open the app, see Favorites, tap to play, and have it feel good (artwork, Now Playing, background audio, lock screen and Control Center controls). iPhone first, Apple TV right after.
-2. Browse/search, offline, radio, lyrics.
+2. Browse/search (**done**: Search and Library on iPhone and Apple TV), then offline, radio, lyrics.
 
 ## v1 scope
 - In: favorites, browse/search, track radio, offline playback, lyrics (nice to have).

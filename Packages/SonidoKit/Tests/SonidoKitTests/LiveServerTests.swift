@@ -50,6 +50,28 @@ struct LiveServerTests {
         #expect(!results.isEmpty)
         #expect(results.tracks.allSatisfy { $0.streamPath != nil })
     }
+
+    @Test func libraryListsAndPlaylists() async throws {
+        let discovery = ServerDiscovery(http: http)
+        let connection = try await discovery.connect(to: discovery.ownedServer(accountToken: token))
+        let client = PlexClient(baseURL: connection.baseURL, token: connection.accessToken, clientInfo: http.clientInfo)
+        let section = try #require(MusicSection.primary(in: try await client.musicSections()))
+
+        let playlists = try await client.playlists()
+        print("playlists: \(playlists.map(\.title))")
+        #expect(!playlists.isEmpty)
+        let first = try #require(playlists.first)
+        let tracks = try await client.tracks(ofPlaylist: first)
+        #expect(!tracks.isEmpty)
+        #expect(tracks.allSatisfy { $0.streamPath != nil })
+
+        let artists = try await client.artists(in: section, sort: .title)
+        print("artists: \(artists.items.count) of \(artists.total)")
+        #expect(artists.items.count == artists.total)
+        let recent = try await client.tracks(in: section, sort: .recentlyAdded, limit: 20)
+        #expect(recent.items.count == 20)
+        #expect(recent.total > 20)
+    }
 }
 
 /// Streams real files from the dev server through the real AVQueuePlayer (muted).
