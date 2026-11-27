@@ -15,10 +15,14 @@ struct TVMainView: View {
                     TVFavoritesView(serverName: session.server.name, palettes: session.palettes) { showsNowPlaying = true }
                 }
             }
+            Tab("Library", systemImage: "square.stack.fill") {
+                TVLibraryView(palettes: session.palettes)
+            }
             Tab("Search", systemImage: "magnifyingglass", role: .search) {
                 TVSearchView(palettes: session.palettes) { showsNowPlaying = true }
             }
         }
+        .environment(\.openNowPlaying, OpenNowPlayingAction { showsNowPlaying = true })
         .fullScreenCover(isPresented: $showsNowPlaying) {
             TVNowPlayingView()
         }

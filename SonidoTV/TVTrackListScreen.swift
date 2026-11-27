@@ -2,9 +2,15 @@ import SonidoDesign
 import SonidoKit
 import SwiftUI
 
-/// An album on Apple TV: artwork on the left; title, Play and Shuffle and the track list on the right.
-struct TVAlbumView: View {
-    let album: Album
+/// An album or a playlist on Apple TV: artwork on the left; title, Play and Shuffle and the track
+/// list on the right. Selecting a track plays the list from there.
+struct TVTrackListScreen: View {
+    let kind: String
+    let title: String
+    let artworkPath: String?
+    let showsArtist: Bool
+    /// The line under the title, given the loaded track count (nil while loading).
+    let detail: (Int?) -> String
     let openNowPlaying: () -> Void
     @State private var tracks: TrackListStore
     @Environment(PlaybackEngine.self) private var engine
@@ -12,27 +18,34 @@ struct TVAlbumView: View {
     @Environment(AmbientTint.self) private var tint: AmbientTint?
     @FocusState private var focus: TVDetailFocus?
 
-    init(album: Album, tracks: TrackListStore, openNowPlaying: @escaping () -> Void) {
-        self.album = album
+    init(
+        kind: String, title: String, artworkPath: String?, showsArtist: Bool, tracks: TrackListStore,
+        openNowPlaying: @escaping () -> Void, detail: @escaping (Int?) -> String
+    ) {
+        self.kind = kind
+        self.title = title
+        self.artworkPath = artworkPath
+        self.showsArtist = showsArtist
+        self.detail = detail
         self.openNowPlaying = openNowPlaying
         _tracks = State(initialValue: tracks)
     }
 
     var body: some View {
         HStack(alignment: .top, spacing: Spacing.xxxl) {
-            ArtworkView(path: album.artworkPath, size: .large, shape: .rounded(Radius.artTile))
+            ArtworkView(path: artworkPath, size: .large, shape: .rounded(Radius.artTile))
                 .frame(width: Sizes.albumArt, height: Sizes.albumArt)
                 .sonidoShadow(.art, tint: (tint?.palette ?? .fallback).shadowColor)
 
             VStack(alignment: .leading, spacing: Spacing.xs) {
-                Text("Album")
+                Text(kind)
                     .sonidoText(.caption)
                     .foregroundStyle(SonidoColor.textTertiary)
-                Text(album.title)
+                Text(title)
                     .sonidoText(.displayHero)
                     .lineLimit(1)
                     .accessibilityAddTraits(.isHeader)
-                Text(detailLine)
+                Text(detail(tracks.state == .loaded ? tracks.tracks.count : nil))
                     .font(.sonido(.body).monospacedDigit())
                     .foregroundStyle(SonidoColor.textSecondary)
                 TVPlayShuffleButtons(tracks: tracks.tracks, focus: $focus, openNowPlaying: openNowPlaying)
@@ -44,22 +57,14 @@ struct TVAlbumView: View {
                                 engine.play(tracks.tracks, at: index)
                                 openNowPlaying()
                             } label: {
-                                TVAlbumRowLabel(
-                                    number: index + 1, track: track, isCurrent: engine.currentTrack?.id == track.id,
-                                    isFavorite: favorites.isFavorite(track))
+                                TVTrackRowLabel(
+                                    number: index + 1, track: track, showsArtist: showsArtist,
+                                    isCurrent: engine.currentTrack?.id == track.id, isFavorite: favorites.isFavorite(track))
                             }
                             .buttonStyle(TVListRowStyle())
                             .focused($focus, equals: .track(track.id))
                             .accessibilityLabel("\(index + 1). \(track.title)")
-                            .contextMenu {
-                                let isFavorite = favorites.isFavorite(track)
-                                Button(
-                                    isFavorite ? "Remove from Favorites" : "Add to Favorites",
-                                    systemImage: isFavorite ? "heart.slash" : "heart"
-                                ) {
-                                    Task { await favorites.toggleFavorite(track) }
-                                }
-                            }
+                            .tvFavoriteMenu(track)
                         }
                     }
                     .padding(.vertical, Spacing.xs)
@@ -79,36 +84,72 @@ struct TVAlbumView: View {
         }
         .task { if tracks.state == .idle { await tracks.refresh() } }
     }
+}
 
-    private var detailLine: String {
-        tracks.state == .loaded ? "\(album.byline) · \(tracks.tracks.count.trackCount)" : album.byline
+struct TVAlbumView: View {
+    let album: Album
+    let tracks: TrackListStore
+    let openNowPlaying: () -> Void
+
+    var body: some View {
+        TVTrackListScreen(
+            kind: "Album", title: album.title, artworkPath: album.artworkPath, showsArtist: false, tracks: tracks,
+            openNowPlaying: openNowPlaying
+        ) { count in
+            count.map { "\(album.byline) · \($0.trackCount)" } ?? album.byline
+        }
     }
 }
 
-private struct TVAlbumRowLabel: View {
-    let number: Int
+struct TVPlaylistView: View {
+    let playlist: Playlist
+    let tracks: TrackListStore
+    let openNowPlaying: () -> Void
+
+    var body: some View {
+        TVTrackListScreen(
+            kind: playlist.isSmart ? "Smart playlist" : "Playlist", title: playlist.title,
+            artworkPath: playlist.artworkPath, showsArtist: true, tracks: tracks, openNowPlaying: openNowPlaying
+        ) { count in
+            playlist.detailLine(trackCount: count)
+        }
+    }
+}
+
+/// Number (or waveform while playing), title, optional artist, heart and duration.
+struct TVTrackRowLabel: View {
+    let number: Int?
     let track: Track
+    let showsArtist: Bool
     let isCurrent: Bool
     let isFavorite: Bool
     @Environment(PlaybackEngine.self) private var engine
 
     var body: some View {
         HStack(spacing: Spacing.md) {
-            Group {
-                if isCurrent {
-                    Image(systemName: "waveform")
-                        .symbolEffect(.variableColor.iterative, isActive: engine.isPlaying)
-                } else {
-                    Text("\(number)")
+            if number != nil || isCurrent {
+                Group {
+                    if isCurrent {
+                        Image(systemName: "waveform")
+                            .symbolEffect(.variableColor.iterative, isActive: engine.isPlaying)
+                    } else if let number {
+                        Text("\(number)")
+                    }
                 }
+                .font(.sonido(.body).monospacedDigit())
+                .opacity(0.7)
+                .frame(width: Spacing.xl, alignment: .leading)
             }
-            .font(.sonido(.body).monospacedDigit())
-            .opacity(0.7)
-            .frame(width: Spacing.xl, alignment: .leading)
             Text(track.title)
                 .sonidoText(.body, .semibold)
                 .lineLimit(1)
             Spacer(minLength: Spacing.md)
+            if showsArtist {
+                Text(track.artist)
+                    .sonidoText(.caption)
+                    .lineLimit(1)
+                    .opacity(0.7)
+            }
             if isFavorite {
                 Image(systemName: "heart.fill")
                     .foregroundStyle(SonidoColor.heart)
@@ -122,7 +163,7 @@ private struct TVAlbumRowLabel: View {
 }
 
 /// A list row that turns into a white capsule with dark text when focused.
-private struct TVListRowStyle: ButtonStyle {
+struct TVListRowStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         RowBody(configuration: configuration)
     }
@@ -145,6 +186,30 @@ private struct TVListRowStyle: ButtonStyle {
                 .scaleEffect(configuration.isPressed ? 0.98 : (isFocused ? 1.03 : 1))
                 .animation(Motion.press, value: configuration.isPressed)
                 .animation(Motion.focus, value: isFocused)
+        }
+    }
+}
+
+extension View {
+    /// Long-press menu to heart or unheart a track.
+    func tvFavoriteMenu(_ track: Track) -> some View {
+        modifier(TVFavoriteMenu(track: track))
+    }
+}
+
+private struct TVFavoriteMenu: ViewModifier {
+    let track: Track
+    @Environment(FavoritesStore.self) private var favorites
+
+    func body(content: Content) -> some View {
+        content.contextMenu {
+            let isFavorite = favorites.isFavorite(track)
+            Button(
+                isFavorite ? "Remove from Favorites" : "Add to Favorites",
+                systemImage: isFavorite ? "heart.slash" : "heart"
+            ) {
+                Task { await favorites.toggleFavorite(track) }
+            }
         }
     }
 }

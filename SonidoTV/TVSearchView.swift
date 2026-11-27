@@ -7,7 +7,6 @@ import SwiftUI
 struct TVSearchView: View {
     let openNowPlaying: () -> Void
     @Environment(SearchStore.self) private var search
-    @Environment(LibraryStore.self) private var library
     @Environment(PlaybackEngine.self) private var engine
     @Environment(FavoritesStore.self) private var favorites
     @State private var path: [Route] = []
@@ -17,6 +16,7 @@ struct TVSearchView: View {
 
     enum Focus: Hashable {
         case track(Track.ID)
+        case playlist(Playlist.ID)
         case artist(Artist.ID)
         case album(Album.ID)
     }
@@ -48,16 +48,7 @@ struct TVSearchView: View {
                 followsFocus = true
                 focusTint.follow(path: artworkPath(for: newValue))
             }
-            .navigationDestination(for: Route.self) { route in
-                switch route {
-                case .artist(let artist):
-                    TVArtistView(artist: artist, tracks: library.trackList(for: artist), openNowPlaying: openNowPlaying)
-                case .album(let album):
-                    TVAlbumView(album: album, tracks: library.trackList(for: album), openNowPlaying: openNowPlaying)
-                default:
-                    EmptyView()  // Library routes arrive on tvOS in the next step.
-                }
-            }
+            .tvRouteDestinations()
         }
         // On the NavigationStack (as on iOS): attached inside it, tvOS showed the keyboard but
         // never wrote into the field.
@@ -113,7 +104,7 @@ struct TVSearchView: View {
     @ViewBuilder private var results: some View {
         let results = search.results
         if !results.tracks.isEmpty {
-            row("Tracks") {
+            TVShelf(title: "Tracks") {
                 ForEach(results.tracks) { track in
                     TVFocusTile(
                         title: track.title, subtitle: track.artist, artworkPath: track.artworkPath,
@@ -136,8 +127,18 @@ struct TVSearchView: View {
                 }
             }
         }
+        if !results.playlists.isEmpty {
+            TVShelf(title: "Playlists") {
+                ForEach(results.playlists) { playlist in
+                    TVFocusTile(title: playlist.title, subtitle: playlist.tvSubtitle, artworkPath: playlist.artworkPath) {
+                        open(.playlist(playlist))
+                    }
+                    .focused($focus, equals: .playlist(playlist.id))
+                }
+            }
+        }
         if !results.artists.isEmpty {
-            row("Artists") {
+            TVShelf(title: "Artists") {
                 ForEach(results.artists) { artist in
                     TVFocusTile(title: artist.title, artworkPath: artist.artworkPath) { open(.artist(artist)) }
                         .focused($focus, equals: .artist(artist.id))
@@ -145,7 +146,7 @@ struct TVSearchView: View {
             }
         }
         if !results.albums.isEmpty {
-            row("Albums") {
+            TVShelf(title: "Albums") {
                 ForEach(results.albums) { album in
                     TVFocusTile(title: album.title, subtitle: album.byline, artworkPath: album.artworkPath) {
                         open(.album(album))
@@ -153,23 +154,6 @@ struct TVSearchView: View {
                     .focused($focus, equals: .album(album.id))
                 }
             }
-        }
-    }
-
-    private func row<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text(title)
-                .sonidoText(.body, .semibold)
-                .accessibilityAddTraits(.isHeader)
-                .padding(.horizontal, Spacing.screen)
-            ScrollView(.horizontal) {
-                LazyHStack(alignment: .bottom, spacing: Spacing.tileGap) { content() }
-                    .padding(.top, Spacing.xl)  // room for the focus lift
-                    .padding(.bottom, Spacing.md)
-            }
-            .contentMargins(.horizontal, Spacing.screen, for: .scrollContent)
-            .scrollClipDisabled()
-            .scrollIndicators(.hidden)
         }
     }
 
@@ -182,6 +166,7 @@ struct TVSearchView: View {
         let results = search.results
         switch focus {
         case .track(let id): return results.tracks.first { $0.id == id }?.artworkPath
+        case .playlist(let id): return results.playlists.first { $0.id == id }?.artworkPath
         case .artist(let id): return results.artists.first { $0.id == id }?.artworkPath
         case .album(let id): return results.albums.first { $0.id == id }?.artworkPath
         }
