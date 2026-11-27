@@ -48,6 +48,9 @@ public enum Sizes {
     public static let capsule: CGFloat = 48
     public static let capsuleLarge: CGFloat = 56
     public static let chip: CGFloat = 32
+    /// `SonidoToggleStyle`'s capsule.
+    public static let toggleWidth: CGFloat = 52
+    public static let toggleHeight: CGFloat = 32
     public static let lyricsPlay: CGFloat = 52
     /// Mini player artwork + ring inside the system tab accessory.
     public static let miniRing: CGFloat = 40

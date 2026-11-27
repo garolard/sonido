@@ -20,6 +20,8 @@ final class AppModel {
     private(set) var phase: Phase = .launching
     /// Shown on the sign-in screen when something went wrong.
     private(set) var signInError: PlexError?
+    /// The Settings screen's choices; outlive sign-out and server changes.
+    let settings = AppSettings()
 
     @ObservationIgnored private let sessionService: SessionService
     @ObservationIgnored private var signInTask: Task<Void, Never>?

@@ -8,6 +8,7 @@ struct FavoritesView: View {
     @Environment(FavoritesStore.self) private var favorites
     @Environment(PlaybackEngine.self) private var engine
     @Environment(\.scenePhase) private var scenePhase
+    @State private var showsSettings = false
 
     var body: some View {
         ScrollView {
@@ -31,6 +32,7 @@ struct FavoritesView: View {
         .overlay { stateOverlay }
         .safeAreaInset(edge: .top) { errorBanner }
         .toolbarVisibility(.hidden, for: .navigationBar)
+        .sheet(isPresented: $showsSettings) { SettingsSheet() }
         .refreshable { await favorites.refresh() }
         .task { if favorites.state == .idle { await favorites.refresh() } }
         .onChange(of: scenePhase) { _, phase in
@@ -88,6 +90,7 @@ struct FavoritesView: View {
 
     private var accountMenu: some View {
         Menu {
+            Button("Settings", systemImage: "gearshape") { showsSettings = true }
             Section(serverName) {
                 Button("Sign Out", systemImage: "rectangle.portrait.and.arrow.right", role: .destructive) {
                     model.signOut()
