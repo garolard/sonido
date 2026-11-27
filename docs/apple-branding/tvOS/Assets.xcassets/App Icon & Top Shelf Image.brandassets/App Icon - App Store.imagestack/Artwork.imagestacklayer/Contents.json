@@ -1,0 +1,16 @@
+{
+  "info": {
+    "author": "xcode",
+    "version": 1
+  },
+  "properties": {
+    "frame-size": {
+      "width": 800,
+      "height": 480
+    },
+    "frame-center": {
+      "x": 400.0,
+      "y": 240.0
+    }
+  }
+}
