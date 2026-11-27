@@ -246,3 +246,19 @@ Tests: "Pending actions" (5), "Offline library" (4), "Routing library" (5), "Off
   host. 245 pass, both apps build.
 
 ✅ **STOP & COMMIT** `feat(ios): offline launch, offline browsing and reconnect`
+
+## Step 7: Docs
+
+- `docs/vision.md`: offline playback added to the priorities as done (iPhone only, manual pins).
+- `docs/plex-api/README.md`: timeline, scrobble (checked live), the original file download (token
+  header, 200/206 headers) and `/identity`. Findings: `Part.size` isn't the size served, a changed
+  `Part.key` means a changed file, and resumed background transfers end in 206.
+- `docs/design.md`: the `unavailable` token, the toggle size, `DownloadButton`,
+  `DownloadedMark`, the offline caption and faded rows, the offline heart toast,
+  `PlayShuffleButtons` fitting, and `SettingsSheet`.
+
+Device test (user, iPhone): pinned Favorites downloaded; cold launch in airplane mode opened
+Favorites and played; search returned only downloaded matches; turning airplane mode off went
+back to Plex search with playback still running.
+
+✅ **COMMIT** `docs: offline playback`

@@ -44,6 +44,7 @@ Reference mockups (canvas, row "B+"): https://claude.ai/artifact/4StKmWoshzp9Qf2
 | `heart.soft` | `#FF8FA3` @ 18% fill, `#FFC2CD` text | Favorites chip |
 | `heart.onLight` | `#D6336C` | Heart on light surfaces (toast) |
 | `toast.surface` | `text.primary` @ 94% | Toast background; content uses `ground` |
+| `unavailable` | row @ 40% | Offline, a track that isn't downloaded: the whole row fades and doesn't respond |
 
 Secondary and tertiary text are opacities, not separate greys, so they pick up the room's tint.
 
@@ -128,6 +129,7 @@ Rule: if items inside a group are N apart, groups are at least 2N apart.
 | Secondary icon button | 44–48 | — |
 | Capsule button height | 48 (56 for the screen CTA) | 48 tabs |
 | Chip height | 32 (36 tappable) | — |
+| Toggle (`SonidoToggleStyle`) | 52 × 32 capsule | — |
 | Mini player | 72 high, 56 art with 3 pt ring | — |
 | Now Playing art | 272 circle inside a 320 ring (4 pt) | 380 circle inside a 440 ring (5 pt) |
 | Row art | 48 | — |
@@ -210,6 +212,18 @@ restyled `List` rows: tap to jump, long-press drag to reorder, swipe to remove; 
 room) · `QueueMenuItems` (Play Next / Add to Queue in every long-press menu and the "…" menu of
 whole lists, confirmed by a toast) · tvOS: the Up Next row sits just below Now Playing's first
 screen (press down), `tvTrackMenu` for long-press. "Playing from …" names the queue's source.
+Offline (iOS only): `DownloadButton` is an icon capsule after Play / Shuffle (before "…") on
+Favorites, playlists and albums, never on artists or search. It shows `arrow.down`, then a thin
+`ProgressRing` that fills with bytes received (with `wifi.slash` inside while downloads wait for
+Wi-Fi), then `checkmark`. Tapping a pinned one asks "Remove Download?" with its size. It's white,
+never pink. `DownloadedMark` is a small tertiary `arrow.down.circle.fill` before a row's
+duration. While the server is away, an "Offline · 312 downloaded tracks" caption replaces
+Favorites' count line and sits above "Library", and tracks that aren't downloaded fade
+(`unavailable`). The heart toast then says "will sync to Plex". `PlayShuffleButtons` tightens its
+capsules, then drops their icons, rather than wrap a label onto two lines.
+`SettingsSheet` (account menu › Settings) is a glass sheet over the room with token-built cards,
+not a `Form`: Downloads ("Download over cellular" `SonidoToggleStyle` switch, storage used,
+Remove All Downloads) and Lyrics (the LRCLIB switch).
 
 ## Where it lives
 

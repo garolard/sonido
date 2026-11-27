@@ -36,7 +36,10 @@ Music only: library type `artist` (sectionType 8). Ignore movie/show/photo endpo
 | Artist's tracks | `GET /library/sections/{id}/all?type=10&artist.id={artistId}&sort=viewCount:desc` | ✅ `artist-tracks.json` |
 | Album's tracks | `GET /library/metadata/{albumId}/children` (album order) | ✅ `album-children.json` |
 | ~~Section search~~ | `GET /library/sections/{id}/search?type=10&query=…` returns nothing: don't use | ✅ |
-| Scrobble / progress | `/:/scrobble`, `/:/timeline` | ☐ |
+| Progress | `GET /:/timeline?ratingKey=&key=/library/metadata/{id}&state=playing\|paused\|stopped&time=&duration=` (ms). playing → stopped near the end increments `viewCount` by itself | ✅ |
+| Scrobble | `GET /:/scrobble?key={ratingKey}&identifier=com.plexapp.plugins.library` → 200, `viewCount` +1, `lastViewedAt` now. Only for plays made offline: online plays are counted by the timeline, so scrobbling them too would double-count. Tested live once, with the user's OK | ✅ |
+| Download original file | `GET <Part.key>` (`/library/parts/{id}/{updatedAt}/file.m4a`) with `X-Plex-Token` as a **header** (never in the URL a background session keeps): 200 with `Content-Length`; `Range` gives 206 with `Content-Range: bytes a-b/total`. No token: 401 | ✅ |
+| Reachability | `GET /identity` (5 s timeout) | ✅ |
 | Auth (PIN flow) | `POST https://plex.tv/api/v2/pins`, poll `GET /api/v2/pins/{id}` | ☐ |
 | Server discovery | `GET https://plex.tv/api/v2/resources?includeHttps=1` | ☐ |
 
@@ -61,3 +64,11 @@ Music only: library type `artist` (sectionType 8). Ignore movie/show/photo endpo
   leave enhanced LRC word tags embedded in the text.
 - When the track detail has no lyrics stream, Sonido falls back to LRCLIB (not a Plex API):
   see `docs/lrclib.md`.
+- `Part.size` is **not** the size Plex serves for music. Downloads come out smaller (dev server:
+  7,586,073 listed, 6,466,224 served, with a matching `Content-Length`), probably because it
+  leaves out embedded data. Check a download against the response's `Content-Length` (or the
+  `Content-Range` total), never against `Part.size`, and count storage from the file on disk.
+- `Part.key` changes when the file on the server changes (its `updatedAt` is in the path), so a
+  downloaded track whose key differs is downloaded again.
+- A background `URLSession` that resumes an interrupted transfer finishes with **206**. The
+  file is whole when its size matches the `Content-Range` total.

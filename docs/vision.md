@@ -17,7 +17,12 @@ the whole music library.
 2. Browse/search, Up Next, and lyrics are implemented on iPhone and Apple TV. Lyrics include
    word-by-word playback when Plex has enhanced LRC and appear automatically in Apple TV ambient mode.
    Tracks Plex has no lyrics for fall back to LRCLIB (line-synced or plain).
-   Offline playback and radio are next.
+3. **Offline playback (iPhone)** is implemented. The download button on Favorites, a playlist or an
+   album keeps that collection on the phone. A pin follows its collection, and there is no
+   automatic caching. With no server (airplane mode), the app opens with the downloads, and
+   hearts and plays made offline reach Plex when it's back. Settings has "Download over
+   cellular" (off by default), storage used and Remove All Downloads. Apple TV has no downloads.
+   Radio is next.
 
 ## v1 scope
 - In: favorites, browse/search, track radio, offline playback, synced and plain lyrics.
