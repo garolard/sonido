@@ -45,11 +45,12 @@ struct LibraryView: View {
             shelf("Recently added", seeAll: .allTracks) {
                 ForEach(Array(tracks.enumerated()), id: \.element.id) { index, track in
                     Button {
-                        engine.play(tracks, at: index)
+                        engine.play(tracks, at: index, from: "Recently added")
                     } label: {
                         Tile(title: track.title, subtitle: track.artist, artworkPath: track.artworkPath, size: Sizes.albumTile)
                     }
                     .buttonStyle(.plain)
+                    .contextMenu { QueueMenuItems(tracks: [track], name: track.title) }
                 }
             }
         }

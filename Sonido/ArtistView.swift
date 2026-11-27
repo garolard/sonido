@@ -19,12 +19,12 @@ struct ArtistView: View {
             LazyVStack(alignment: .leading, spacing: 0) {
                 header
                 if !tracks.tracks.isEmpty {
-                    PlayShuffleButtons(tracks: tracks.tracks)
+                    PlayShuffleButtons(tracks: tracks.tracks, source: artist.title)
                         .padding(.top, Spacing.lg)
                         .padding(.bottom, Spacing.md)
                     ForEach(Array(tracks.tracks.enumerated()), id: \.element.id) { index, track in
                         TrackRow(track: track, subtitle: track.album, accessory: .heart) {
-                            engine.play(tracks.tracks, at: index)
+                            engine.play(tracks.tracks, at: index, from: artist.title)
                         }
                     }
                 }

@@ -18,7 +18,7 @@ struct FavoritesView: View {
                         .padding(.top, Spacing.md)
                         .padding(.bottom, Spacing.lg)
                     ForEach(Array(favorites.tracks.enumerated()), id: \.element.id) { index, track in
-                        TrackRow(track: track) { engine.play(favorites.tracks, at: index) }
+                        TrackRow(track: track) { engine.play(favorites.tracks, at: index, from: "Favorites") }
                     }
                 }
             }
@@ -71,13 +71,13 @@ struct FavoritesView: View {
     private var playButtons: some View {
         HStack(spacing: Spacing.xs) {
             Button {
-                engine.play(favorites.tracks)
+                engine.play(favorites.tracks, from: "Favorites")
             } label: {
                 Label("Play", systemImage: "play.fill").frame(maxWidth: .infinity)
             }
             .buttonStyle(.sonidoPrimary)
             Button {
-                engine.play(favorites.tracks, shuffled: true)
+                engine.play(favorites.tracks, shuffled: true, from: "Favorites")
             } label: {
                 Label("Shuffle", systemImage: "shuffle").frame(maxWidth: .infinity)
             }

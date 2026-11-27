@@ -10,6 +10,7 @@ struct NowPlayingView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var toasts = ToastCenter()
     @State private var celebrating = false
+    @State private var showsUpNext = false
 
     var body: some View {
         if let track = engine.currentTrack {
@@ -23,6 +24,8 @@ struct NowPlayingView: View {
                     .padding(.top, Spacing.md)
                 TransportCapsule()
                     .padding(.top, Spacing.md)
+                UpNextCapsule { showsUpNext = true }
+                    .padding(.top, Spacing.md)
                 Spacer(minLength: Spacing.md)
             }
             .padding(.horizontal, Spacing.screen)
@@ -33,6 +36,7 @@ struct NowPlayingView: View {
             .toastHost(toasts)
             .environment(\.heartCelebration, HeartCelebration { celebrate() })
             .presentationDragIndicator(.hidden)
+            .sheet(isPresented: $showsUpNext) { UpNextSheet() }
         }
     }
 
@@ -42,7 +46,7 @@ struct NowPlayingView: View {
                 .buttonStyle(.sonidoIcon())
                 .accessibilityLabel("Close")
             Spacer()
-            Text("Playing from Favorites")
+            Text(engine.sourceTitle.map { "Playing from \($0)" } ?? "Now playing")
                 .sonidoText(.caption, .semibold)
                 .foregroundStyle(SonidoColor.textSecondary)
             Spacer()

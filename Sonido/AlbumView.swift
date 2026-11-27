@@ -19,12 +19,12 @@ struct AlbumView: View {
             LazyVStack(alignment: .leading, spacing: 0) {
                 header
                 if !tracks.tracks.isEmpty {
-                    PlayShuffleButtons(tracks: tracks.tracks)
+                    PlayShuffleButtons(tracks: tracks.tracks, source: album.title)
                         .padding(.top, Spacing.lg)
                         .padding(.bottom, Spacing.md)
                     ForEach(Array(tracks.tracks.enumerated()), id: \.element.id) { index, track in
                         AlbumTrackRow(number: index + 1, track: track) {
-                            engine.play(tracks.tracks, at: index)
+                            engine.play(tracks.tracks, at: index, from: album.title)
                         }
                     }
                 }
@@ -117,5 +117,8 @@ private struct AlbumTrackRow: View {
             }
         }
         .animation(.spring(duration: 0.4), value: isCurrent)
+        .contextMenu {
+            QueueMenuItems(tracks: [track], name: track.title)
+        }
     }
 }

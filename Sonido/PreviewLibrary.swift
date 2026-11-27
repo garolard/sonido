@@ -1,5 +1,6 @@
 #if DEBUG
 import Foundation
+import SonidoDesign
 import SonidoKit
 import SwiftUI
 
@@ -50,6 +51,28 @@ struct PreviewLibrary: LibraryService {
     }
 }
 
+/// Plays nothing; reports "playing" so previews look live.
+final class SilentPlayer: AudioPlayer {
+    weak var delegate: (any AudioPlayerDelegate)?
+    func load(current: URL, next: URL?, autoplay: Bool) {
+        if autoplay { delegate?.playerDidChange(isPlaying: true, isBuffering: false) }
+    }
+    func replaceNext(_ url: URL?) {}
+    func play() { delegate?.playerDidChange(isPlaying: true, isBuffering: false) }
+    func pause() { delegate?.playerDidChange(isPlaying: false, isBuffering: false) }
+    func seek(to seconds: TimeInterval) {}
+}
+
+extension PlaybackEngine {
+    /// An engine already playing a made-up playlist, with something added via Play Next.
+    @MainActor static func preview() -> PlaybackEngine {
+        let engine = PlaybackEngine(player: SilentPlayer()) { _ in URL(string: "https://example.invalid/track") }
+        engine.play((0..<9).map(PreviewLibrary.track), at: 1, from: "Coffee Table Jazz")
+        engine.playNext([PreviewLibrary.track(12)])
+        return engine
+    }
+}
+
 extension View {
     /// The stores a library screen reads, backed by `PreviewLibrary`.
     func previewLibraryEnvironment() -> some View {
@@ -68,6 +91,19 @@ extension View {
         Tab("Library", systemImage: "square.stack.fill", value: 1) { LibraryView() }
     }
     .previewLibraryEnvironment()
+}
+
+#Preview("Up Next sheet") {
+    UpNextSheet()
+        .background { AmbientBackground() }
+        .environment(PlaybackEngine.preview())  // inner wins over the helper's idle engine
+        .previewLibraryEnvironment()
+}
+
+#Preview("Now Playing") {
+    NowPlayingView()
+        .environment(PlaybackEngine.preview())  // inner wins over the helper's idle engine
+        .previewLibraryEnvironment()
 }
 
 #Preview("All artists") {

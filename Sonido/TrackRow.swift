@@ -67,6 +67,8 @@ struct TrackRow: View {
         }
         .animation(.spring(duration: 0.4), value: isCurrent)
         .contextMenu {
+            QueueMenuItems(tracks: [track], name: track.title)
+            Divider()
             let isFavorite = favorites.isFavorite(track)
             Button(
                 isFavorite ? "Remove from Favorites" : "Add to Favorites",

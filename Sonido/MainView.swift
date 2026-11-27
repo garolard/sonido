@@ -6,6 +6,8 @@ struct MainView: View {
     let session: LibrarySession
     @Environment(PlaybackEngine.self) private var engine
     @State private var showsNowPlaying = false
+    /// Confirms queue actions (Play Next, Add to Queue) from any tab.
+    @State private var toasts = ToastCenter()
     @Namespace private var transition
 
     var body: some View {
@@ -22,6 +24,8 @@ struct MainView: View {
                 SearchView()
             }
         }
+        .environment(toasts)
+        .toastHost(toasts)
         .tint(SonidoColor.heart)
         .tabBarMinimizeBehavior(.onScrollDown)
         .tabViewBottomAccessory(isEnabled: engine.currentTrack != nil) {

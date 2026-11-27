@@ -183,11 +183,11 @@ struct AllTracksView: View {
             title: "All tracks", store: store, countLabel: { $0.trackCount }, sortLabel: { $0.label }
         ) {
             if !store.items.isEmpty {
-                PlayShuffleButtons(tracks: store.items)
+                PlayShuffleButtons(tracks: store.items, source: "All tracks")
             }
         } row: { track in
             TrackRow(track: track) {
-                engine.play(store.items, at: store.position(of: track) ?? 0)
+                engine.play(store.items, at: store.position(of: track) ?? 0, from: "All tracks")
             }
         }
     }
