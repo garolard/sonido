@@ -45,10 +45,12 @@ public actor PlexClient {
     public func search(_ query: String, in section: MusicSection, limit: Int = 20) async throws(PlexError)
         -> SearchResults
     {
+        let terms = Self.searchTerms(query)
+        guard !terms.isEmpty else { return .empty }
         let url = try baseURL.plexURL(
             path: "/hubs/search",
             query: [
-                URLQueryItem(name: "query", value: query),
+                URLQueryItem(name: "query", value: terms),
                 URLQueryItem(name: "limit", value: String(limit)),
             ])
         let hubs = try await http.decode(PlexHubSearchResponse.self, from: http.request(.get, url, token: token)).hubs
@@ -69,6 +71,15 @@ public actor PlexClient {
             }
         }
         return results
+    }
+
+    /// Plex hands the query to a full-text search: an unbalanced `(`, `)` or `"` makes it fail
+    /// with HTTP 500 (checked live: "(Bangkok", "su\"ave"). It only matches words anyway, so
+    /// those characters become spaces.
+    static func searchTerms(_ query: String) -> String {
+        String(query.map { "()\"".contains($0) ? " " : $0 })
+            .split(separator: " ", omittingEmptySubsequences: true)
+            .joined(separator: " ")
     }
 
     /// Every track by `artist` in `section`, most played first (the library is track-centric,

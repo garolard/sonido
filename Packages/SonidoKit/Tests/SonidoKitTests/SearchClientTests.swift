@@ -47,6 +47,20 @@ struct SearchClientTests {
         #expect(request.url?.absoluteString.contains("+") == false)
     }
 
+    @Test(arguments: [("suave (live", "suave live"), ("\"night bus\"", "night bus"), ("Bang(kok)", "Bang kok")])
+    func searchStripsCharactersThatBreakPlexSearch(query: String, sent: String) async throws {
+        let transport = StubTransport([.ok(try Fixture.data("hubs-search"))])
+        _ = try await PlexClient.stubbed(transport).search(query, in: music)
+        #expect(transport.recorded.first?.queryValue("query") == sent)
+    }
+
+    @Test func searchOfOnlyStrippedCharactersSendsNothing() async throws {
+        let transport = StubTransport([])
+        let results = try await PlexClient.stubbed(transport).search("( \" )", in: music)
+        #expect(results.isEmpty)
+        #expect(transport.recorded.isEmpty)
+    }
+
     @Test func artistTracksAreMostPlayedFirstAndPaged() async throws {
         let transport = StubTransport([.ok(try Fixture.data("artist-tracks"))])
         let artist = Artist(id: "10651", title: "Luis Miguel", artworkPath: nil)

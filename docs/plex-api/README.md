@@ -42,5 +42,5 @@ Music only: library type `artist` (sectionType 8). Ignore movie/show/photo endpo
 - Audio: AAC and MP3 only (lossy). Direct play everywhere.
 - Coverage (list endpoint, 981 tracks): thumb 948, parentYear 936, Genre 164, Mood 0. Mood only appears on detail requests.
 - Artist radio (`Stations` on the artist, played via `POST /playQueues?type=audio&uri=server://{machineId}/com.plexapp.plugins.library{stationKey}`) returned only 1 track. Not useful.
-- Search matches words in titles only: searching an artist's name returns the artist but none of their tracks (open the artist). `+` in a query must be sent as `%2B`.
+- Search matches words in titles only: searching an artist's name returns the artist but none of their tracks (open the artist). `+` in a query must be sent as `%2B`. An unbalanced `(`, `)` or `"` in the query makes it fail with HTTP 500 (strip them; balanced parentheses and other symbols are fine).
 - Responses are paged with `X-Plex-Container-Start` / `X-Plex-Container-Size`. Use `Size=0` to get just `totalSize`.

@@ -35,6 +35,21 @@ struct LiveServerTests {
         #expect(!favorites.isEmpty)
         #expect(favorites.allSatisfy { $0.isFavorite && $0.streamPath != nil })
     }
+
+    @Test func searchesTheRealLibrary() async throws {
+        let discovery = ServerDiscovery(http: http)
+        let connection = try await discovery.connect(to: discovery.ownedServer(accountToken: token))
+        let client = PlexClient(baseURL: connection.baseURL, token: connection.accessToken, clientInfo: http.clientInfo)
+        let section = try #require(MusicSection.primary(in: try await client.musicSections()))
+        let favorite = try #require(try await client.favorites(in: section).first)
+        let word = try #require(favorite.title.split(separator: " ").map(String.init).max { $0.count < $1.count })
+        let results = try await client.search(word, in: section)
+        print("search \"\(word)\": \(results.tracks.count) tracks, \(results.artists.count) artists, \(results.albums.count) albums")
+        // Plex doesn't promise the favorite itself (its word matching can return only the album),
+        // but a word from a real title must find something, and every track must be playable.
+        #expect(!results.isEmpty)
+        #expect(results.tracks.allSatisfy { $0.streamPath != nil })
+    }
 }
 
 /// Streams real files from the dev server through the real AVQueuePlayer (muted).

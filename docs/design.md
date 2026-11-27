@@ -21,7 +21,7 @@ Reference mockups (canvas, row "B+"): https://claude.ai/artifact/4StKmWoshzp9Qf2
    `ground` content (Play, Pause, Play radio). Secondary actions are `fill.subtle` capsules.
 6. **Thumb zone.** Transport, the mini player, tabs and the screen's primary CTA live in the
    bottom third on iPhone.
-7. **Never an empty screen.** Search shows recents, moods and "haven't played in a while".
+7. **Never an empty screen.** Search shows your recent searches (saved when you pick a result).
    Empty favorites explain how to heart a track.
 8. **Celebrate the heart.** Hearting a track is the app's peak moment and gets the strongest
    feedback (see Motion).
@@ -132,6 +132,8 @@ Rule: if items inside a group are N apart, groups are at least 2N apart.
 | Now Playing art | 272 circle inside a 320 ring (4 pt) | 380 circle inside a 440 ring (5 pt) |
 | Row art | 48 | — |
 | Browse tile | 2-col grid on iOS | 180, focused 220 |
+| Search tiles | artist 104, album 140 | `Browse tile` |
+| Artist / album header art | 128 / 192 | 240 / 320 |
 | Tab bar | Floating, 64 × 44 capsules, icon only | Top capsule tabs, text |
 
 ## Elevation
@@ -167,7 +169,9 @@ the heart.
 
 `AmbientBackground` · `ArtworkView(shape: .round | .rounded)` · `ProgressRing` ·
 `MiniPlayer` · `TransportCapsule` · `PrimaryCapsuleButton` · `SecondaryCapsuleButton` ·
-`Chip` · `TrackRow` · `Toast` · `MoodTile` · `GlassSheet` · `TVFocusTile`
+`Chip` · `TrackRow(accessory: .duration | .heart)` · `Toast` · `MoodTile` · `GlassSheet` ·
+`TVFocusTile` (tracks, artists, albums). Screens: `SearchView`, `ArtistView`, `AlbumView` and
+their `TV…` counterparts.
 
 ## Where it lives
 
