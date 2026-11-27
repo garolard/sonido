@@ -2,7 +2,6 @@ import Accessibility
 import SonidoDesign
 import SonidoKit
 import SwiftUI
-import UIKit
 
 /// A timed lyric column. The platform screens supply the viewport, playback clock, and seek action.
 struct LyricsScroller: View {
@@ -12,111 +11,108 @@ struct LyricsScroller: View {
     let currentTime: () -> TimeInterval
     let seek: ((TimeInterval) -> Void)?
 
-    @State private var rowFrames: [Int: CGRect] = [:]
-    @State private var manualOffset: CGFloat?
-    @State private var dragOrigin: CGFloat?
+    @State private var isManuallyBrowsing = false
     @State private var browsedIndex: Int?
     @State private var resumeTask: Task<Void, Never>?
-    @State private var voiceOverEnabled = UIAccessibility.isVoiceOverRunning
     @AccessibilityFocusState(for: .voiceOver) private var voiceOverLine: Int?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        TimelineView(.animation(paused: !isPlaying)) { context in
-            let time = currentTime()
-            let activeIndex = lyrics.lineIndex(at: time)
-            GeometryReader { geometry in
-                let anchor = geometry.size.height * style.anchor
-                let activeID = activeIndex.map { lyrics.lines[$0].id } ?? lyrics.lines.first?.id
-                let followOffset = anchor - (activeID.flatMap { rowFrames[$0]?.minY } ?? 0)
-                let offset = manualOffset ?? followOffset
-                // Keep the accessibility tree stable while VoiceOver moves between lines.
-                let crossfades = reduceMotion && manualOffset == nil && !voiceOverEnabled
-                let fadeID = crossfades ? activeIndex : nil
-                let column = VStack(alignment: .leading, spacing: style.lineSpacing) {
-                    ForEach(lyrics.lines.indices, id: \.self) { index in
-                        let line = lyrics.lines[index]
-                        let distance = index - (activeIndex ?? 0)
-                        let isActive = index == activeIndex
-                        let frame = rowFrames[line.id] ?? .zero
-                        let isNearViewport =
-                            frame.maxY + offset >= -Spacing.huge
-                            && frame.minY + offset <= geometry.size.height + Spacing.huge
-
-                        interactiveRow(line, isActive: isActive) {
-                            LyricRow(
-                                line: line, style: style, distance: distance, time: isActive ? time : nil,
-                                breathTime: isActive && line.isGap && isPlaying ? context.date : nil,
-                                isManual: manualOffset != nil, isNearViewport: isNearViewport,
-                                reduceMotion: reduceMotion
-                            )
-                            .equatable()
-                            .frame(maxWidth: .infinity, minHeight: Sizes.tapTarget, alignment: .leading)
-                            .background {
-                                if index == browsedIndex {
-                                    RoundedRectangle(cornerRadius: Radius.artRow).fill(SonidoColor.fillSelected)
+        GeometryReader { geometry in
+            TimelineView(.animation(paused: !isPlaying)) { context in
+                let time = currentTime()
+                let activeIndex = lyrics.lineIndex(at: time)
+                let visibleDistance = Int(ceil(geometry.size.height / (Sizes.tapTarget + style.lineSpacing)))
+                ScrollViewReader { scroll in
+                    ScrollView {
+                        VStack(alignment: .leading, spacing: style.lineSpacing) {
+                            ForEach(lyrics.lines.indices, id: \.self) { index in
+                                let line = lyrics.lines[index]
+                                let distance = index - (activeIndex ?? 0)
+                                let isActive = index == activeIndex
+                                interactiveRow(line, isActive: isActive) {
+                                    LyricRow(
+                                        line: line, style: style, distance: distance, time: isActive ? time : nil,
+                                        breathTime: isActive && line.isGap && isPlaying ? context.date : nil,
+                                        isManual: isManuallyBrowsing, isNearViewport: abs(distance) <= visibleDistance,
+                                        reduceMotion: reduceMotion,
+                                        appearanceAnimation: appearanceAnimation(distance: distance)
+                                    )
+                                    .equatable()
+                                    .frame(maxWidth: .infinity, minHeight: Sizes.tapTarget, alignment: .leading)
+                                    .background {
+                                        if index == browsedIndex {
+                                            RoundedRectangle(cornerRadius: Radius.artRow).fill(SonidoColor.fillSelected)
+                                        }
+                                    }
                                 }
+                                .id(index)
                             }
                         }
-                        .animation(reduceMotion && voiceOverEnabled ? Motion.lyricsFade : nil, value: isActive)
-                        .offset(y: offset)
-                        .animation(followAnimation(distance: distance), value: activeIndex)
-                        .padding(0)  // Measure the layout position outside the visual offset.
-                        .onGeometryChange(for: CGRect.self) {
-                            $0.frame(in: .named("lyricRows"))
-                        } action: {
-                            rowFrames[line.id] = $0
+                        .padding(.top, geometry.size.height * style.anchor)
+                        .padding(.bottom, geometry.size.height * (1 - style.anchor))
+                    }
+                    .scrollIndicators(.hidden)
+                    .onScrollPhaseChange { oldPhase, newPhase in
+                        if newPhase == .interacting {
+                            resumeTask?.cancel()
+                            isManuallyBrowsing = true
+                        } else if newPhase == .idle, oldPhase == .interacting || oldPhase == .decelerating {
+                            resume(after: Motion.lyricsResume)
                         }
                     }
-                }
-                .fixedSize(horizontal: false, vertical: true)
-                .coordinateSpace(.named("lyricRows"))
-                .contentShape(.rect)
-                .id(fadeID)
-                .transition(.opacity)
-                .animation(crossfades ? Motion.lyricsFade : nil, value: fadeID)
-                manualScroll(
-                    column, followOffset: followOffset, anchor: anchor,
-                    activeIndex: activeIndex ?? 0, viewport: geometry.size
-                )
-                .accessibilityElement(children: .contain)
-                .accessibilityLabel("Lyrics")
-                .accessibilityScrollAction { edge in
-                    switch edge {
-                    case .top: browse(relativeTo: activeIndex ?? 0, step: -1, anchor: anchor)
-                    case .bottom: browse(relativeTo: activeIndex ?? 0, step: 1, anchor: anchor)
-                    default: break
+                    .onChange(of: activeIndex, initial: true) { previous, index in
+                        if !isManuallyBrowsing {
+                            scrollTo(index ?? 0, using: scroll, animated: previous != index)
+                        }
+                        if previous != index, voiceOverLine != nil, let index {
+                            var announcement = AttributedString(spokenText(for: lyrics.lines[index]))
+                            announcement.accessibilitySpeechAnnouncementPriority = .low
+                            AccessibilityNotification.Announcement(announcement).post()
+                        }
+                    }
+                    .onChange(of: isManuallyBrowsing) { _, isBrowsing in
+                        if !isBrowsing { scrollTo(activeIndex ?? 0, using: scroll) }
+                    }
+                    .accessibilityElement(children: .contain)
+                    .accessibilityLabel("Lyrics")
+                    .accessibilityScrollAction { edge in
+                        switch edge {
+                        case .top: browse(relativeTo: activeIndex ?? 0, step: -1, using: scroll)
+                        case .bottom: browse(relativeTo: activeIndex ?? 0, step: 1, using: scroll)
+                        default: break
+                        }
+                    }
+                    .overlay {
+                        remoteBrowsing(activeIndex: activeIndex ?? 0, scroll: scroll)
                     }
                 }
             }
-            .clipped()
-            .mask {
-                LinearGradient(
-                    stops: [
-                        .init(color: .clear, location: 0), .init(color: .white, location: 0.08),
-                        .init(color: .white, location: 0.88), .init(color: .clear, location: 1),
-                    ],
-                    startPoint: .top, endPoint: .bottom
-                )
-            }
-            .contentShape(.rect)
-            .onChange(of: activeIndex) { _, index in
-                guard voiceOverLine != nil, let index else { return }
-                var announcement = AttributedString(spokenText(for: lyrics.lines[index]))
-                announcement.accessibilitySpeechAnnouncementPriority = .low
-                AccessibilityNotification.Announcement(announcement).post()
-            }
         }
-        .onReceive(NotificationCenter.default.publisher(for: UIAccessibility.voiceOverStatusDidChangeNotification)) {
-            _ in
-            voiceOverEnabled = UIAccessibility.isVoiceOverRunning
+        .mask {
+            LinearGradient(
+                stops: [
+                    .init(color: .clear, location: 0), .init(color: .white, location: 0.08),
+                    .init(color: .white, location: 0.88), .init(color: .clear, location: 1),
+                ],
+                startPoint: .top, endPoint: .bottom
+            )
         }
         .onDisappear { resumeTask?.cancel() }
     }
 
-    private func followAnimation(distance: Int) -> Animation? {
-        guard !reduceMotion, manualOffset == nil else { return nil }
+    private func appearanceAnimation(distance: Int) -> Animation? {
+        if isManuallyBrowsing { return nil }
+        if reduceMotion { return Motion.lyricsFade }
         return Motion.lyricsSpring.delay(Double(min(abs(distance), 5)) * Motion.lyricsStagger)
+    }
+
+    private func scrollTo(_ index: Int, using scroll: ScrollViewProxy, animated: Bool = true) {
+        guard lyrics.lines.indices.contains(index) else { return }
+        let anchor = UnitPoint(x: 0, y: style.anchor)
+        withAnimation(animated && !reduceMotion ? Motion.lyricsSpring : nil) {
+            scroll.scrollTo(index, anchor: anchor)
+        }
     }
 
     private func play(from line: LyricLine) {
@@ -150,66 +146,35 @@ struct LyricsScroller: View {
         return ([line.text] + line.backing.map(\.text)).joined(separator: " ")
     }
 
-    @ViewBuilder private func manualScroll(
-        _ column: some View, followOffset: CGFloat, anchor: CGFloat, activeIndex: Int, viewport: CGSize
-    ) -> some View {
-        #if os(iOS)
-            let lastTop = lyrics.lines.last.flatMap { rowFrames[$0.id]?.minY } ?? 0
-            column.gesture(
-                DragGesture(minimumDistance: Spacing.xs)
-                    .onChanged { value in
-                        if dragOrigin == nil {
-                            resumeTask?.cancel()
-                            dragOrigin = manualOffset ?? followOffset
-                        }
-                        let position = (dragOrigin ?? followOffset) + value.translation.height
-                        manualOffset = min(max(position, anchor - lastTop), anchor)
-                    }
-                    .onEnded { value in
-                        let position = (dragOrigin ?? followOffset) + value.translation.height
-                        dragOrigin = nil
-                        if !reduceMotion {
-                            let momentum = (value.predictedEndTranslation.height - value.translation.height) * 0.4
-                            withAnimation(Motion.lyricsSpring) {
-                                manualOffset = min(max(position + momentum, anchor - lastTop), anchor)
-                            }
-                        }
-                        resume(after: Motion.lyricsResume)
-                    })
-        #elseif os(tvOS)
-            column
-                .overlay(alignment: .topLeading) {
-                    if seek != nil {
-                        Button {
-                            let index = browsedIndex ?? activeIndex
-                            if lyrics.lines.indices.contains(index) { play(from: lyrics.lines[index]) }
-                        } label: {
-                            Color.clear
-                                .frame(width: viewport.width, height: viewport.height)
-                                .contentShape(.rect)
-                        }
-                        .buttonStyle(TVTransparentButtonStyle())
-                        .focusEffectDisabled()
-                        .accessibilityHidden(true)
-                        .onMoveCommand { direction in
-                            switch direction {
-                            case .up: browse(relativeTo: activeIndex, step: -1, anchor: anchor)
-                            case .down: browse(relativeTo: activeIndex, step: 1, anchor: anchor)
-                            default: break
-                            }
-                        }
+    @ViewBuilder private func remoteBrowsing(activeIndex: Int, scroll: ScrollViewProxy) -> some View {
+        #if os(tvOS)
+            if seek != nil {
+                Button {
+                    let index = browsedIndex ?? activeIndex
+                    if lyrics.lines.indices.contains(index) { play(from: lyrics.lines[index]) }
+                } label: {
+                    Color.clear.contentShape(.rect)
+                }
+                .buttonStyle(TVTransparentButtonStyle())
+                .focusEffectDisabled()
+                .accessibilityHidden(true)
+                .onMoveCommand { direction in
+                    switch direction {
+                    case .up: browse(relativeTo: activeIndex, step: -1, using: scroll)
+                    case .down: browse(relativeTo: activeIndex, step: 1, using: scroll)
+                    default: break
                     }
                 }
+            }
         #endif
     }
 
-    private func browse(relativeTo activeIndex: Int, step: Int, anchor: CGFloat) {
+    private func browse(relativeTo activeIndex: Int, step: Int, using scroll: ScrollViewProxy) {
         let index = min(max((browsedIndex ?? activeIndex) + step, 0), lyrics.lines.count - 1)
-        guard lyrics.lines.indices.contains(index), let frame = rowFrames[lyrics.lines[index].id] else { return }
-        withAnimation(reduceMotion ? nil : Motion.lyricsSpring) {
-            browsedIndex = index
-            manualOffset = anchor - frame.minY
-        }
+        guard lyrics.lines.indices.contains(index) else { return }
+        isManuallyBrowsing = true
+        browsedIndex = index
+        scrollTo(index, using: scroll)
         resume(after: Motion.lyricsResume)
     }
 
@@ -218,12 +183,11 @@ struct LyricsScroller: View {
         resumeTask = Task {
             if delay > .zero { try? await Task.sleep(for: delay) }
             guard !Task.isCancelled else { return }
-            withAnimation(reduceMotion ? nil : Motion.lyricsSpring) {
-                manualOffset = nil
-                browsedIndex = nil
-            }
+            isManuallyBrowsing = false
+            browsedIndex = nil
         }
     }
+
 }
 
 /// Only the active row receives frame-by-frame timing, so inactive text is reused.
@@ -236,6 +200,7 @@ private struct LyricRow: View, Equatable {
     let isManual: Bool
     let isNearViewport: Bool
     let reduceMotion: Bool
+    let appearanceAnimation: Animation?
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.xs) {
@@ -249,9 +214,12 @@ private struct LyricRow: View, Equatable {
                 }
             }
         }
-        .opacity(opacity)
-        .blur(radius: isManual || !isNearViewport ? 0 : style.blurStep * CGFloat(min(abs(distance), 4)))
-        .scaleEffect(time != nil && !reduceMotion && !isManual ? 1.02 : 1, anchor: .leading)
+        .animation(appearanceAnimation) { row in
+            row
+                .opacity(opacity)
+                .blur(radius: isManual || !isNearViewport ? 0 : style.blurStep * CGFloat(min(abs(distance), 4)))
+                .scaleEffect(x: time != nil && !reduceMotion && !isManual ? 1.02 : 1, y: 1, anchor: .leading)
+        }
     }
 
     private var opacity: Double {

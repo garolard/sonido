@@ -159,7 +159,14 @@ public enum LRCParser {
         }
         let leading = prefix.trimmingCharacters(in: .whitespaces)
         if !leading.isEmpty, let first = words.first {
-            words[0] = LyricWord(start: first.start, text: leading + " " + first.text)
+            let separator = leading.hasSuffix("(") ? "" : " "
+            words[0] = LyricWord(start: first.start, text: leading + separator + first.text)
+        }
+        // An outer closing parenthesis after the end tag belongs to the last sung word.
+        if words.count > 1, words.first?.text.hasPrefix("(") == true, words.last?.text == ")" {
+            end = words.removeLast().start
+            let last = words.removeLast()
+            words.append(LyricWord(start: last.start, text: last.text + ")"))
         }
         return (words.map(\.text).joined(separator: " "), words, end)
     }

@@ -78,8 +78,8 @@ SonidoTV/     TVLyricsView · lyrics control · ambient mode shows lyrics
 
 **Lyrics view (both platforms):**
 - Lines laid out in a column whose vertical offset puts the current line at about a third of the
-  height; changing line animates the offset with `Motion.lyricsSpring` (Apple-like, ~0.6 s, light
-  damping), each line's own offset delayed by `distance × lyricsStagger` for the cascade.
+  height. The column moves together on `Motion.lyricsSpring` and nearby lines stagger their
+  appearance changes.
 - Opacity and blur by distance from the current line (current 1.0/0; ±1 0.38/0.6; ±2 0.3/1.2…);
   the current line scales up slightly.
 - Word fill: each word drawn twice (dim + bright masked to the fill progress), so the fill moves
@@ -87,7 +87,8 @@ SonidoTV/     TVLyricsView · lyrics control · ambient mode shows lyrics
 - Gap: three dots that fill over the gap and breathe.
 - Manual scroll (drag) shows every line sharp and pauses auto-follow; 3 s after the last touch it
   springs back to the current line. Tapping a line seeks to its start.
-- Reduce Motion: no stagger, no scale, a quick crossfade between lines instead of the spring.
+- Reduce Motion: update scroll position immediately and fade lyric emphasis. Keep line and dot
+  sizes steady.
 - VoiceOver: the lyrics are a list of lines; the current line is announced as it changes only
   while VoiceOver focus is on the lyrics.
 

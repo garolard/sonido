@@ -179,12 +179,15 @@ the heart.
   the viewport, and the type follows Dynamic Type.
 - **Timing.** The active line sits around the upper third. Sung words are white, the current
   word fills left to right, and upcoming words remain at 38% opacity. Line-synced lyrics
-  highlight the whole line. Backing vocals appear underneath. Instrumental gaps fill three
-  breathing dots. Plain lyrics scroll with an unsynced note.
-- **Motion and access.** The normal spring staggers nearby lines. Manual browsing sharpens the
-  text, and auto-follow resumes after three seconds. Reduce Motion replaces the spring with a
-  crossfade and removes the active line's scale and the dots' breathing. VoiceOver exposes each
-  line and announces the current line only while VoiceOver focus is on the lyrics.
+  highlight the whole line. Backing vocals keep their parentheses and use the smaller type,
+  underneath the lead when their timing overlaps. Instrumental gaps fill three breathing dots.
+  Plain lyrics scroll with an unsynced note.
+- **Motion and access.** The column moves on a shared spring, and nearby lines stagger their
+  emphasis changes. Manual browsing sharpens the
+  text, and auto-follow resumes after three seconds. With Reduce Motion, the scroll position
+  updates immediately, lyric emphasis fades, and the active line and dots stay at a steady size.
+  VoiceOver exposes each line and announces the current line only while VoiceOver focus is on
+  the lyrics.
 
 ## Components (names to use in code)
 

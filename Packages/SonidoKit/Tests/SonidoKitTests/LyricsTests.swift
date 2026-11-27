@@ -86,6 +86,22 @@ struct LyricsTests {
         #expect(main[2].isBacking)  // nothing to hang off: its own small line
     }
 
+    @Test func parenthesesCanWrapEnhancedTimeTags() throws {
+        let lyrics = LRCParser.parse("[00:01.00](<00:01.00>Bangkok <00:02.00>night<00:03.00>)")
+        let response = try #require(lyrics.lines.first)
+        #expect(response.isBacking)
+        #expect(response.text == "(Bangkok night)")
+        #expect(response.words.map(\.text) == ["(Bangkok", "night)"])
+        #expect(response.words.map(\.start) == [1, 2])
+        #expect(response.end == 3)
+    }
+
+    @Test func studentDiscountChorusResponsesAreMarkedAsBacking() throws {
+        let responses = try Self.studentDiscount().lines.filter(\.isBacking)
+        #expect(responses.filter { $0.text == "(Bangkok night)" }.count == 4)
+        #expect(responses.filter { $0.text == "(What's it for?)" }.count == 2)
+    }
+
     @Test func plainTextHasNoTimes() {
         let lyrics = LRCParser.parse("\nLine one\nLine two\n\nLine three\n")
         #expect(lyrics.kind == .plain)
