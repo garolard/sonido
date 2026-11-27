@@ -5,148 +5,218 @@ import SwiftUI
 
 struct NowPlayingView: View {
     @Environment(PlaybackEngine.self) private var engine
+    @Environment(FavoritesStore.self) private var favorites
+    @Environment(AmbientTint.self) private var tint: AmbientTint?
+    @Environment(\.dismiss) private var dismiss
+    @State private var toasts = ToastCenter()
+    @State private var celebrating = false
 
     var body: some View {
         if let track = engine.currentTrack {
-            VStack(spacing: 28) {
-                Spacer(minLength: 8)
-                ArtworkView(path: track.artworkPath, size: .medium, shape: .rounded(14))
-                    .shadow(color: .black.opacity(0.35), radius: 24, y: 12)
-                    .scaleEffect(engine.isPlaying ? 1 : 0.84)
-                    .animation(.spring(duration: 0.45, bounce: 0.3), value: engine.isPlaying)
-                    .padding(.horizontal, 8)
-
-                HStack(alignment: .center) {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(track.title).font(.title2.bold())
-                        Text(track.artist).font(.title3).foregroundStyle(.secondary)
-                    }
-                    .lineLimit(1)
-                    Spacer()
-                    HeartButton(track: track).font(.title2)
-                }
-
+            VStack(spacing: 0) {
+                topBar
+                Spacer(minLength: Spacing.md)
+                artwork(track)
+                Spacer(minLength: Spacing.lg)
+                titleRow(track)
                 Scrubber()
-                TransportControls()
-                Spacer(minLength: 0)
-                BottomControls()
+                    .padding(.top, Spacing.md)
+                TransportCapsule()
+                    .padding(.top, Spacing.md)
+                Spacer(minLength: Spacing.md)
             }
-            .padding(.horizontal, 28)
-            .padding(.bottom, 12)
+            .padding(.horizontal, Spacing.screen)
+            .padding(.bottom, Spacing.md)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background { ArtworkBackdrop(path: track.artworkPath) }
-            .environment(\.colorScheme, .dark)
-            .presentationDragIndicator(.visible)
+            .foregroundStyle(SonidoColor.textPrimary)
+            .background { AmbientBackground() }
+            .toastHost(toasts)
+            .environment(\.heartCelebration, HeartCelebration { celebrate() })
+            .presentationDragIndicator(.hidden)
+        }
+    }
+
+    private var topBar: some View {
+        HStack {
+            Button { dismiss() } label: { Image(systemName: "chevron.down") }
+                .buttonStyle(.sonidoIcon())
+                .accessibilityLabel("Close")
+            Spacer()
+            Text("Playing from Favorites")
+                .sonidoText(.caption, .semibold)
+                .foregroundStyle(SonidoColor.textSecondary)
+            Spacer()
+            RoutePicker()
+                .frame(width: Sizes.tapTarget, height: Sizes.tapTarget)
+                .background(Circle().fill(SonidoColor.fillSubtle))
+        }
+        .padding(.top, Spacing.md)
+    }
+
+    private func artwork(_ track: Track) -> some View {
+        let palette = tint?.palette ?? .fallback
+        let progress = engine.duration > 0 ? engine.elapsed / engine.duration : 0
+        return ZStack {
+            ProgressRing(progress: progress, tint: celebrating ? SonidoColor.heart : SonidoColor.textPrimary)
+                .sonidoShadow(.glowHeart, tint: celebrating ? SonidoColor.heart : .clear)
+                .animation(.linear(duration: 0.5), value: progress)
+            ArtworkView(path: track.artworkPath, size: .medium, shape: .round)
+                .frame(width: Sizes.nowPlayingArt, height: Sizes.nowPlayingArt)
+                .sonidoShadow(.art, tint: palette.shadowColor)
+            Circle()
+                .fill(palette.groundColor)
+                .frame(width: Sizes.spindle, height: Sizes.spindle)
+                .overlay(Circle().stroke(SonidoColor.textPrimary.opacity(0.25), lineWidth: 6))
+                .accessibilityHidden(true)
+        }
+        .frame(width: Sizes.nowPlayingRing, height: Sizes.nowPlayingRing)
+        .scaleEffect(engine.isPlaying ? 1 : 0.92)
+        .animation(.spring(duration: 0.45, bounce: 0.3), value: engine.isPlaying)
+        .animation(.easeInOut(duration: 0.4), value: celebrating)
+    }
+
+    private func titleRow(_ track: Track) -> some View {
+        HStack(alignment: .center, spacing: Spacing.md) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                Text(track.title)
+                    .sonidoText(.display)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.7)
+                Text(track.artist)
+                    .sonidoText(.title)
+                    .foregroundStyle(SonidoColor.textSecondary)
+                    .lineLimit(1)
+            }
+            Spacer(minLength: 0)
+            HeartButton(isFavorite: favorites.isFavorite(track), style: .filled, size: Sizes.transport) {
+                toggleFavorite(track)
+            }
+        }
+    }
+
+    private func toggleFavorite(_ track: Track) {
+        let becomesFavorite = !favorites.isFavorite(track)
+        Task {
+            await favorites.toggleFavorite(track)
+            guard becomesFavorite, favorites.isFavorite(track) else { return }
+            toasts.show(
+                ToastMessage(
+                    "Favorite #\(favorites.favoriteCount)", detail: "synced to Plex", systemImage: "heart.fill",
+                    actionTitle: "Undo"
+                ) {
+                    Task { await favorites.toggleFavorite(track) }
+                })
+        }
+    }
+
+    private func celebrate() {
+        celebrating = true
+        Task {
+            try? await Task.sleep(for: Motion.celebration)
+            celebrating = false
         }
     }
 }
 
-/// Blurred, saturated artwork filling the screen behind Now Playing.
-private struct ArtworkBackdrop: View {
-    let path: String?
-
-    var body: some View {
-        ArtworkView(path: path, size: .small, shape: .rounded(0))
-            .scaleEffect(2.2)
-            .blur(radius: 50)
-            .saturation(1.5)
-            .overlay(Color.black.opacity(0.4))
-            .ignoresSafeArea()
-            .animation(.easeInOut(duration: 0.6), value: path)
-    }
-}
-
+/// Thin linear scrubber under the title. The ring is display only.
 private struct Scrubber: View {
     @Environment(PlaybackEngine.self) private var engine
     @State private var dragValue: Double?
 
     var body: some View {
         let duration = max(engine.duration, 1)
-        let position = dragValue ?? engine.elapsed
-        VStack(spacing: 6) {
-            Slider(
-                value: Binding(get: { position }, set: { dragValue = $0 }),
-                in: 0...duration
-            ) { editing in
-                if !editing, let dragValue {
-                    engine.seek(to: dragValue)
-                    self.dragValue = nil
+        let position = dragValue ?? min(engine.elapsed, duration)
+        let thumb: CGFloat = dragValue == nil ? 10 : 20
+        VStack(spacing: Spacing.xxs) {
+            GeometryReader { geometry in
+                let width = geometry.size.width
+                ZStack(alignment: .leading) {
+                    Capsule().fill(SonidoColor.fillSelected).frame(height: 4)
+                    Capsule().fill(SonidoColor.textPrimary).frame(width: width * position / duration, height: 4)
+                    Circle()
+                        .fill(SonidoColor.textPrimary)
+                        .frame(width: thumb, height: thumb)
+                        .offset(x: width * position / duration - thumb / 2)
                 }
+                .frame(maxHeight: .infinity)
+                .contentShape(.rect)
+                .gesture(
+                    DragGesture(minimumDistance: 0)
+                        .onChanged { value in
+                            dragValue = min(max(value.location.x / width, 0), 1) * duration
+                        }
+                        .onEnded { _ in
+                            if let dragValue { engine.seek(to: dragValue) }
+                            dragValue = nil
+                        }
+                )
             }
-            .tint(.white)
+            .frame(height: Sizes.tapTarget)
+            .animation(.spring(duration: 0.2), value: dragValue == nil)
             HStack {
                 Text(position.playbackTime)
                 Spacer()
                 Text("-" + (duration - position).playbackTime)
             }
-            .font(.caption.monospacedDigit())
-            .foregroundStyle(.secondary)
+            .font(.sonido(.caption).monospacedDigit())
+            .foregroundStyle(SonidoColor.textTertiary)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Position")
+        .accessibilityValue("\(position.playbackTime) of \(duration.playbackTime)")
+        .accessibilityAdjustableAction { direction in
+            switch direction {
+            case .increment: engine.seek(to: min(position + 10, duration))
+            case .decrement: engine.seek(to: max(position - 10, 0))
+            @unknown default: break
+            }
         }
     }
 }
 
-private struct TransportControls: View {
+/// shuffle · previous · play/pause · next · repeat, in a glass capsule.
+private struct TransportCapsule: View {
     @Environment(PlaybackEngine.self) private var engine
 
     var body: some View {
-        HStack {
-            Spacer()
-            Button { engine.previous() } label: {
-                Image(systemName: "backward.fill").font(.system(size: 34))
-            }
-            .accessibilityLabel("Previous")
-            Spacer()
+        HStack(spacing: 0) {
+            Button { engine.toggleShuffle() } label: { Image(systemName: "shuffle") }
+                .buttonStyle(.sonidoIcon(fill: engine.isShuffled ? .subtle : .none, isActive: engine.isShuffled))
+                .accessibilityLabel(engine.isShuffled ? "Shuffle on" : "Shuffle off")
+            Spacer(minLength: 0)
+            Button { engine.previous() } label: { Image(systemName: "backward.fill") }
+                .buttonStyle(.sonidoIcon(size: Sizes.transport, fill: .none))
+                .accessibilityLabel("Previous")
+            Spacer(minLength: 0)
             Button { engine.togglePlayPause() } label: {
                 ZStack {
                     Image(systemName: engine.isPlaying ? "pause.fill" : "play.fill")
-                        .font(.system(size: 54))
                         .contentTransition(.symbolEffect(.replace))
                         .opacity(engine.isBuffering ? 0.25 : 1)
-                    if engine.isBuffering { ProgressView().controlSize(.large) }
+                    if engine.isBuffering { ProgressView() }
                 }
-                .frame(width: 80, height: 80)
             }
+            .buttonStyle(.sonidoIcon(size: Sizes.play, fill: .prominent))
             .accessibilityLabel(engine.isPlaying ? "Pause" : "Play")
-            Spacer()
-            Button { engine.next() } label: {
-                Image(systemName: "forward.fill").font(.system(size: 34))
-            }
-            .accessibilityLabel("Next")
-            Spacer()
-        }
-        .buttonStyle(.plain)
-        .sensoryFeedback(.impact(weight: .light), trigger: engine.currentTrack?.id)
-    }
-}
-
-private struct BottomControls: View {
-    @Environment(PlaybackEngine.self) private var engine
-
-    var body: some View {
-        HStack {
-            Button { engine.toggleShuffle() } label: {
-                Image(systemName: "shuffle")
-                    .foregroundStyle(engine.isShuffled ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
-            }
-            .accessibilityLabel(engine.isShuffled ? "Shuffle on" : "Shuffle off")
-            Spacer()
-            RoutePicker().frame(width: 44, height: 44)
-            Spacer()
+            Spacer(minLength: 0)
+            Button { engine.next() } label: { Image(systemName: "forward.fill") }
+                .buttonStyle(.sonidoIcon(size: Sizes.transport, fill: .none))
+                .accessibilityLabel("Next")
+            Spacer(minLength: 0)
             Button { engine.cycleRepeat() } label: {
                 Image(systemName: engine.repeatMode == .one ? "repeat.1" : "repeat")
-                    .foregroundStyle(engine.repeatMode == .off ? AnyShapeStyle(.secondary) : AnyShapeStyle(.tint))
                     .contentTransition(.symbolEffect(.replace))
             }
+            .buttonStyle(.sonidoIcon(fill: engine.repeatMode == .off ? .none : .subtle, isActive: engine.repeatMode != .off))
             .accessibilityLabel(repeatLabel)
         }
-        .buttonStyle(.plain)
-        .font(.title3)
-        .frame(height: 44)
+        .padding(.horizontal, Spacing.sm)
+        .padding(.vertical, Spacing.xs)
+        .glassCapsule()
+        .sensoryFeedback(.impact(weight: .light), trigger: engine.currentTrack?.id)
     }
-}
 
-extension BottomControls {
-    fileprivate var repeatLabel: String {
+    private var repeatLabel: String {
         switch engine.repeatMode {
         case .off: "Repeat off"
         case .all: "Repeat all"
@@ -159,8 +229,8 @@ extension BottomControls {
 private struct RoutePicker: UIViewRepresentable {
     func makeUIView(context: Context) -> AVRoutePickerView {
         let view = AVRoutePickerView()
-        view.tintColor = .secondaryLabel
-        view.activeTintColor = .tintColor
+        view.tintColor = UIColor(SonidoColor.textSecondary)
+        view.activeTintColor = UIColor(SonidoColor.textPrimary)
         view.prioritizesVideoDevices = false
         return view
     }

@@ -1,8 +1,9 @@
 import CoreText
 import Foundation
 
-/// PostScript names of the bundled fonts. Both files are variable fonts; these are their
-/// named instances, which CoreText resolves by name once the file is registered.
+/// PostScript names of the bundled fonts. Syne is a variable font (its ExtraBold named
+/// instance resolves by name on every platform); Inter ships as static Regular and SemiBold
+/// files because iOS doesn't resolve the variable font's SemiBold instance by name.
 enum FontName {
     static let display = "Syne-ExtraBold"
     static let regular = "Inter-Regular"
@@ -17,17 +18,19 @@ public enum FontRegistry {
         _ = registered
     }
 
-    /// Whether both font files were found in the bundle.
+    /// Whether every font file was found in the bundle.
     static var isRegistered: Bool { registered }
 
     private static let registered: Bool = {
-        let urls = ["Syne", "Inter"].compactMap { name in
+        let urls = files.compactMap { name in
             Bundle.module.url(forResource: name, withExtension: "ttf")
                 ?? Bundle.module.url(forResource: name, withExtension: "ttf", subdirectory: "Fonts")
         }
         for url in urls {
             CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
         }
-        return urls.count == 2
+        return urls.count == files.count
     }()
+
+    private static let files = ["Syne", "Inter-Regular", "Inter-SemiBold"]
 }

@@ -43,6 +43,9 @@ public final class FavoritesStore {
         favoriteIDs.contains(track.id)
     }
 
+    /// How many tracks are hearted right now, including hearts made since the last refresh.
+    public var favoriteCount: Int { favoriteIDs.count }
+
     /// Flips the heart immediately, then tells Plex; rolls back if Plex says no.
     public func toggleFavorite(_ track: Track) async {
         let newValue = !isFavorite(track)

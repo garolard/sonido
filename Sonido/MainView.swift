@@ -1,3 +1,4 @@
+import SonidoDesign
 import SonidoKit
 import SwiftUI
 
@@ -15,6 +16,7 @@ struct MainView: View {
                 }
             }
         }
+        .tint(SonidoColor.heart)
         .tabBarMinimizeBehavior(.onScrollDown)
         .tabViewBottomAccessory(isEnabled: engine.currentTrack != nil) {
             MiniPlayer { showsNowPlaying = true }
@@ -23,6 +25,9 @@ struct MainView: View {
         .sheet(isPresented: $showsNowPlaying) {
             NowPlayingView()
                 .navigationTransition(.zoom(sourceID: "nowPlaying", in: transition))
+        }
+        .onChange(of: engine.currentTrack?.artworkPath, initial: true) { _, path in
+            session.ambient.follow(path: path)
         }
     }
 }

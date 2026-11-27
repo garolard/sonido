@@ -14,6 +14,7 @@ struct SonidoApp: App {
         WindowGroup {
             RootView()
                 .environment(model)
+                .preferredColorScheme(.dark)
                 .task { await model.start() }
         }
     }

@@ -6,9 +6,10 @@ existing files that aren't full replacements are described inline. Stop at every
 **STOP & COMMIT**.
 
 Notes found while generating (they differ slightly from the plan):
-- Variable fonts work. The named instances resolve by PostScript name (`Syne-ExtraBold` → wght
-  800, `Inter-SemiBold` → wght 600, checked with CoreText on macOS), so we bundle the two
-  variable TTFs and reference instances by name. No static files needed.
+- Fonts: Syne ships as the variable TTF (its `Syne-ExtraBold` named instance resolves by name
+  everywhere). Inter ships as **static** `Inter-Regular.ttf` + `Inter-SemiBold.ttf` from the
+  rsms/inter v4.1 release: on iOS the variable Inter's SemiBold instance doesn't resolve by name
+  (found in step 5 by running the font tests on the iOS simulator; macOS resolved it).
 - k-means is seeded by lightness quantiles rather than k-means++ with a seed: it's
   deterministic with no RNG.
 - `FavoritesStore` gains `favoriteCount` (step 5) for the "Favorite #N" toast, because `tracks`
@@ -23,8 +24,9 @@ Notes found while generating (they differ slightly from the plan):
 
 - [x] Replace `Packages/SonidoKit/Package.swift` (below).
 - [x] Copy the fonts and licences (downloaded from google/fonts `main`) into
-      `Packages/SonidoKit/Sources/SonidoDesign/Fonts/`: `Syne.ttf` (from `ofl/syne/Syne[wght].ttf`),
-      `Inter.ttf` (from `ofl/inter/Inter[opsz,wght].ttf`), `Syne-OFL.txt`, `Inter-OFL.txt`.
+      `Packages/SonidoKit/Sources/SonidoDesign/Fonts/`: `Syne.ttf` (from google/fonts
+      `ofl/syne/Syne[wght].ttf`), `Inter-Regular.ttf` + `Inter-SemiBold.ttf` (rsms/inter v4.1
+      release, `extras/ttf/`), `Syne-OFL.txt`, `Inter-OFL.txt`.
 - [x] Add `FontRegistry.swift` and `FontRegistryTests.swift` (below).
 - [x] `Sonido.xcodeproj/project.xcproj`: in **both** targets' `package-product-members`, add
       `{ "product-name": "SonidoDesign", "build-phase": { "build-phase": "frameworks" } }` after the
@@ -80,8 +82,9 @@ let package = Package(
 import CoreText
 import Foundation
 
-/// PostScript names of the bundled fonts. Both files are variable fonts; these are their
-/// named instances, which CoreText resolves by name once the file is registered.
+/// PostScript names of the bundled fonts. Syne is a variable font (its ExtraBold named
+/// instance resolves by name on every platform); Inter ships as static Regular and SemiBold
+/// files because iOS doesn't resolve the variable font's SemiBold instance by name.
 enum FontName {
     static let display = "Syne-ExtraBold"
     static let regular = "Inter-Regular"
@@ -96,19 +99,21 @@ public enum FontRegistry {
         _ = registered
     }
 
-    /// Whether both font files were found in the bundle.
+    /// Whether every font file was found in the bundle.
     static var isRegistered: Bool { registered }
 
     private static let registered: Bool = {
-        let urls = ["Syne", "Inter"].compactMap { name in
+        let urls = files.compactMap { name in
             Bundle.module.url(forResource: name, withExtension: "ttf")
                 ?? Bundle.module.url(forResource: name, withExtension: "ttf", subdirectory: "Fonts")
         }
         for url in urls {
             CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
         }
-        return urls.count == 2
+        return urls.count == files.count
     }()
+
+    private static let files = ["Syne", "Inter-Regular", "Inter-SemiBold"]
 }
 ```
 
@@ -123,7 +128,7 @@ import Testing
 struct FontRegistryTests {
     init() { FontRegistry.registerBundledFonts() }
 
-    @Test func bothFontFilesAreInTheBundle() {
+    @Test func everyFontFileIsInTheBundle() {
         #expect(FontRegistry.isRegistered)
     }
 
@@ -134,19 +139,24 @@ struct FontRegistryTests {
     ])
     func namedInstanceResolves(name: String, family: String, weight: Double) {
         let font = CTFontCreateWithName(name as CFString, 17, nil)
+        // The exact PostScript name proves CoreText didn't fall back to another font.
+        #expect(CTFontCopyPostScriptName(font) as String == name)
         #expect(CTFontCopyFamilyName(font) as String == family)
-        #expect(Self.weightAxis(of: font) == weight)
+        #expect(Self.weight(of: font) == weight)
     }
 
-    /// The `wght` variation value; instances at the default weight (400) don't report it.
-    static func weightAxis(of font: CTFont) -> Double {
+    /// Weight from the variable `wght` axis (Syne) or the OS/2 table's weight class (static Inter).
+    static func weight(of font: CTFont) -> Double {
         let wght = 0x7767_6874  // 'wght'
-        guard let variation = CTFontCopyVariation(font) as? [AnyHashable: Any] else { return 400 }
-        for (key, value) in variation {
-            let tag = (key.base as? NSNumber)?.intValue ?? (key.base as? Int)
-            if tag == wght { return (value as? NSNumber)?.doubleValue ?? 400 }
+        if let variation = CTFontCopyVariation(font) as? [AnyHashable: Any] {
+            for (key, value) in variation {
+                let tag = (key.base as? NSNumber)?.intValue ?? (key.base as? Int)
+                if tag == wght, let number = value as? NSNumber { return number.doubleValue }
+            }
         }
-        return 400
+        guard let os2 = CTFontCopyTable(font, CTFontTableTag(kCTFontTableOS2), []) as Data?, os2.count >= 6
+        else { return 400 }
+        return Double(UInt16(os2[4]) << 8 | UInt16(os2[5]))  // usWeightClass
     }
 }
 ```
@@ -1842,12 +1852,12 @@ struct AmbientTintTests {
 
 ## Step 5: iOS restyle
 
-- [ ] `FavoritesStore`: add `favoriteCount` (below) and a test in `FavoritesStoreTests`:
+- [x] `FavoritesStore`: add `favoriteCount` (below) and a test in `FavoritesStoreTests`:
       hearting a non-favorite track increases `favoriteCount` by one; a failed toggle restores it.
-- [ ] `Shared/LibrarySession.swift`: add the palette store and ambient tint (below).
-- [ ] Replace the iOS files below.
-- [ ] `scripts/test.sh` and `scripts/build.sh ios` pass.
-- [ ] Simulator screenshots of Favorites, mini player and Now Playing (and the heart toast),
+- [x] `Shared/LibrarySession.swift`: add the palette store and ambient tint (below).
+- [x] Replace the iOS files below.
+- [x] `scripts/test.sh` and `scripts/build.sh ios` pass.
+- [x] Simulator screenshots of Favorites, mini player and Now Playing (and the heart toast),
       compared against B2-Home, B-NowPlaying and B2-Hearted.
 
 **`FavoritesStore.swift`**: after `isFavorite(_:)` add

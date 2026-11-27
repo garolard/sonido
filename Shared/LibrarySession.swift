@@ -1,4 +1,5 @@
 import Foundation
+import SonidoDesign
 import SonidoKit
 
 /// Everything that exists while signed in to a server. Built once per connection.
@@ -9,6 +10,9 @@ final class LibrarySession {
     let favorites: FavoritesStore
     let engine: PlaybackEngine
     let artwork: ArtworkLoader
+    let palettes: PaletteStore
+    /// The room, following the playing track.
+    let ambient: AmbientTint
     private let reporter: PlaybackReporter
     private let mediaControls: SystemMediaControls
     private let nowPlayingArtwork: NowPlayingArtworkBridge
@@ -20,6 +24,8 @@ final class LibrarySession {
         favorites = FavoritesStore(library: client)
         engine = PlaybackEngine(player: AVQueueAudioPlayer()) { client.streamURL(for: $0) }
         artwork = ArtworkLoader { client.artworkURL(path: $0, size: $1) }
+        palettes = PaletteStore(artwork: artwork)
+        ambient = AmbientTint(store: palettes)
         reporter = PlaybackReporter(sink: client)
         reporter.attach(to: engine)
         mediaControls = SystemMediaControls(engine: engine)

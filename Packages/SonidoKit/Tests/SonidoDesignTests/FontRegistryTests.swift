@@ -7,7 +7,7 @@ import Testing
 struct FontRegistryTests {
     init() { FontRegistry.registerBundledFonts() }
 
-    @Test func bothFontFilesAreInTheBundle() {
+    @Test func everyFontFileIsInTheBundle() {
         #expect(FontRegistry.isRegistered)
     }
 
@@ -18,18 +18,23 @@ struct FontRegistryTests {
     ])
     func namedInstanceResolves(name: String, family: String, weight: Double) {
         let font = CTFontCreateWithName(name as CFString, 17, nil)
+        // The exact PostScript name proves CoreText didn't fall back to another font.
+        #expect(CTFontCopyPostScriptName(font) as String == name)
         #expect(CTFontCopyFamilyName(font) as String == family)
-        #expect(Self.weightAxis(of: font) == weight)
+        #expect(Self.weight(of: font) == weight)
     }
 
-    /// The `wght` variation value; instances at the default weight (400) don't report it.
-    static func weightAxis(of font: CTFont) -> Double {
+    /// Weight from the variable `wght` axis (Syne) or the OS/2 table's weight class (static Inter).
+    static func weight(of font: CTFont) -> Double {
         let wght = 0x7767_6874  // 'wght'
-        guard let variation = CTFontCopyVariation(font) as? [AnyHashable: Any] else { return 400 }
-        for (key, value) in variation {
-            let tag = (key.base as? NSNumber)?.intValue ?? (key.base as? Int)
-            if tag == wght { return (value as? NSNumber)?.doubleValue ?? 400 }
+        if let variation = CTFontCopyVariation(font) as? [AnyHashable: Any] {
+            for (key, value) in variation {
+                let tag = (key.base as? NSNumber)?.intValue ?? (key.base as? Int)
+                if tag == wght, let number = value as? NSNumber { return number.doubleValue }
+            }
         }
-        return 400
+        guard let os2 = CTFontCopyTable(font, CTFontTableTag(kCTFontTableOS2), []) as Data?, os2.count >= 6
+        else { return 400 }
+        return Double(UInt16(os2[4]) << 8 | UInt16(os2[5]))  // usWeightClass
     }
 }

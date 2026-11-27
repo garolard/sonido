@@ -2,7 +2,7 @@ import SonidoDesign
 import SonidoKit
 import SwiftUI
 
-/// Apple Music-style player in the tab bar accessory. Tap to open Now Playing.
+/// Player in the tab bar accessory: round artwork inside a progress ring. Tap to open Now Playing.
 struct MiniPlayer: View {
     let open: () -> Void
     @Environment(PlaybackEngine.self) private var engine
@@ -10,13 +10,19 @@ struct MiniPlayer: View {
 
     var body: some View {
         if let track = engine.currentTrack {
-            HStack(spacing: 10) {
-                ArtworkView(path: track.artworkPath, size: .small, shape: .rounded(4))
-                    .frame(width: 32, height: 32)
+            HStack(spacing: Spacing.sm) {
+                ZStack {
+                    ProgressRing(progress: engine.duration > 0 ? engine.elapsed / engine.duration : 0, lineWidth: 2)
+                    ArtworkView(path: track.artworkPath, size: .small, shape: .round)
+                        .padding(Spacing.xxs)
+                }
+                .frame(width: Sizes.miniRing, height: Sizes.miniRing)
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(track.title).font(.subheadline.weight(.medium))
+                    Text(track.title).sonidoText(.body, .semibold)
                     if placement != .inline {
-                        Text(track.artist).font(.caption).foregroundStyle(.secondary)
+                        Text(track.artist)
+                            .sonidoText(.caption)
+                            .foregroundStyle(SonidoColor.textTertiary)
                     }
                 }
                 .lineLimit(1)
@@ -26,21 +32,21 @@ struct MiniPlayer: View {
                 } label: {
                     Image(systemName: engine.isPlaying ? "pause.fill" : "play.fill")
                         .contentTransition(.symbolEffect(.replace))
-                        .frame(width: 36, height: 36)
                 }
+                .buttonStyle(.sonidoIcon(fill: .none))
                 .accessibilityLabel(engine.isPlaying ? "Pause" : "Play")
                 if placement != .inline {
                     Button {
                         engine.next()
                     } label: {
-                        Image(systemName: "forward.fill").frame(width: 36, height: 36)
+                        Image(systemName: "forward.fill")
                     }
+                    .buttonStyle(.sonidoIcon(fill: .none))
                     .accessibilityLabel("Next")
                 }
             }
-            .buttonStyle(.plain)
-            .font(.title3)
-            .padding(.horizontal, 12)
+            .foregroundStyle(SonidoColor.textPrimary)
+            .padding(.horizontal, Spacing.sm)
             .contentShape(.rect)
             .onTapGesture(perform: open)
         }

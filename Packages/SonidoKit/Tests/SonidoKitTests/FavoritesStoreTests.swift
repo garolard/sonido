@@ -44,6 +44,20 @@ struct FavoritesStoreTests {
         #expect(!store.isEmpty)
     }
 
+    @Test func favoriteCountFollowsToggles() async throws {
+        let tracks = try StubLibrary.realFavorites()
+        let library = StubLibrary(favorites: .success(Array(tracks.dropFirst())))
+        let store = FavoritesStore(library: library)
+        await store.refresh()
+        let before = store.favoriteCount
+        await store.toggleFavorite(tracks[0])
+        #expect(store.favoriteCount == before + 1)
+
+        await library.failToggles(with: .unreachable)
+        await store.toggleFavorite(tracks[1])
+        #expect(store.favoriteCount == before + 1)  // rolled back
+    }
+
     @Test func emptyLibrary() async {
         let store = FavoritesStore(library: StubLibrary(favorites: .success([])))
         await store.refresh()

@@ -1,3 +1,4 @@
+import SonidoDesign
 import SonidoKit
 import SwiftUI
 import UIKit
@@ -7,36 +8,38 @@ struct SignInView: View {
     @State private var copied = false
 
     var body: some View {
-        VStack(spacing: 32) {
+        VStack(spacing: Spacing.xl) {
             Spacer()
-            VStack(spacing: 12) {
+            VStack(spacing: Spacing.sm) {
                 Image(systemName: "waveform")
-                    .font(.system(size: 56, weight: .semibold))
-                    .foregroundStyle(.tint)
-                Text("Sonido")
-                    .font(.largeTitle.bold())
+                    .font(.sonido(.display))
+                    .imageScale(.large)
+                Text("Sonido").sonidoText(.display)
                 Text("Your Plex music, simply.")
-                    .foregroundStyle(.secondary)
+                    .sonidoText(.title)
+                    .foregroundStyle(SonidoColor.textSecondary)
             }
 
             if case .awaitingCode(let pin) = model.phase {
                 codePanel(pin)
             } else {
-                VStack(spacing: 12) {
+                VStack(spacing: Spacing.sm) {
                     if let error = model.signInError {
-                        Text(error.message)
-                            .font(.callout)
-                            .foregroundStyle(.red)
+                        Label(error.message, systemImage: "exclamationmark.triangle")
+                            .sonidoText(.body)
+                            .foregroundStyle(SonidoColor.textSecondary)
                             .multilineTextAlignment(.center)
                     }
                     Button("Sign in with Plex") { model.beginSignIn() }
-                        .buttonStyle(.borderedProminent)
-                        .controlSize(.large)
+                        .buttonStyle(.sonidoPrimary(height: Sizes.capsuleLarge))
                 }
             }
             Spacer()
         }
-        .padding(32)
+        .padding(Spacing.xl)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .foregroundStyle(SonidoColor.textPrimary)
+        .background { AmbientBackground(palette: .fallback) }
         .animation(.default, value: isAwaitingCode)
     }
 
@@ -45,35 +48,37 @@ struct SignInView: View {
     }
 
     private func codePanel(_ pin: PlexPIN) -> some View {
-        VStack(spacing: 20) {
+        VStack(spacing: Spacing.lg) {
             Text("Go to **plex.tv/link** and enter this code")
+                .sonidoText(.body)
+                .foregroundStyle(SonidoColor.textSecondary)
                 .multilineTextAlignment(.center)
             Text(pin.code)
-                .font(.system(size: 56, weight: .bold, design: .monospaced))
-                .tracking(10)
+                .font(.sonido(.display))
+                .tracking(Spacing.xs)
                 .textSelection(.enabled)
                 .accessibilityLabel(pin.code.map(String.init).joined(separator: " "))
-            HStack(spacing: 12) {
+            HStack(spacing: Spacing.sm) {
                 Link(destination: PlexPIN.linkURL) {
                     Label("Open plex.tv/link", systemImage: "safari")
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(.sonidoPrimary)
                 Button {
                     UIPasteboard.general.string = pin.code
                     copied = true
                 } label: {
                     Label(copied ? "Copied" : "Copy", systemImage: copied ? "checkmark" : "doc.on.doc")
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(.sonidoSecondary)
             }
-            HStack(spacing: 8) {
-                ProgressView()
+            HStack(spacing: Spacing.xs) {
+                ProgressView().tint(SonidoColor.textPrimary)
                 Text("Waiting for you to enter the code…")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(SonidoColor.textTertiary)
             }
-            .font(.footnote)
+            .sonidoText(.caption)
             Button("Cancel", role: .cancel) { model.cancelSignIn() }
-                .font(.footnote)
+                .buttonStyle(.sonidoSecondary)
         }
         .onChange(of: pin.code) { copied = false }
     }
