@@ -28,6 +28,7 @@ public final class LyricsStore {
 
     @ObservationIgnored private let service: any LyricsService
     @ObservationIgnored private var cache: [Track.ID: Lyrics?] = [:]
+    @ObservationIgnored private var track: Track?
     @ObservationIgnored private var task: Task<Void, Never>?
 
     public init(service: any LyricsService) {
@@ -45,6 +46,7 @@ public final class LyricsStore {
     public func follow(_ track: Track?) {
         guard track?.id != trackID else { return }
         trackID = track?.id
+        self.track = track
         task?.cancel()
         guard let track else {
             state = .idle
@@ -66,6 +68,15 @@ public final class LyricsStore {
                 self.state = .failed(error)
             }
         }
+    }
+
+    /// Forgets every answer and fetches the playing track's again: where lyrics may come from
+    /// changed (the LRCLIB switch).
+    public func reload() {
+        cache = [:]
+        let current = track
+        trackID = nil
+        follow(current)
     }
 
     /// Waits for the pending fetch (tests).

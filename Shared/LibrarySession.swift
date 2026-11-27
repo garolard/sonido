@@ -64,11 +64,13 @@ final class LibrarySession {
         favorites = FavoritesStore(library: library)
         search = SearchStore(library: library, recents: RecentSearches())
         self.library = LibraryStore(library: library)
+        // Read when a lookup happens, so the Settings switch applies from the next track on.
+        let lrclibEnabled: @Sendable () async -> Bool = { await MainActor.run { settings.lrclibEnabled } }
         let lyricsChain = FallbackLyricsService(
             plex: client,
             lrclib: LRCLIBClient(
                 configuration: .init(appID: Bundle.main.object(forInfoDictionaryKey: "LRCLIBAppID") as? String)),
-            cache: LRCLIBCache(), server: server.machineIdentifier)
+            cache: LRCLIBCache(), server: server.machineIdentifier, lrclibEnabled: lrclibEnabled)
         let downloads = zip(downloader, downloadEngine).map { downloader, engine in
             DownloadStore(
                 engine: engine, transport: downloader, extras: PlexDownloadExtras(client: client, lyrics: lyricsChain),
@@ -78,7 +80,7 @@ final class LibrarySession {
         self.downloads = downloads
         downloads?.followsCollections = !startsOffline
         lyrics = LyricsStore(
-            service: downloads.map { DownloadedLyricsService(downloads: $0, fallback: lyricsChain) } ?? lyricsChain)
+            service: downloads.map { DownloadedLyricsService(downloads: $0, fallback: lyricsChain, lrclibEnabled: lrclibEnabled) } ?? lyricsChain)
         // Downloaded tracks play from the device, everything else streams; offline, tracks that
         // aren't downloaded are skipped.
         engine = PlaybackEngine(player: AVQueueAudioPlayer()) { track in

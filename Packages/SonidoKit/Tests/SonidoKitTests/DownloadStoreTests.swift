@@ -63,7 +63,14 @@ struct FakeExtras: DownloadExtrasSource {
 
     func lyrics(for track: Track) async throws(PlexError) -> Lyrics? {
         if lyricsFail { throw .unreachable }
-        return track.id == "1" ? LRCParser.parse("[00:01.00] Hola") : nil
+        switch track.id {
+        case "1": return LRCParser.parse("[00:01.00] Hola")
+        case "3":
+            var lyrics = LRCParser.parse("[00:01.00] From LRCLIB")
+            lyrics.source = .lrclib
+            return lyrics
+        default: return nil
+        }
     }
 }
 
@@ -333,18 +340,33 @@ struct DownloadedCopiesTests {
         let two = Track(
             id: "2", title: "Two", artist: "A", album: "B", duration: 60, artworkPath: nil,
             streamPath: "/library/parts/2/1/file.m4a", isFavorite: false)
-        await store.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: [one, two])
-        try await transport.finish(DownloadStore.id(trackID: "1", part: "/library/parts/1/1/file.m4a"))
-        try await transport.finish(DownloadStore.id(trackID: "2", part: "/library/parts/2/1/file.m4a"))
+        let three = Track(
+            id: "3", title: "Three", artist: "A", album: "B", duration: 60, artworkPath: nil,
+            streamPath: "/library/parts/3/1/file.m4a", isFavorite: false)
+        await store.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: [one, two, three])
+        for id in ["1", "2", "3"] {
+            try await transport.finish(DownloadStore.id(trackID: id, part: "/library/parts/\(id)/1/file.m4a"))
+        }
         await store.settle()
 
         let network = StubLyrics()
         await network.set("1", .success(LRCParser.parse("[00:01.00]From the network")))
-        await network.set("2", .success(LRCParser.parse("[00:01.00]From the network")))
-        let service = DownloadedLyricsService(downloads: store, fallback: network)
+        await network.set("2", .success(LRCParser.parse("[00:01.00]A new .lrc")))
+        let lrclibOn = Mutex(true)
+        let service = DownloadedLyricsService(downloads: store, fallback: network) { lrclibOn.withLock { $0 } }
         #expect(try await service.lyrics(for: one)?.lines.first?.text == "Hola")
-        // Saved as "no lyrics": offline it doesn't ask the network either.
-        #expect(try await service.lyrics(for: two) == nil)
+        #expect(try await service.lyrics(for: three)?.source == .lrclib)
         #expect(await network.requests.isEmpty)
+
+        // Saved as "no lyrics": asked again (a .lrc may have appeared)…
+        #expect(try await service.lyrics(for: two)?.lines.first?.text == "A new .lrc")
+        // …but offline that stays "none", not an error.
+        await network.set("2", .failure(.unreachable))
+        #expect(try await service.lyrics(for: two) == nil)
+
+        // LRCLIB switched off: its saved copy is hidden; Plex's stays.
+        lrclibOn.withLock { $0 = false }
+        #expect(try await service.lyrics(for: three) == nil)
+        #expect(try await service.lyrics(for: one)?.lines.first?.text == "Hola")
     }
 }

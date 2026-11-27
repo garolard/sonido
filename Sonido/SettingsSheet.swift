@@ -7,6 +7,7 @@ struct SettingsSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(AmbientTint.self) private var tint: AmbientTint?
     @Environment(DownloadStore.self) private var downloads: DownloadStore?
+    @Environment(LyricsStore.self) private var lyrics
     @Environment(\.dismiss) private var dismiss
     @State private var confirmsRemoveAll = false
 
@@ -64,6 +65,7 @@ struct SettingsSheet: View {
         .onChange(of: settings.downloadsOverCellular) {
             Task { await downloads?.networkRulesChanged() }
         }
+        .onChange(of: settings.lrclibEnabled) { lyrics.reload() }
         .toggleStyle(.sonido)
         .foregroundStyle(SonidoColor.textPrimary)
         .presentationDetents([.medium, .large])

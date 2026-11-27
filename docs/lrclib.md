@@ -34,3 +34,13 @@ lines since the repo is public), `lrclib-not-found.json`.
 `Caches/Lyrics/LRCLIB/<server machine id>/<track id>.json`. Found lyrics are kept for good. "Not
 found" and instrumentals are asked again after 7 days. Network errors and back-off aren't cached.
 Plex is still asked first on every play, so a `.lrc` added to the NAS later wins.
+
+## Switch
+
+Settings › Lyrics › "Look up missing lyrics on LRCLIB" (iOS, on by default; `AppSettings.lrclibEnabled`).
+Off, nothing is sent to lrclib.net and no LRCLIB lyrics are shown: not cached answers, and not
+copies saved with a download (`Lyrics.source == .lrclib`). They come back when it's turned on again.
+Plex is unaffected. Changing it reloads the playing track's lyrics (`LyricsStore.reload()`).
+A download saved with "no lyrics" isn't final: online, the chain is asked again (the switch may
+have been off, or a `.lrc` was added since). Offline that stays "none". tvOS has no Settings
+screen, so it uses the default (on).

@@ -78,6 +78,21 @@ struct LyricsStoreTests {
 
     static let lyrics = LRCParser.parse("[00:01.00]Hello\n[00:03.00]World")
 
+    @Test func reloadForgetsAnswersAndFetchesThePlayingTrackAgain() async {
+        let service = StubLyrics()
+        await service.set("a", .success(Self.lyrics))
+        let store = LyricsStore(service: service)
+        store.follow(Self.track("a"))
+        await store.settle()
+        #expect(store.hasLyrics)
+
+        await service.set("a", .success(nil))  // e.g. LRCLIB switched off
+        store.reload()
+        await store.settle()
+        #expect(store.state == .none)
+        #expect(await service.requests == ["a", "a"])
+    }
+
     @Test func followsTheTrackAndCaches() async {
         let service = StubLyrics()
         await service.set("a", .success(Self.lyrics))

@@ -170,6 +170,26 @@ struct FallbackLyricsTests {
         #expect(lyrics.lines.first?.text == "This was a triumph")
     }
 
+    @Test func switchedOffNothingGoesToLRCLIBAndTheCacheIsntUsed() async throws {
+        let cache = LRCLIBCache(directory: LRCLIBCacheTests.directory())
+        await cache.store(.lyrics("[00:01.00]Cached"), server: "server-a", trackID: "77")
+        let transport = StubTransport([.ok(try LRCLIBTests.record())])
+        let service = FallbackLyricsService(
+            plex: StubLyrics(), lrclib: LRCLIBTests.client(transport), cache: cache, server: "server-a",
+            lrclibEnabled: { false })
+        #expect(try await service.lyrics(for: Self.track) == nil)
+        #expect(transport.recorded.isEmpty)
+    }
+
+    @Test func switchedOffPlexStillWins() async throws {
+        let plex = StubLyrics()
+        await plex.set("77", .success(LRCParser.parse("[00:01.00]From the NAS")))
+        let service = FallbackLyricsService(
+            plex: plex, lrclib: LRCLIBTests.client(StubTransport([])),
+            cache: LRCLIBCache(directory: LRCLIBCacheTests.directory()), server: "server-a", lrclibEnabled: { false })
+        #expect(try await service.lyrics(for: Self.track)?.lines.first?.text == "From the NAS")
+    }
+
     @Test func plexFailureDoesNotAskLRCLIB() async {
         let plex = StubLyrics()
         await plex.set("77", .failure(.unreachable))
