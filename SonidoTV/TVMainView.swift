@@ -7,6 +7,8 @@ struct TVMainView: View {
     @Environment(PlaybackEngine.self) private var engine
     @Environment(\.scenePhase) private var scenePhase
     @State private var showsNowPlaying = false
+    /// Confirms queue actions (Play Next, Add to Queue) from any tab.
+    @State private var toasts = ToastCenter()
 
     var body: some View {
         TabView {
@@ -23,6 +25,8 @@ struct TVMainView: View {
             }
         }
         .environment(\.openNowPlaying, OpenNowPlayingAction { showsNowPlaying = true })
+        .environment(toasts)
+        .toastHost(toasts)
         .fullScreenCover(isPresented: $showsNowPlaying) {
             TVNowPlayingView()
         }

@@ -115,15 +115,7 @@ struct TVSearchView: View {
                         openNowPlaying()
                     }
                     .focused($focus, equals: .track(track.id))
-                    .contextMenu {
-                        let isFavorite = favorites.isFavorite(track)
-                        Button(
-                            isFavorite ? "Remove from Favorites" : "Add to Favorites",
-                            systemImage: isFavorite ? "heart.slash" : "heart"
-                        ) {
-                            Task { await favorites.toggleFavorite(track) }
-                        }
-                    }
+                    .tvTrackMenu(track)
                 }
             }
         }

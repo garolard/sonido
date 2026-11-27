@@ -34,7 +34,7 @@ struct TVArtistView: View {
                             .font(.sonido(.body).monospacedDigit())
                             .foregroundStyle(SonidoColor.textSecondary)
                     }
-                    TVPlayShuffleButtons(tracks: tracks.tracks, focus: $focus, openNowPlaying: openNowPlaying)
+                    TVPlayShuffleButtons(tracks: tracks.tracks, source: artist.title, focus: $focus, openNowPlaying: openNowPlaying)
                         .padding(.top, Spacing.lg)
                 }
                 Spacer(minLength: 0)
@@ -54,19 +54,11 @@ struct TVArtistView: View {
                     LazyHStack(alignment: .bottom, spacing: Spacing.tileGap) {
                         ForEach(Array(tracks.tracks.enumerated()), id: \.element.id) { index, track in
                             TVFocusTile(track: track, isCurrent: engine.currentTrack?.id == track.id) {
-                                engine.play(tracks.tracks, at: index)
+                                engine.play(tracks.tracks, at: index, from: artist.title)
                                 openNowPlaying()
                             }
                             .focused($focus, equals: .track(track.id))
-                            .contextMenu {
-                                let isFavorite = favorites.isFavorite(track)
-                                Button(
-                                    isFavorite ? "Remove from Favorites" : "Add to Favorites",
-                                    systemImage: isFavorite ? "heart.slash" : "heart"
-                                ) {
-                                    Task { await favorites.toggleFavorite(track) }
-                                }
-                            }
+                            .tvTrackMenu(track)
                         }
                     }
                     .padding(.top, Spacing.xl)  // room for the focus lift
@@ -101,6 +93,8 @@ enum TVDetailFocus: Hashable {
 /// Play (white) and Shuffle for a list of tracks; both open Now Playing.
 struct TVPlayShuffleButtons: View {
     let tracks: [Track]
+    /// The list's name, for "Playing from".
+    var source: String? = nil
     var focus: FocusState<TVDetailFocus?>.Binding
     let openNowPlaying: () -> Void
     @Environment(PlaybackEngine.self) private var engine
@@ -108,7 +102,7 @@ struct TVPlayShuffleButtons: View {
     var body: some View {
         HStack(spacing: Spacing.md) {
             Button {
-                engine.play(tracks)
+                engine.play(tracks, from: source)
                 openNowPlaying()
             } label: {
                 Label("Play", systemImage: "play.fill")
@@ -116,7 +110,7 @@ struct TVPlayShuffleButtons: View {
             .buttonStyle(.sonidoPrimary)
             .focused(focus, equals: .play)
             Button {
-                engine.play(tracks, shuffled: true)
+                engine.play(tracks, shuffled: true, from: source)
                 openNowPlaying()
             } label: {
                 Label("Shuffle", systemImage: "shuffle")

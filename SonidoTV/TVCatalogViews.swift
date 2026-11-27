@@ -188,12 +188,12 @@ struct TVAllTracksView: View {
                     Spacer()
                     TVSortMenu(sort: $store.sort) { $0.label }
                 }
-                TVPlayShuffleButtons(tracks: store.items, focus: $focus, openNowPlaying: { openNowPlaying() })
+                TVPlayShuffleButtons(tracks: store.items, source: "All tracks", focus: $focus, openNowPlaying: { openNowPlaying() })
                     .padding(.vertical, Spacing.lg)
                 LazyVStack(alignment: .leading, spacing: Spacing.xxs) {
                     ForEach(Array(store.items.enumerated()), id: \.element.id) { index, track in
                         Button {
-                            engine.play(store.items, at: index)
+                            engine.play(store.items, at: index, from: "All tracks")
                             openNowPlaying()
                         } label: {
                             TVTrackRowLabel(
@@ -203,7 +203,7 @@ struct TVAllTracksView: View {
                         .buttonStyle(TVListRowStyle())
                         .focused($focus, equals: .track(track.id))
                         .accessibilityLabel("\(track.title), \(track.artist)")
-                        .tvFavoriteMenu(track)
+                        .tvTrackMenu(track)
                     }
                 }
             }

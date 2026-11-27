@@ -74,11 +74,11 @@ struct TVLibraryView: View {
                         title: track.title, subtitle: track.artist, artworkPath: track.artworkPath,
                         isCurrent: engine.currentTrack?.id == track.id
                     ) {
-                        engine.play(tracks, at: index)
+                        engine.play(tracks, at: index, from: "Recently added")
                         openNowPlaying()
                     }
                     .focused($focus, equals: .track(track.id))
-                    .tvFavoriteMenu(track)
+                    .tvTrackMenu(track)
                 }
                 TVSeeAllTile { path.append(.allTracks) }
             }

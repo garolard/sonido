@@ -73,7 +73,7 @@ struct TVFavoritesView: View {
     private var topBar: some View {
         HStack(spacing: Spacing.md) {
             Button {
-                engine.play(favorites.tracks)
+                engine.play(favorites.tracks, from: "Favorites")
                 openNowPlaying()
             } label: {
                 Label("Play", systemImage: "play.fill")
@@ -81,7 +81,7 @@ struct TVFavoritesView: View {
             .buttonStyle(.sonidoPrimary)
             .focused($focus, equals: .play)
             Button {
-                engine.play(favorites.tracks, shuffled: true)
+                engine.play(favorites.tracks, shuffled: true, from: "Favorites")
                 openNowPlaying()
             } label: {
                 Label("Shuffle", systemImage: "shuffle")
@@ -143,19 +143,11 @@ struct TVFavoritesView: View {
             LazyHStack(alignment: .bottom, spacing: Spacing.tileGap) {
                 ForEach(Array(favorites.tracks.enumerated()), id: \.element.id) { index, track in
                     TVFocusTile(track: track, isCurrent: engine.currentTrack?.id == track.id) {
-                        engine.play(favorites.tracks, at: index)
+                        engine.play(favorites.tracks, at: index, from: "Favorites")
                         openNowPlaying()
                     }
                     .focused($focus, equals: .track(track.id))
-                    .contextMenu {
-                        let isFavorite = favorites.isFavorite(track)
-                        Button(
-                            isFavorite ? "Remove from Favorites" : "Add to Favorites",
-                            systemImage: isFavorite ? "heart.slash" : "heart"
-                        ) {
-                            Task { await favorites.toggleFavorite(track) }
-                        }
-                    }
+                    .tvTrackMenu(track)
                 }
             }
             .padding(.top, Spacing.huge)  // room for the focus lift

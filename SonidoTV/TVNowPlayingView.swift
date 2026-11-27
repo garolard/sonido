@@ -12,6 +12,7 @@ struct TVNowPlayingView: View {
     @State private var lastInput = Date()
     @State private var celebrating = false
     @State private var toasts = ToastCenter()
+    @FocusState private var upNextFocus: QueueEntry.ID?
 
     var body: some View {
         ZStack {
@@ -20,7 +21,7 @@ struct TVNowPlayingView: View {
                 if isAmbient {
                     ambientLayout(track).transition(.opacity)
                 } else {
-                    fullLayout(track).transition(.opacity)
+                    fullScreen(track).transition(.opacity)
                 }
             } else {
                 Text("Nothing playing").sonidoText(.title)
@@ -77,7 +78,7 @@ struct TVNowPlayingView: View {
         HStack(spacing: Spacing.huge) {
             record(track)
             VStack(alignment: .leading, spacing: Spacing.sm) {
-                Text("Playing from Favorites")
+                Text(engine.sourceTitle.map { "Playing from \($0)" } ?? "Now playing")
                     .sonidoText(.caption)
                     .foregroundStyle(SonidoColor.textSecondary)
                 Text(track.title)
@@ -100,6 +101,37 @@ struct TVNowPlayingView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(Spacing.huge)
+    }
+
+    /// The full layout fills the screen; the Up Next row waits just below it. Pressing down moves
+    /// focus into the row and the scroll view brings it up; pressing up goes back.
+    private func fullScreen(_ track: Track) -> some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                fullLayout(track)
+                    .containerRelativeFrame(.vertical)
+                upNextShelf
+            }
+        }
+        .scrollClipDisabled()
+        .scrollIndicators(.hidden)
+        .onChange(of: upNextFocus) { registerInput() }
+    }
+
+    @ViewBuilder private var upNextShelf: some View {
+        let upNext = engine.upNext
+        if !upNext.isEmpty {
+            TVShelf(title: engine.sourceTitle.map { "Up next from \($0)" } ?? "Up next") {
+                ForEach(Array(upNext.enumerated()), id: \.element.id) { offset, entry in
+                    TVFocusTile(title: entry.track.title, subtitle: entry.track.artist, artworkPath: entry.track.artworkPath) {
+                        engine.jump(toUpNext: offset)
+                        registerInput()
+                    }
+                    .focused($upNextFocus, equals: entry.id)
+                }
+            }
+            .padding(.bottom, Spacing.huge)
+        }
     }
 
     private func record(_ track: Track) -> some View {

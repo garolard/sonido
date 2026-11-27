@@ -48,13 +48,13 @@ struct TVTrackListScreen: View {
                 Text(detail(tracks.state == .loaded ? tracks.tracks.count : nil))
                     .font(.sonido(.body).monospacedDigit())
                     .foregroundStyle(SonidoColor.textSecondary)
-                TVPlayShuffleButtons(tracks: tracks.tracks, focus: $focus, openNowPlaying: openNowPlaying)
+                TVPlayShuffleButtons(tracks: tracks.tracks, source: title, focus: $focus, openNowPlaying: openNowPlaying)
                     .padding(.vertical, Spacing.lg)
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: Spacing.xxs) {
                         ForEach(Array(tracks.tracks.enumerated()), id: \.element.id) { index, track in
                             Button {
-                                engine.play(tracks.tracks, at: index)
+                                engine.play(tracks.tracks, at: index, from: title)
                                 openNowPlaying()
                             } label: {
                                 TVTrackRowLabel(
@@ -64,7 +64,7 @@ struct TVTrackListScreen: View {
                             .buttonStyle(TVListRowStyle())
                             .focused($focus, equals: .track(track.id))
                             .accessibilityLabel("\(index + 1). \(track.title)")
-                            .tvFavoriteMenu(track)
+                            .tvTrackMenu(track)
                         }
                     }
                     .padding(.vertical, Spacing.xs)
@@ -191,18 +191,20 @@ struct TVListRowStyle: ButtonStyle {
 }
 
 extension View {
-    /// Long-press menu to heart or unheart a track.
-    func tvFavoriteMenu(_ track: Track) -> some View {
-        modifier(TVFavoriteMenu(track: track))
+    /// Long-press menu: Play Next, Add to Queue, heart or unheart.
+    func tvTrackMenu(_ track: Track) -> some View {
+        modifier(TVTrackMenu(track: track))
     }
 }
 
-private struct TVFavoriteMenu: ViewModifier {
+private struct TVTrackMenu: ViewModifier {
     let track: Track
     @Environment(FavoritesStore.self) private var favorites
 
     func body(content: Content) -> some View {
         content.contextMenu {
+            QueueMenuItems(tracks: [track], name: track.title)
+            Divider()
             let isFavorite = favorites.isFavorite(track)
             Button(
                 isFavorite ? "Remove from Favorites" : "Add to Favorites",
