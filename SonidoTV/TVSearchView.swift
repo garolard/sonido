@@ -42,7 +42,6 @@ struct TVSearchView: View {
             .foregroundStyle(SonidoColor.textPrimary)
             .background { background }
             .overlay { stateOverlay }
-            .searchable(text: $search.query, prompt: "Artists, songs, albums")
             .onChange(of: focus) { _, newValue in
                 guard let newValue else { return }
                 followsFocus = true
@@ -57,6 +56,9 @@ struct TVSearchView: View {
                 }
             }
         }
+        // On the NavigationStack (as on iOS): attached inside it, tvOS showed the keyboard but
+        // never wrote into the field.
+        .searchable(text: $search.query, prompt: "Artists, songs, albums")
     }
 
     /// The room follows the focused result (palette only; the shapes change per track);
