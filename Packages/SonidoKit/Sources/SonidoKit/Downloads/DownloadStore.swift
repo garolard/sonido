@@ -121,7 +121,7 @@ public final class DownloadStore {
     public func downloadedSize(of pin: DownloadPin) -> (count: Int, bytes: Int64) {
         let entries = (manifest.collection(pin)?.trackIDs ?? []).uniqued().compactMap { manifest.entries[$0] }
             .filter(\.isDownloaded)
-        return (entries.count, entries.reduce(0) { $0 + ($1.track.fileSize ?? 0) })
+        return (entries.count, entries.reduce(0) { $0 + $1.size })
     }
 
     public func isDownloaded(_ track: Track) -> Bool {
@@ -219,13 +219,11 @@ public final class DownloadStore {
             let (trackID, part) = Self.parse(id)
             inFlight[id] = nil
             progress[trackID] = nil
-            let stored = (try? await engine.store(trackID, part: part, from: file)) ?? false
-            if stored {
-                attempts[trackID] = nil
-            } else {
+            do throws(DownloadError) {
+                if try await engine.store(trackID, part: part, from: file) { attempts[trackID] = nil }
+            } catch {
                 try? FileManager.default.removeItem(at: file)
-                // Still wanted but not kept (wrong size): try again later rather than at once.
-                if manifest.entries[trackID]?.track.streamPath == part { noteFailure(trackID, what: "store") }
+                noteFailure(trackID, what: "store (\(error))")
             }
             await reload()
         case .failed(let id):

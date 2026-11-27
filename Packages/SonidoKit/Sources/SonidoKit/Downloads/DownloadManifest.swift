@@ -27,10 +27,14 @@ public struct DownloadManifest: Codable, Sendable, Equatable {
         public var file: String?
         /// The Part key the file came from. Plex changes it when the file on the server changes.
         public var downloadedPart: String?
+        /// The file's size on disk. Plex's listed Part size is larger than what it serves.
+        public var bytes: Int64?
         /// Artwork and lyrics copies are on disk too.
         public var extrasSaved = false
 
         public var isDownloaded: Bool { file != nil }
+        /// Bytes on disk; older entries without a recorded size fall back to the listed one.
+        public var size: Int64 { bytes ?? track.fileSize ?? 0 }
     }
 
     /// In the order they were pinned (downloads go in this order too).
@@ -73,7 +77,7 @@ public struct DownloadManifest: Codable, Sendable, Equatable {
 
     /// Bytes on disk, from Plex's file sizes.
     public var downloadedBytes: Int64 {
-        entries.values.filter(\.isDownloaded).reduce(0) { $0 + ($1.track.fileSize ?? 0) }
+        entries.values.filter(\.isDownloaded).reduce(0) { $0 + $1.size }
     }
 
     public var downloadedCount: Int { entries.values.count(where: \.isDownloaded) }
@@ -90,6 +94,7 @@ public struct DownloadManifest: Codable, Sendable, Equatable {
                     obsolete.append(file)
                     entry.file = nil
                     entry.downloadedPart = nil
+                    entry.bytes = nil
                     entry.extrasSaved = false
                 }
                 entry.track = track
@@ -119,10 +124,11 @@ public struct DownloadManifest: Codable, Sendable, Equatable {
 
     /// Records a finished download. Ignored if no pin wants the track any more, or if the
     /// track's file changed on the server while it was downloading (it'll be fetched again).
-    public mutating func markDownloaded(_ trackID: String, file: String, part: String) -> Bool {
+    public mutating func markDownloaded(_ trackID: String, file: String, part: String, bytes: Int64? = nil) -> Bool {
         guard var entry = entries[trackID], entry.track.streamPath == part else { return false }
         entry.file = file
         entry.downloadedPart = part
+        entry.bytes = bytes
         entries[trackID] = entry
         return true
     }
@@ -136,6 +142,7 @@ public struct DownloadManifest: Codable, Sendable, Equatable {
     public mutating func markMissing(_ trackID: String) {
         entries[trackID]?.file = nil
         entries[trackID]?.downloadedPart = nil
+        entries[trackID]?.bytes = nil
         entries[trackID]?.extrasSaved = false
     }
 

@@ -118,8 +118,13 @@ public final class BackgroundDownloader: NSObject, DownloadTransport, URLSession
         let status = response?.statusCode ?? 0
         // A transfer the system resumed after an interruption ends in 206 (it fetched the rest
         // with a Range request); the file at `location` is still the whole thing.
-        guard status == 200 || (status == 206 && Self.isWholeFile(location, response: response)) else {
+        guard status == 200 || status == 206 else {
             Self.log.error("transfer \(id, privacy: .public) got HTTP \(status)")
+            emit(.failed(id: id))
+            return
+        }
+        guard Self.isWholeFile(location, response: response) else {
+            Self.log.error("transfer \(id, privacy: .public) was cut short (HTTP \(status))")
             emit(.failed(id: id))
             return
         }
@@ -134,14 +139,28 @@ public final class BackgroundDownloader: NSObject, DownloadTransport, URLSession
         }
     }
 
-    /// A 206 is only a finished download if the file is as long as `Content-Range` says the
-    /// whole one is (`bytes 1000-1999/2000`).
+    /// Whether the file is as long as the server said the whole one is: `Content-Length` on a
+    /// 200, the total of `Content-Range` (`bytes 1000-1999/2000`) on a 206. Plex's listed Part
+    /// `size` won't do: it serves music files without some embedded data, so they're smaller.
     static func isWholeFile(_ file: URL, response: HTTPURLResponse?) -> Bool {
-        guard let range = response?.value(forHTTPHeaderField: "Content-Range"),
-            let total = range.split(separator: "/").last.flatMap({ Int64($0) }),
-            let size = (try? file.resourceValues(forKeys: [.fileSizeKey]))?.fileSize
-        else { return false }
-        return Int64(size) == total
+        guard let response, let size = (try? file.resourceValues(forKeys: [.fileSizeKey]))?.fileSize else {
+            return false
+        }
+        switch response.statusCode {
+        case 200:
+            // No length given (chunked): nothing to check against.
+            guard let length = response.value(forHTTPHeaderField: "Content-Length").flatMap({ Int64($0) }) else {
+                return true
+            }
+            return Int64(size) == length
+        case 206:
+            guard let range = response.value(forHTTPHeaderField: "Content-Range"),
+                let total = range.split(separator: "/").last.flatMap({ Int64($0) })
+            else { return false }
+            return Int64(size) == total
+        default:
+            return false
+        }
     }
 
     public func urlSession(

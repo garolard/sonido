@@ -157,7 +157,11 @@ After the first device test:
   row doesn't fit. Favorites uses the same row (without "…").
 - Second device run: some transfers "failed" with HTTP 206. A background session resumes an
   interrupted transfer with a Range request and ends on 206, though the file is whole. 206 is
-  accepted when the file is as long as `Content-Range` says, and the engine refuses any file whose
-  size isn't the Part's `size` (cut short), retrying it later. Lyrics failures log their error.
+  accepted when the file is as long as `Content-Range` says. Lyrics failures log their error.
+- Third device run: "store failed" for most tracks. Plex serves music files **smaller than the
+  Part's listed `size`** (checked on the dev server: 7,586,073 listed, 6,466,224 served, with a
+  matching `Content-Length`), so the size check against `Part.size` refused good files. The
+  check is now against the response: `Content-Length` on a 200, the `Content-Range` total on a
+  206. The manifest records each file's real size, for the storage line.
 
 ✅ **STOP & COMMIT** `feat(ios): download buttons, play downloads from disk`

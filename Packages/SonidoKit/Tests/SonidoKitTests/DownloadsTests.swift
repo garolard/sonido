@@ -184,21 +184,30 @@ struct DownloadEngineTests {
         #expect(values.isExcludedFromBackup == true)
     }
 
-    @Test func aFileCutShortIsNotKept() async throws {
+    @Test func storageCountsTheFileOnDiskNotTheListedSize() async throws {
         let engine = DownloadEngine(directory: directory)
-        try await engine.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("1")])
-        let short = try temporaryFile("audio")
-        #expect(try await !engine.store("1", part: "/library/parts/1/1/file.m4a", from: short))
-        #expect(await engine.pending.map(\.id) == ["1"])
-        #expect(!FileManager.default.fileExists(atPath: short.path))
+        // Plex lists more than it serves (embedded data it leaves out).
+        try await engine.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("1", size: 1_200)])
+        #expect(try await engine.store("1", part: "/library/parts/1/1/file.m4a", from: temporaryFile()))
+        #expect(await engine.snapshot.downloadedBytes == 1_000)
+        // It survives a relaunch.
+        #expect(await DownloadEngine(directory: directory).snapshot.downloadedBytes == 1_000)
     }
 
-    @Test(arguments: [("bytes 400-999/1000", true), ("bytes 400-999/2000", false), (nil, false)])
-    func aResumedTransferCountsOnlyWhenTheFileIsWhole(range: String?, whole: Bool) throws {
+    /// The file is 1,000 bytes. Headers as the dev server sends them.
+    @Test(arguments: [
+        (200, ["Content-Length": "1000"], true),
+        (200, ["Content-Length": "1200"], false),
+        (200, [:], true),
+        (206, ["Content-Range": "bytes 400-999/1000", "Content-Length": "600"], true),
+        (206, ["Content-Range": "bytes 400-999/2000", "Content-Length": "600"], false),
+        (206, ["Content-Length": "600"], false),
+    ])
+    func aTransferCountsOnlyWhenTheFileIsWhole(status: Int, headers: [String: String], whole: Bool) throws {
         let file = try temporaryFile()
         let response = HTTPURLResponse(
-            url: URL(string: "https://nas.example/library/parts/1/1/file.m4a")!, statusCode: 206, httpVersion: nil,
-            headerFields: range.map { ["Content-Range": $0] })
+            url: URL(string: "https://nas.example/library/parts/1/1/file.m4a")!, statusCode: status, httpVersion: nil,
+            headerFields: headers)
         #expect(BackgroundDownloader.isWholeFile(file, response: response) == whole)
     }
 }
