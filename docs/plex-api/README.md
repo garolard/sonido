@@ -8,7 +8,8 @@ Music only: library type `artist` (sectionType 8). Ignore movie/show/photo endpo
 - Community OpenAPI spec: https://github.com/LukeHagar/plex-api-spec
 
 ## Conventions
-- Always send `Accept: application/json` (default is XML).
+- Send `Accept: application/json` for metadata. Request lyric stream files with
+  `Accept: text/plain` to get their original contents.
 - Required headers: `X-Plex-Token`, `X-Plex-Client-Identifier` (stable per install), `X-Plex-Product`, `X-Plex-Version`, `X-Plex-Platform`, `X-Plex-Device-Name`.
 - Real responses captured from the dev server live in `Packages/SonidoKit/Tests/SonidoKitTests/Fixtures/` (via `scripts/plex.sh <path> <name>`), redacted by `scripts/redact-fixture.py` (tokens, ids, names, addresses, file paths).
 
@@ -29,6 +30,7 @@ Music only: library type `artist` (sectionType 8). Ignore movie/show/photo endpo
 | Favorites (filter) | `GET /library/sections/3/all?type=10&userRating>>=4&sort=lastRatedAt:desc`. This is Plex's own ❤️ Tracks rule (`>>=` means strictly greater than), and it returns exactly the 13 tracks | ✅ |
 | Set/clear favorite | `PUT /:/rate?key={ratingKey}&identifier=com.plexapp.plugins.library&rating=10` (`-1` clears) → 200. Tested live: rating set, then restored | ✅ |
 | Track detail | `GET /library/metadata/{id}` (Genre, Mood, Media/Part) | ✅ `track-detail.json` |
+| Lyric stream | `GET /library/streams/{id}`, using a `streamType: 4` key from track detail | ✅ `lyrics-track-detail.json`, `lyrics-student-discount.lrc` |
 | Artist detail | `GET /library/metadata/{id}?includeStations=1&includeRelated=1` (Similar, Style, Stations) | ✅ `artist-detail.json` |
 | Search | `GET /hubs/search?query={q}&limit={n}` → one hub per type. `sectionId` is **ignored** (returns movies, shows, actors… from every library): keep hubs `artist`/`album`/`track` and items with `librarySectionID` = the music section. Word matching on titles, accent/case-insensitive, typo-tolerant | ✅ `hubs-search.json` |
 | Artist's tracks | `GET /library/sections/{id}/all?type=10&artist.id={artistId}&sort=viewCount:desc` | ✅ `artist-tracks.json` |
@@ -51,3 +53,9 @@ Music only: library type `artist` (sectionType 8). Ignore movie/show/photo endpo
 - Plex's built-in ❤️ Tracks is the smart playlist whose rule is only `track.userRating>>=4` (Fresh ❤️ adds a date filter). Sonido hides it from playlists, since the Favorites tab is that list.
 - Search's `playlist` hub items have no `librarySectionID`; filter on `playlistType == "audio"`.
 - Responses are paged with `X-Plex-Container-Start` / `X-Plex-Container-Size`. Use `Size=0` to get just `totalSize`.
+- After a metadata refresh, a local `.lrc` or `.txt` sidecar appears in
+  `Media[].Part[].Stream[]` on the track detail. Sonido prefers codec `lrc` and supports
+  lyrics streams from other Plex providers.
+- Decode the raw response as UTF-8 even when Plex labels it `text/html`. An
+  `application/json` request makes Plex parse the lines, lose timestamp precision, and
+  leave enhanced LRC word tags embedded in the text.

@@ -18,4 +18,11 @@ public struct LyricsStyle: Equatable, Sendable {
 
     public var font: Font { .custom(FontName.semibold, size: size, relativeTo: .title) }
     public var backingFont: Font { .custom(FontName.semibold, size: backingSize, relativeTo: .title3) }
+
+    public func scaled(by factor: CGFloat) -> Self {
+        Self(
+            size: size * factor, backingSize: backingSize * factor, lineSpacing: lineSpacing * factor,
+            anchor: anchor, blurStep: blurStep * factor, dotSize: dotSize * factor
+        )
+    }
 }

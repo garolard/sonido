@@ -90,8 +90,8 @@ works. Numbers (times, counts) always use `.monospacedDigit()`.
 | `body` | 15 | 22 | Inter 600 for row titles, 400 otherwise | `.subheadline` |
 | `caption` | 13 | 18 | Inter 400 / 600 | `.footnote` |
 
-Only these sizes, max 4 per screen, no in-between values. One exception: tvOS ambient mode
-uses title 36 / artist 22.
+Only these sizes, max 4 per screen, no in-between values. tvOS ambient mode uses title 36 /
+artist 22. Lyrics use the dedicated scale below.
 
 ## Spacing and layout
 
@@ -165,6 +165,27 @@ the heart.
 | tvOS ambient mode | After 30 s idle the chrome fades out (0.8 s), leaving only art, title and a progress line. Any remote input brings it back |
 | Reduce Motion | No particles, no drift, no art morph; palettes crossfade only |
 
+## Lyrics
+
+- **iOS.** The white lyrics button sits to the left of Up Next when Plex supplies lyrics for the
+  playing track. The full-screen view has a compact track header with circular art and a close
+  button. The bottom glass transport shows elapsed and remaining time, previous, play/pause, and next.
+- **tvOS.** A lyrics control opens the split view. The playing record and progress ring sit on
+  the left, with the lyrics on the right. Press up or down to browse timed lines and Select to
+  play from the highlighted line. Back returns to Now Playing. Ambient mode uses the same layout
+  when lyrics are available and keeps the usual artwork layout for tracks without lyrics.
+- **Type.** Inter SemiBold at 32 pt on iOS and 46 pt on the 720 pt tvOS artboard. Backing vocals
+  and plain lyrics use 20 pt on iOS and 28 pt on the tvOS artboard. The tvOS layout scales to
+  the viewport, and the type follows Dynamic Type.
+- **Timing.** The active line sits around the upper third. Sung words are white, the current
+  word fills left to right, and upcoming words remain at 38% opacity. Line-synced lyrics
+  highlight the whole line. Backing vocals appear underneath. Instrumental gaps fill three
+  breathing dots. Plain lyrics scroll with an unsynced note.
+- **Motion and access.** The normal spring staggers nearby lines. Manual browsing sharpens the
+  text, and auto-follow resumes after three seconds. Reduce Motion replaces the spring with a
+  crossfade and removes the active line's scale and the dots' breathing. VoiceOver exposes each
+  line and announces the current line only while VoiceOver focus is on the lyrics.
+
 ## Components (names to use in code)
 
 `AmbientBackground` · `ArtworkView(shape: .round | .rounded)` · `ProgressRing` ·
@@ -189,7 +210,7 @@ screen (press down), `tvTrackMenu` for long-press. "Playing from …" names the 
 - **SonidoKit (UI-free):** `RGBA`, OKLab maths, contrast, `AmbientPalette` and its extraction
   from artwork (CoreGraphics), `PaletteStore` (cache).
 - **SonidoDesign (SwiftUI, no UIKit):** fonts and their registration, every token
-  (`SonidoColor`, `Font.sonido`, `Spacing`, `Radius`, `Sizes`, `Elevation`, `Motion`),
+  (`SonidoColor`, `Font.sonido`, `Spacing`, `Radius`, `Sizes`, `Elevation`, `Motion`, `LyricsStyle`),
   `AmbientTint`, `AmbientBackground` and the components. Both apps link it.
 - **App targets:** screens only, built from SonidoDesign. Platform-only pieces (`TVFocusTile`,
   the AirPlay picker) stay in their app target.

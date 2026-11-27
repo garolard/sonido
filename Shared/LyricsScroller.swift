@@ -1,6 +1,8 @@
+import Accessibility
 import SonidoDesign
 import SonidoKit
 import SwiftUI
+import UIKit
 
 /// A timed lyric column. The platform screens supply the viewport, playback clock, and seek action.
 struct LyricsScroller: View {
@@ -15,6 +17,8 @@ struct LyricsScroller: View {
     @State private var dragOrigin: CGFloat?
     @State private var browsedIndex: Int?
     @State private var resumeTask: Task<Void, Never>?
+    @State private var voiceOverEnabled = UIAccessibility.isVoiceOverRunning
+    @AccessibilityFocusState(for: .voiceOver) private var voiceOverLine: Int?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -26,8 +30,12 @@ struct LyricsScroller: View {
                 let activeID = activeIndex.map { lyrics.lines[$0].id } ?? lyrics.lines.first?.id
                 let followOffset = anchor - (activeID.flatMap { rowFrames[$0]?.minY } ?? 0)
                 let offset = manualOffset ?? followOffset
+                // Keep the accessibility tree stable while VoiceOver moves between lines.
+                let crossfades = reduceMotion && manualOffset == nil && !voiceOverEnabled
+                let fadeID = crossfades ? activeIndex : nil
                 let column = VStack(alignment: .leading, spacing: style.lineSpacing) {
-                    ForEach(Array(lyrics.lines.enumerated()), id: \.element.id) { index, line in
+                    ForEach(lyrics.lines.indices, id: \.self) { index in
+                        let line = lyrics.lines[index]
                         let distance = index - (activeIndex ?? 0)
                         let isActive = index == activeIndex
                         let frame = rowFrames[line.id] ?? .zero
@@ -50,6 +58,7 @@ struct LyricsScroller: View {
                                 }
                             }
                         }
+                        .animation(reduceMotion && voiceOverEnabled ? Motion.lyricsFade : nil, value: isActive)
                         .offset(y: offset)
                         .animation(followAnimation(distance: distance), value: activeIndex)
                         .padding(0)  // Measure the layout position outside the visual offset.
@@ -63,10 +72,22 @@ struct LyricsScroller: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .coordinateSpace(.named("lyricRows"))
                 .contentShape(.rect)
+                .id(fadeID)
+                .transition(.opacity)
+                .animation(crossfades ? Motion.lyricsFade : nil, value: fadeID)
                 manualScroll(
                     column, followOffset: followOffset, anchor: anchor,
                     activeIndex: activeIndex ?? 0, viewport: geometry.size
                 )
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel("Lyrics")
+                .accessibilityScrollAction { edge in
+                    switch edge {
+                    case .top: browse(relativeTo: activeIndex ?? 0, step: -1, anchor: anchor)
+                    case .bottom: browse(relativeTo: activeIndex ?? 0, step: 1, anchor: anchor)
+                    default: break
+                    }
+                }
             }
             .clipped()
             .mask {
@@ -78,13 +99,23 @@ struct LyricsScroller: View {
                     startPoint: .top, endPoint: .bottom
                 )
             }
+            .contentShape(.rect)
+            .onChange(of: activeIndex) { _, index in
+                guard voiceOverLine != nil, let index else { return }
+                var announcement = AttributedString(spokenText(for: lyrics.lines[index]))
+                announcement.accessibilitySpeechAnnouncementPriority = .low
+                AccessibilityNotification.Announcement(announcement).post()
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIAccessibility.voiceOverStatusDidChangeNotification)) {
+            _ in
+            voiceOverEnabled = UIAccessibility.isVoiceOverRunning
         }
         .onDisappear { resumeTask?.cancel() }
     }
 
     private func followAnimation(distance: Int) -> Animation? {
-        guard manualOffset == nil else { return nil }
-        if reduceMotion { return .easeInOut(duration: 0.25) }
+        guard !reduceMotion, manualOffset == nil else { return nil }
         return Motion.lyricsSpring.delay(Double(min(abs(distance), 5)) * Motion.lyricsStagger)
     }
 
@@ -98,17 +129,25 @@ struct LyricsScroller: View {
     {
         let row = content()
             .accessibilityElement(children: .ignore)
-            .accessibilityLabel(line.isGap ? "Instrumental" : line.text)
+            .accessibilityLabel(spokenText(for: line))
             .accessibilityAddTraits(isActive ? .isSelected : [])
+            .accessibilityFocused($voiceOverLine, equals: line.id)
         if seek != nil {
             row
                 .contentShape(.rect)
                 .onTapGesture { play(from: line) }
                 .accessibilityAddTraits(.isButton)
+                .accessibilityHint("Plays from this line")
                 .accessibilityAction { play(from: line) }
         } else {
             row
         }
+    }
+
+    private func spokenText(for line: LyricLine) -> String {
+        if line.isGap { return String(localized: "Instrumental") }
+        if line.backing.isEmpty { return line.text }
+        return ([line.text] + line.backing.map(\.text)).joined(separator: " ")
     }
 
     @ViewBuilder private func manualScroll(
@@ -149,7 +188,7 @@ struct LyricsScroller: View {
                                 .frame(width: viewport.width, height: viewport.height)
                                 .contentShape(.rect)
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(TVTransparentButtonStyle())
                         .focusEffectDisabled()
                         .accessibilityHidden(true)
                         .onMoveCommand { direction in
@@ -167,7 +206,7 @@ struct LyricsScroller: View {
     private func browse(relativeTo activeIndex: Int, step: Int, anchor: CGFloat) {
         let index = min(max((browsedIndex ?? activeIndex) + step, 0), lyrics.lines.count - 1)
         guard lyrics.lines.indices.contains(index), let frame = rowFrames[lyrics.lines[index].id] else { return }
-        withAnimation(reduceMotion ? .easeInOut(duration: 0.25) : Motion.lyricsSpring) {
+        withAnimation(reduceMotion ? nil : Motion.lyricsSpring) {
             browsedIndex = index
             manualOffset = anchor - frame.minY
         }
@@ -179,7 +218,7 @@ struct LyricsScroller: View {
         resumeTask = Task {
             if delay > .zero { try? await Task.sleep(for: delay) }
             guard !Task.isCancelled else { return }
-            withAnimation(reduceMotion ? .easeInOut(duration: 0.25) : Motion.lyricsSpring) {
+            withAnimation(reduceMotion ? nil : Motion.lyricsSpring) {
                 manualOffset = nil
                 browsedIndex = nil
             }
@@ -204,8 +243,8 @@ private struct LyricRow: View, Equatable {
                 gapDots
             } else {
                 lyricText(line, font: line.isBacking ? style.backingFont : style.font)
-                ForEach(Array(line.backing.enumerated()), id: \.offset) { _, backing in
-                    lyricText(backing, font: style.backingFont)
+                ForEach(line.backing.indices, id: \.self) { index in
+                    lyricText(line.backing[index], font: style.backingFont)
                         .opacity(0.72)
                 }
             }

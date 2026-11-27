@@ -14,11 +14,12 @@ the whole music library.
 
 ## Priorities
 1. **First milestone:** open the app, see Favorites, tap to play, and have it feel good (artwork, Now Playing, background audio, lock screen and Control Center controls). iPhone first, Apple TV right after.
-2. Browse/search (**done**: Search and Library on iPhone and Apple TV) and Up Next (**done**: see
-   and edit the queue), then lyrics, offline, radio.
+2. Browse/search, Up Next, and lyrics are implemented on iPhone and Apple TV. Lyrics include
+   word-by-word playback when Plex has enhanced LRC and appear automatically in Apple TV ambient mode.
+   Offline playback and radio are next.
 
 ## v1 scope
-- In: favorites, browse/search, track radio, offline playback, lyrics (nice to have).
+- In: favorites, browse/search, track radio, offline playback, synced and plain lyrics.
 - Out: CarPlay, multiple servers, the Audiobooks library (hidden), any non-music Plex content.
 
 ## Library facts (dev server)

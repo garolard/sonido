@@ -25,6 +25,7 @@ public enum Motion {
     public static let lyricsSpring = Animation.spring(duration: 0.7, bounce: 0.12)
     /// Each line below the current one starts this much later than the one above (the cascade).
     public static let lyricsStagger: TimeInterval = 0.035
+    public static let lyricsFade = Animation.easeInOut(duration: 0.2)
     /// After scrolling the lyrics by hand, they follow the song again after this long.
     public static let lyricsResume: Duration = .seconds(3)
 }

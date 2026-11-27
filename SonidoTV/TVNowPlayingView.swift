@@ -38,7 +38,7 @@ struct TVNowPlayingView: View {
             if isAmbient {
                 // Invisible, focusable layer: the first click or swipe only wakes the controls.
                 Button(action: registerInput) { Color.clear }
-                    .buttonStyle(AmbientButtonStyle())
+                    .buttonStyle(TVTransparentButtonStyle())
                     .accessibilityLabel("Show playback controls")
                     .ignoresSafeArea()
             }
@@ -129,7 +129,9 @@ struct TVNowPlayingView: View {
                 TVProgress()
                     .padding(.top, Spacing.xl)
                 TVControls(
-                    hasLyrics: currentLyrics != nil, onInput: registerInput, onFavorited: favorited,
+                    hasLyrics: currentLyrics != nil,
+                    onInput: { if !isAmbient { registerInput() } },
+                    onFavorited: favorited,
                     onLyrics: { showsLyrics = true }
                 )
                 .padding(.top, Spacing.lg)
@@ -151,7 +153,9 @@ struct TVNowPlayingView: View {
         }
         .scrollClipDisabled()
         .scrollIndicators(.hidden)
-        .onChange(of: upNextFocus) { registerInput() }
+        .onChange(of: upNextFocus) { _, entry in
+            if entry != nil, !isAmbient { registerInput() }
+        }
     }
 
     @ViewBuilder private var upNextShelf: some View {
@@ -234,7 +238,7 @@ struct TVNowPlayingView: View {
     }
 }
 
-private struct AmbientButtonStyle: ButtonStyle {
+struct TVTransparentButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label.contentShape(.rect)
     }
@@ -323,7 +327,9 @@ private struct TVControls: View {
             }
         }
         .defaultFocus($focused, .playPause)
-        .onChange(of: focused) { onInput() }
+        .onChange(of: focused) { _, control in
+            if control != nil { onInput() }
+        }
     }
 
     private func control(

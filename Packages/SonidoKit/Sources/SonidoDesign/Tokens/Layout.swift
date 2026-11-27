@@ -71,6 +71,7 @@ public enum Sizes {
     public static let lyricsArt: CGFloat = 252
     public static let lyricsRing: CGFloat = 300
     public static let lyricsMetadata: CGFloat = 360
+    public static let lyricsReferenceHeight: CGFloat = 720
     #else
     public static let nowPlayingArt: CGFloat = 272
     public static let nowPlayingRing: CGFloat = 320

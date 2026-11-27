@@ -48,7 +48,9 @@ struct LyricsView: View {
             ArtworkView(path: track.artworkPath, size: .small, shape: .round)
                 .frame(width: Sizes.tapTarget, height: Sizes.tapTarget)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(track.title).sonidoText(.body, .semibold)
+                Text(track.title)
+                    .sonidoText(.body, .semibold)
+                    .minimumScaleFactor(0.85)
                 Text(track.artist)
                     .sonidoText(.caption)
                     .foregroundStyle(SonidoColor.textTertiary)

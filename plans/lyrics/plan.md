@@ -115,6 +115,22 @@ SonidoTV/     TVLyricsView · lyrics control · ambient mode shows lyrics
 - Reduce Motion, VoiceOver, `docs/design.md` (lyrics), `docs/plex-api/README.md` (lyrics stream
   findings), `docs/vision.md`; device test checklist (the look per decision 1).
 
+## Device test checklist
+
+- **iPhone.** Play an enhanced LRC track, open Lyrics from Now Playing, and compare the verse,
+  chorus, and instrumental break to the mockups. Tap an earlier and a later line. Scroll while
+  music plays and check that following resumes about three seconds after the last drag.
+- **Apple TV.** Open Lyrics with the remote, browse lines, press Select to seek, then press
+  Back. Wait 30 seconds in Now Playing and check that ambient mode shows lyrics. Wake the
+  controls and try the same flow with a track that has no lyrics.
+- **Both platforms.** Compare the highlight to the audio before and after seeking. Verify
+  line-synced and plain streams, a lyrics-to-no-lyrics track change, and pause/resume.
+- **Accessibility.** Enable Reduce Motion to check the fade, stationary dots, and steady
+  line size. With VoiceOver, focus lyrics and listen for line announcements, move focus to
+  a playback control, and verify that announcements stop. Check iPhone at large text sizes.
+- **Performance.** Watch a long, word-timed track on Apple TV for dropped frames while
+  following, browsing, and entering ambient mode.
+
 ## Risks to watch
 - **Frame-accurate time**: AVPlayer's `currentTime()` on the main actor each frame is cheap, but
   check it stays in sync after seeks and with the MP3 encoder padding (~24 ms here).
