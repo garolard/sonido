@@ -6,14 +6,17 @@ import SwiftUI
 struct NowPlayingView: View {
     @Environment(PlaybackEngine.self) private var engine
     @Environment(FavoritesStore.self) private var favorites
+    @Environment(LyricsStore.self) private var lyrics: LyricsStore?
     @Environment(AmbientTint.self) private var tint: AmbientTint?
     @Environment(\.dismiss) private var dismiss
     @State private var toasts = ToastCenter()
     @State private var celebrating = false
     @State private var showsUpNext = false
+    @State private var showsLyrics = false
 
     var body: some View {
         if let track = engine.currentTrack {
+            let hasLyrics = lyrics?.trackID == track.id && lyrics?.hasLyrics == true
             VStack(spacing: 0) {
                 topBar
                 Spacer(minLength: Spacing.md)
@@ -24,8 +27,22 @@ struct NowPlayingView: View {
                     .padding(.top, Spacing.md)
                 TransportCapsule()
                     .padding(.top, Spacing.md)
-                UpNextCapsule { showsUpNext = true }
+                if hasLyrics || !engine.upNext.isEmpty {
+                    HStack(spacing: Spacing.xs) {
+                        if hasLyrics {
+                            Button {
+                                showsLyrics = true
+                            } label: {
+                                Image(systemName: "quote.bubble")
+                            }
+                            .buttonStyle(.sonidoIcon(size: Sizes.capsuleLarge, fill: .prominent))
+                            .accessibilityLabel("Lyrics")
+                        }
+                        UpNextCapsule { showsUpNext = true }
+                        if engine.upNext.isEmpty { Spacer(minLength: 0) }
+                    }
                     .padding(.top, Spacing.md)
+                }
                 Spacer(minLength: Spacing.md)
             }
             .padding(.horizontal, Spacing.screen)
@@ -37,6 +54,9 @@ struct NowPlayingView: View {
             .environment(\.heartCelebration, HeartCelebration { celebrate() })
             .presentationDragIndicator(.hidden)
             .sheet(isPresented: $showsUpNext) { UpNextSheet() }
+            .fullScreenCover(isPresented: $showsLyrics) {
+                if let lyrics { LyricsView(store: lyrics) }
+            }
         }
     }
 

@@ -8,6 +8,7 @@ public enum SonidoColor {
     public static let textTertiary = textPrimary.opacity(0.68)
     public static let fillSubtle = textPrimary.opacity(0.12)
     public static let fillSelected = textPrimary.opacity(0.16)
+    public static let lyricsVeil: Double = 0.4
     public static let hairline = Color.white.opacity(0.12)
     /// The only accent. Favorites only.
     public static let heart = Color(hex: 0xFF8FA3)
