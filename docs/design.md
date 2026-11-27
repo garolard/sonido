@@ -166,8 +166,10 @@ the heart.
 
 ## Where it lives
 
-- **SonidoKit (UI-free):** token values as plain types (no `Color`/`Font`), `AmbientPalette` +
-  extraction from artwork (CoreGraphics/ImageIO), palette caching.
-- **SwiftUI layer:** `Color`/`Font` bridges, view modifiers and the components above. Where this
-  shared SwiftUI code lives (per-target or a separate package target) is decided in the design-system
-  `/plan`.
+- **SonidoKit (UI-free):** `RGBA`, OKLab maths, contrast, `AmbientPalette` and its extraction
+  from artwork (CoreGraphics), `PaletteStore` (cache).
+- **SonidoDesign (SwiftUI, no UIKit):** fonts and their registration, every token
+  (`SonidoColor`, `Font.sonido`, `Spacing`, `Radius`, `Sizes`, `Elevation`, `Motion`),
+  `AmbientTint`, `AmbientBackground` and the components. Both apps link it.
+- **App targets:** screens only, built from SonidoDesign. Platform-only pieces (`TVFocusTile`,
+  the AirPlay picker) stay in their app target.

@@ -42,6 +42,9 @@
       ],
       "package-product-members": [
         {
+          "product-name": "SonidoDesign",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
           "product-name": "SonidoKit",
           "build-phase": { "build-phase": "frameworks" },
         },
@@ -88,6 +91,9 @@
       ],
       "package-product-members": [
         {
+          "product-name": "SonidoDesign",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
           "product-name": "SonidoKit",
           "build-phase": { "build-phase": "frameworks" },
         },

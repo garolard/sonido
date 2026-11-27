@@ -11,7 +11,7 @@ Product vision and priorities: `docs/vision.md`. Plex API notes: `docs/plex-api/
 |---|---|
 | `Sonido/` | iOS/iPadOS app target. Thin SwiftUI layer only. |
 | `SonidoTV/` | tvOS app target. Thin SwiftUI layer, focus-engine-first UX. |
-| `Packages/SonidoKit/` | Local Swift package: Plex client, models, playback, cache. All logic lives here. |
+| `Packages/SonidoKit/` | Local Swift package. `SonidoKit` target: Plex client, models, playback, cache, palette extraction; all logic lives here. `SonidoDesign` target: the SwiftUI design system (tokens, fonts, components). |
 | `docs/` | Vision, API notes, design language (`docs/design.md`). |
 | `plans/{feature}/` | `/plan` → `plan.md`, `/generate` → `implementation.md`. |
 | `scripts/` | Build/test/format/Plex helpers (below). |
@@ -31,6 +31,8 @@ Run `scripts/test.sh` after SonidoKit changes and `scripts/build.sh all` after a
 ## Architecture rules
 
 - **SonidoKit is UI-free**: no `SwiftUI`/`UIKit` imports. It must build and test on macOS.
+- **SonidoDesign** is the shared SwiftUI design system: tokens, fonts, `AmbientBackground` and
+  components. SwiftUI only, no UIKit (it builds on macOS), no app state or Plex calls.
 - App targets hold views and view state only. Shared view logic belongs in SonidoKit
   (`@Observable` models are fine there via `Observation`).
 - iOS and tvOS get separate views. Don't scatter `#if os(tvOS)` through shared views;
@@ -66,8 +68,8 @@ Non-negotiables:
   semibold.
 - **Hearting a track is the peak moment:** spring pop, particles, pink ring glow, toast with Undo,
   haptic. Respect Reduce Motion.
-- Never hardcode colours, sizes or fonts in views: use the design tokens (values in SonidoKit, no
-  SwiftUI there). Use the component names from `docs/design.md` (`AmbientBackground`,
+- Never hardcode colours, sizes or fonts in views: use the tokens and components from
+  `SonidoDesign`. Use the component names from `docs/design.md` (`AmbientBackground`,
   `ArtworkView`, `ProgressRing`, `MiniPlayer`, `TrackRow`, …).
 
 ## Secrets
