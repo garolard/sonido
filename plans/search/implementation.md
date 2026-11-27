@@ -25,8 +25,12 @@ Notes found while generating (they refine the plan):
   navigation bar stays (transparent background), which is the native behaviour.
 - The plan's "TrackRow moved unchanged" becomes "moved and extended"; Favorites keeps using it
   exactly as before (defaults: artist subtitle, duration accessory).
-- The iOS mockups show the search field morphing into the tab bar: that is what
-  `Tab(role: .search)` does on iOS 26+, nothing custom.
+- Fixed after step 5 (found on device): the iOS search field didn't show, because the Search
+  root hid its navigation bar and `.searchable` lives there. The bar now stays (transparent), the
+  field sits at the top of the screen (not in the tab bar as in the mockup: with a
+  `NavigationStack` inside `Tab(role: .search)`, iOS 27 places it in the navigation bar), and the
+  separate "Search" display title is gone since the field heads the screen. `SearchView` has a
+  `#Preview` of the tab to check this.
 
 ---
 

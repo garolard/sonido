@@ -3,7 +3,8 @@ import SonidoKit
 import SwiftUI
 
 /// The Search tab: recent searches while the field is empty, then tracks, artists and albums.
-/// Tapping a track plays only that track; results never become a queue.
+/// Tapping a track plays only that track; results never become a queue. The search field lives
+/// in the navigation bar, so the bar must stay visible (transparent) here.
 struct SearchView: View {
     @Environment(SearchStore.self) private var search
     @Environment(PlaybackEngine.self) private var engine
@@ -14,11 +15,6 @@ struct SearchView: View {
         NavigationStack(path: $path) {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
-                    Text("Search")
-                        .sonidoText(.display)
-                        .accessibilityAddTraits(.isHeader)
-                        .padding(.horizontal, Spacing.xs)
-                        .padding(.top, Spacing.screenTop)
                     if search.trimmedQuery.isEmpty {
                         recents
                     } else {
@@ -34,7 +30,7 @@ struct SearchView: View {
             .background { AmbientBackground() }
             .overlay { stateOverlay }
             .safeAreaInset(edge: .top) { errorBanner }
-            .toolbarVisibility(.hidden, for: .navigationBar)
+            .toolbarBackgroundVisibility(.hidden, for: .navigationBar)
             .navigationDestination(for: SearchRoute.self) { route in
                 switch route {
                 case .artist(let artist): ArtistView(artist: artist, tracks: search.trackList(for: artist))
@@ -68,7 +64,7 @@ struct SearchView: View {
                     .accessibilityLabel("Clear recent searches")
             }
             .padding(.horizontal, Spacing.xs)
-            .padding(.top, Spacing.xl)
+            .padding(.top, Spacing.md)
             ForEach(items, id: \.self) { query in
                 Button {
                     search.query = query
@@ -221,4 +217,23 @@ private struct ResultTile: View {
         .frame(width: size, alignment: .leading)
         .contentShape(.rect)
     }
+}
+
+#Preview("Search tab") {
+    let client = PlexClient(
+        baseURL: URL(string: "http://127.0.0.1:32400")!, token: "",
+        clientInfo: PlexClientInfo(identifier: "preview", deviceName: "Preview"))
+    let recents = {
+        let recents = RecentSearches(defaults: UserDefaults(suiteName: "SearchViewPreview")!)
+        recents.clear()
+        ["low tenants", "nocturnes", "bossa nova"].reversed().forEach(recents.add)
+        return recents
+    }()
+    TabView(selection: .constant(1)) {
+        Tab("Favorites", systemImage: "heart.fill", value: 0) { Color.clear }
+        Tab("Search", systemImage: "magnifyingglass", value: 1, role: .search) { SearchView() }
+    }
+    .environment(SearchStore(library: client, recents: recents))
+    .environment(FavoritesStore(library: client))
+    .environment(PlaybackEngine(player: AVQueueAudioPlayer()) { _ in nil })
 }
