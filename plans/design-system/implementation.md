@@ -479,8 +479,8 @@ struct TokenTests {
 
 ## Step 3: Ambient palette (SonidoKit)
 
-- [ ] Add the four `Ambient/` files and `PaletteTests.swift` (below).
-- [ ] `scripts/test.sh` passes.
+- [x] Add the four `Ambient/` files and `PaletteTests.swift` (below).
+- [x] `scripts/test.sh` passes.
 
 #### `Packages/SonidoKit/Sources/SonidoKit/Ambient/RGBA.swift`
 ```swift
