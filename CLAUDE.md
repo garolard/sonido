@@ -12,7 +12,7 @@ Product vision and priorities: `docs/vision.md`. Plex API notes: `docs/plex-api/
 | `Sonido/` | iOS/iPadOS app target. Thin SwiftUI layer only. |
 | `SonidoTV/` | tvOS app target. Thin SwiftUI layer, focus-engine-first UX. |
 | `Packages/SonidoKit/` | Local Swift package: Plex client, models, playback, cache. All logic lives here. |
-| `docs/` | Vision, API notes. |
+| `docs/` | Vision, API notes, design language (`docs/design.md`). |
 | `plans/{feature}/` | `/plan` → `plan.md`, `/generate` → `implementation.md`. |
 | `scripts/` | Build/test/format/Plex helpers (below). |
 
@@ -40,6 +40,35 @@ Run `scripts/test.sh` after SonidoKit changes and `scripts/build.sh all` after a
 - No third-party dependencies without asking first.
 - Tests use Swift Testing (`import Testing`, `@Test`, `#expect`), not XCTest.
 - Decode against **real** fixtures captured from the server (`scripts/plex.sh`), not handwritten JSON.
+
+## Design language: "Ambient"
+
+Full spec and token tables: `docs/design.md`. Read it before building or changing any view.
+Non-negotiables:
+
+- **The artwork is the room.** Backgrounds come from an `AmbientPalette` extracted from the current
+  artwork (tvOS browse: the focused item), rendered as a `MeshGradient` over a dark `ground`.
+  Fallback ground `#0D1B24`. No brand colour fills, no stock system look (no default `List`/`Form`
+  styling, no plain grouped backgrounds).
+- **Colour:** text `#F3F7F8` at 100 / 85 / 68% opacity (primary / secondary / tertiary). Fills are
+  that white at 12% (subtle) and 16% (selected). Hairlines are white at 12%. The only accent is heart
+  pink `#FF8FA3`, used **only** for favorites. Keep text ≥ 4.5:1: darken the palette, never the text.
+- **Type:** Syne ExtraBold for display only, Inter Regular/SemiBold for everything else. Sizes
+  iOS 32/17/15/13, tvOS 84(72)/28/22/18 via `Font.custom(_:size:relativeTo:)`. Times and counts
+  use `.monospacedDigit()`.
+- **Spacing:** 8-pt grid (4, 8, 12, 16, 24, 32, 48, 64, 80). iOS margin 24, tvOS margin 80.
+- **Shape:** artwork that is playing is a **circle**, other artwork is a rounded square (12 in rows,
+  24 tiles, 28 tvOS). Controls, chips, mini player and tabs are capsules. Sheets 32.
+- **Hierarchy:** the primary action is a white capsule with dark content. Secondary actions are
+  12% capsules. Glass (`.ultraThinMaterial`) only on floating layers: mini player, transport, sheets,
+  toasts.
+- **Shadows** are tinted from the palette, never black/grey. Tap targets ≥ 44 pt. SF Symbols,
+  semibold.
+- **Hearting a track is the peak moment:** spring pop, particles, pink ring glow, toast with Undo,
+  haptic. Respect Reduce Motion.
+- Never hardcode colours, sizes or fonts in views: use the design tokens (values in SonidoKit, no
+  SwiftUI there). Use the component names from `docs/design.md` (`AmbientBackground`,
+  `ArtworkView`, `ProgressRing`, `MiniPlayer`, `TrackRow`, …).
 
 ## Secrets
 

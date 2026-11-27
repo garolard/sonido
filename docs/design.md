@@ -1,0 +1,173 @@
+# Sonido design language: "Ambient"
+
+**The artwork becomes the room.** Every screen is lit by the colours of what's playing (or, on
+tvOS, what's focused). The chrome stays quiet: off-white text, glass capsules, one accent that
+only ever means "favorite". Sonido should feel native in how it behaves (gestures, focus engine,
+Dynamic Type, materials) but never look like a stock Apple app.
+
+Reference mockups (canvas, row "B+"): https://claude.ai/artifact/4StKmWoshzp9Qf2AWFfREU
+
+## Principles
+
+1. **Content is the colour.** No brand colour fills the UI. The background comes from the artwork.
+   With no artwork, use `ground.fallback`.
+2. **One accent, one meaning.** Heart pink is used only for favorites: the heart, the ring
+   while it celebrates, the favorites tab. Never for generic CTAs.
+3. **Round means playing.** Artwork is a circle when it's the current track (Now Playing, mini
+   player, the playing row). Everywhere else it's a rounded square.
+4. **Glass floats, nothing else.** Material is only for things over content: the mini player,
+   the transport capsule, sheets, toasts. Cards and rows are never glass.
+5. **Primary action is white.** The main action on a screen is a solid `text.primary` capsule with
+   `ground` content (Play, Pause, Play radio). Secondary actions are `fill.subtle` capsules.
+6. **Thumb zone.** Transport, the mini player, tabs and the screen's primary CTA live in the
+   bottom third on iPhone.
+7. **Never an empty screen.** Search shows recents, moods and "haven't played in a while".
+   Empty favorites explain how to heart a track.
+8. **Celebrate the heart.** Hearting a track is the app's peak moment and gets the strongest
+   feedback (see Motion).
+
+## Colour
+
+### Fixed tokens
+
+| Token | Value | Use |
+|---|---|---|
+| `ground.fallback` | `#0D1B24` | Background when there's no artwork palette |
+| `text.primary` | `#F3F7F8` | Titles, primary text, icons, primary button fill |
+| `text.secondary` | `text.primary` @ 85% | Artist lines, labels on glass |
+| `text.tertiary` | `text.primary` @ 68% | Durations, metadata, inactive icons |
+| `fill.subtle` | `text.primary` @ 12% | Secondary capsule buttons, chips, icon buttons |
+| `fill.selected` | `text.primary` @ 16% | Selected tab, playing row, selected chip |
+| `stroke.hairline` | `#FFFFFF` @ 12% | 1 pt border on glass and secondary capsules |
+| `glass.tint` | `ground` @ 55–72% over `.ultraThinMaterial` | Mini player, transport, sheets |
+| `heart` | `#FF8FA3` | Favorite accent on dark |
+| `heart.soft` | `#FF8FA3` @ 18% fill, `#FFC2CD` text | Favorites chip |
+| `heart.onLight` | `#D6336C` | Heart on light surfaces (toast) |
+| `toast.surface` | `text.primary` @ 94% | Toast background; content uses `ground` |
+
+Secondary and tertiary text are opacities, not separate greys, so they pick up the room's tint.
+
+### Ambient palette (derived per artwork)
+
+SonidoKit extracts an `AmbientPalette` from each artwork: `dominant`, `secondary`, `deep`
+(the darkest strong colour). It is cached with the artwork.
+
+| Role | Derivation | Mockup example (teal art) |
+|---|---|---|
+| `ground` | `dominant` in OKLCH, L clamped to 0.16–0.20, chroma ≤ 0.05 | `#0D1B24` |
+| `field.primary` | `dominant`, opacity 0.6–0.85 | `#0F6E68` |
+| `field.secondary` | `secondary`, opacity 0.25–0.45 | `#F2B8A0` |
+| `field.deep` | `deep`, opacity 0.9 | `#1B2A4A` |
+
+Rendering: on iOS/tvOS use `MeshGradient` (3×3) with the fields at off-centre points over
+`ground`. The mockups fake it with blurred circles. Fields drift slowly (one cycle ≈ 20 s).
+
+**Contrast guard:** `text.primary` must keep ≥ 4.5:1 against the lightest point of the background
+and `text.tertiary` ≥ 4.5:1 against `ground`. If a palette fails, darken the fields until it
+passes. Never lighten the text.
+
+Shadows are tinted: use `ground` darkened (or `dominant` for glows), never pure black or grey.
+
+## Typography
+
+Two families, used in strict roles:
+- **Syne ExtraBold (800):** display only (screen titles, the track title on Now Playing).
+  Tracking −2%.
+- **Inter Regular (400) / SemiBold (600):** everything else. No other weights.
+
+Fonts are bundled (both SIL OFL) and use `Font.custom(_:size:relativeTo:)` so Dynamic Type
+works. Numbers (times, counts) always use `.monospacedDigit()`.
+
+| Token | iOS | tvOS | Family / weight | Relative to |
+|---|---|---|---|---|
+| `display` | 32 | 84 (Now Playing) / 72 (browse hero) | Syne 800 | `.largeTitle` |
+| `title` | 17 | 28 | Inter 600 (400 for artist line) | `.headline` |
+| `body` | 15 | 22 | Inter 600 for row titles, 400 otherwise | `.subheadline` |
+| `caption` | 13 | 18 | Inter 400 / 600 | `.footnote` |
+
+Only these sizes, max 4 per screen, no in-between values. One exception: tvOS ambient mode
+uses title 36 / artist 22.
+
+## Spacing and layout
+
+8-point grid: **4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 80**. Nothing off-grid.
+
+| Token | iOS | tvOS |
+|---|---|---|
+| Screen margin | 24 (list containers 16 + 8 row inset) | 80 horizontal, 48 top |
+| Related gap (title → subtitle) | 4–8 | 8 |
+| Group gap (block → block) | 24–32 | 48–72 |
+| Row height | 64 | — |
+| Tile gap | — | 40 |
+
+Rule: if items inside a group are N apart, groups are at least 2N apart.
+
+## Shape
+
+| Token | Value |
+|---|---|
+| `radius.art.row` | 12 (48 pt art in rows) |
+| `radius.art.tile` | 24 iOS / 28 tvOS |
+| `radius.card` | 24 (mood tiles, info cards) |
+| `radius.sheet` | 32 (top corners) |
+| Capsules | Fully rounded: buttons, chips, mini player, transport, toast, tabs |
+| Playing art | Circle |
+
+## Sizes
+
+| Element | iOS | tvOS |
+|---|---|---|
+| Min tap target | 44 × 44 | focus engine |
+| Primary play/pause | 72 circle | — (remote) |
+| Transport prev/next | 56 | — |
+| Secondary icon button | 44–48 | — |
+| Capsule button height | 48 (56 for the screen CTA) | 48 tabs |
+| Chip height | 32 (36 tappable) | — |
+| Mini player | 72 high, 56 art with 3 pt ring | — |
+| Now Playing art | 272 circle inside a 320 ring (4 pt) | 380 circle inside a 440 ring (5 pt) |
+| Row art | 48 | — |
+| Browse tile | 2-col grid on iOS | 180, focused 220 |
+| Tab bar | Floating, 64 × 44 capsules, icon only | Top capsule tabs, text |
+
+## Elevation
+
+| Token | Spec |
+|---|---|
+| `shadow.art` | y 32, blur 64, `ground` darkened, 55% |
+| `shadow.float` | y 16, blur 40, `ground` darkened, 60% (mini player, toast) |
+| `glow.primary` | y 8–12, blur 24–32, `dominant` @ 35–55% (primary CTA) |
+| `glow.heart` | blur 48, spread 4, `heart` @ 55% (ring while celebrating) |
+| `highlight.inner` | 1 pt top inner line, white @ 80% (primary and heart buttons) |
+| tvOS focus | scale 1.0 → 1.22 (180 → 220), `shadow.art` + 4 pt `text.primary` @ 90% ring |
+
+## Iconography
+
+SF Symbols, semibold, rounded caps where a variant exists. `heart.fill` only for favorited
+state. Icons are `text.primary` (active) or `text.tertiary` (inactive). Nothing coloured except
+the heart.
+
+## Motion
+
+| Moment | Spec |
+|---|---|
+| Track change | Palette crossfades over 1.2 s, ease-in-out. Art morphs via `matchedGeometryEffect` |
+| Heart (peak) | Button spring (response 0.35, damping 0.5) to 1.08×; 5 particles burst out (0.5 s); ring turns `heart` + `glow.heart` for 1.5 s; toast "Favorite #N · synced to Plex" with Undo, 3 s; success haptic |
+| Mini player → Now Playing | Art grows from 56 circle to 272 circle (matched geometry) |
+| Ring progress | Continuous, linear, no easing |
+| tvOS focus | System focus spring; background re-tints to the focused tile's palette over 0.6 s |
+| tvOS ambient mode | After 30 s idle the chrome fades out (0.8 s), leaving only art, title and a progress line. Any remote input brings it back |
+| Reduce Motion | No particles, no drift, no art morph; palettes crossfade only |
+
+## Components (names to use in code)
+
+`AmbientBackground` · `ArtworkView(shape: .round | .rounded)` · `ProgressRing` ·
+`MiniPlayer` · `TransportCapsule` · `PrimaryCapsuleButton` · `SecondaryCapsuleButton` ·
+`Chip` · `TrackRow` · `Toast` · `MoodTile` · `GlassSheet` · `TVFocusTile`
+
+## Where it lives
+
+- **SonidoKit (UI-free):** token values as plain types (no `Color`/`Font`), `AmbientPalette` +
+  extraction from artwork (CoreGraphics/ImageIO), palette caching.
+- **SwiftUI layer:** `Color`/`Font` bridges, view modifiers and the components above. Where this
+  shared SwiftUI code lives (per-target or a separate package target) is decided in the design-system
+  `/plan`.
