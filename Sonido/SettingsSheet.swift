@@ -2,7 +2,8 @@ import SonidoDesign
 import SonidoKit
 import SwiftUI
 
-/// Settings, from the account menu: downloads and lyrics. Glass over the room.
+/// Settings, from the account menu: Plex server and library, downloads and lyrics. Glass over
+/// the room.
 struct SettingsSheet: View {
     @Environment(AppModel.self) private var model
     @Environment(AmbientTint.self) private var tint: AmbientTint?
@@ -16,6 +17,13 @@ struct SettingsSheet: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 header
+                if let session = model.session {
+                    section("Plex") {
+                        choiceRow("Server", value: session.server.name) { model.changeServer() }
+                        divider
+                        choiceRow("Library", value: session.section.title) { model.changeLibrary() }
+                    }
+                }
                 section("Downloads") {
                     Toggle(isOn: $settings.downloadsOverCellular) {
                         label("Download over cellular", detail: "When off, downloads wait for Wi-Fi.")
@@ -66,6 +74,17 @@ struct SettingsSheet: View {
             Task { await downloads?.networkRulesChanged() }
         }
         .onChange(of: settings.lrclibEnabled) { lyrics.reload() }
+        .fullScreenCover(
+            isPresented: Binding(get: { model.presentedSetup != nil }, set: { if !$0 { model.cancelSetup() } })
+        ) {
+            if let setup = model.presentedSetup {
+                ServerSetupView(
+                    setup: setup, onCancel: model.cancelSetup,
+                    favoritesPinned: downloads.map { $0.state(of: .favorites) != .notPinned } ?? false
+                )
+                .id(ObjectIdentifier(setup))
+            }
+        }
         .toggleStyle(.sonido)
         .foregroundStyle(SonidoColor.textPrimary)
         .presentationDetents([.medium, .large])
@@ -125,6 +144,28 @@ struct SettingsSheet: View {
             }
         }
         .padding(.vertical, Spacing.xs)
+    }
+
+    /// "Server   Home NAS  ›": opens the picker for it.
+    private func choiceRow(_ title: String, value: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: Spacing.md) {
+                label(title)
+                Spacer(minLength: 0)
+                Text(value)
+                    .sonidoText(.body)
+                    .foregroundStyle(SonidoColor.textTertiary)
+                    .lineLimit(1)
+                Image(systemName: "chevron.right")
+                    .font(.sonido(.caption, .semibold))
+                    .foregroundStyle(SonidoColor.textTertiary)
+            }
+            .frame(minHeight: Sizes.tapTarget)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityHint("Choose another \(title.lowercased())")
     }
 
     private var divider: some View {

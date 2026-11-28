@@ -29,7 +29,7 @@ struct LiveServerTests {
         let connection = try await discovery.connect(to: discovery.ownedServer(accountToken: token))
         let client = PlexClient(
             baseURL: connection.baseURL, token: connection.accessToken, clientInfo: http.clientInfo)
-        let section = try #require(MusicSection.primary(in: try await client.musicSections()))
+        let section = try #require(try await client.musicSections().first { !MusicSection.excludedTitles.contains($0.title) })
         let favorites = try await client.favorites(in: section)
         print("\(section.title): \(favorites.count) favorites, first: \(favorites.first?.title ?? "-")")
         #expect(!favorites.isEmpty)
@@ -40,7 +40,7 @@ struct LiveServerTests {
         let discovery = ServerDiscovery(http: http)
         let connection = try await discovery.connect(to: discovery.ownedServer(accountToken: token))
         let client = PlexClient(baseURL: connection.baseURL, token: connection.accessToken, clientInfo: http.clientInfo)
-        let section = try #require(MusicSection.primary(in: try await client.musicSections()))
+        let section = try #require(try await client.musicSections().first { !MusicSection.excludedTitles.contains($0.title) })
         let favorite = try #require(try await client.favorites(in: section).first)
         let word = try #require(favorite.title.split(separator: " ").map(String.init).max { $0.count < $1.count })
         let results = try await client.search(word, in: section)
@@ -55,7 +55,7 @@ struct LiveServerTests {
         let discovery = ServerDiscovery(http: http)
         let connection = try await discovery.connect(to: discovery.ownedServer(accountToken: token))
         let client = PlexClient(baseURL: connection.baseURL, token: connection.accessToken, clientInfo: http.clientInfo)
-        let section = try #require(MusicSection.primary(in: try await client.musicSections()))
+        let section = try #require(try await client.musicSections().first { !MusicSection.excludedTitles.contains($0.title) })
 
         let playlists = try await client.playlists()
         print("playlists: \(playlists.map(\.title))")
@@ -99,7 +99,7 @@ struct LivePlaybackTests {
         let discovery = ServerDiscovery(http: http)
         let connection = try await discovery.connect(to: discovery.ownedServer(accountToken: token))
         let client = PlexClient(baseURL: connection.baseURL, token: connection.accessToken, clientInfo: http.clientInfo)
-        let section = try #require(MusicSection.primary(in: try await client.musicSections()))
+        let section = try #require(try await client.musicSections().first { !MusicSection.excludedTitles.contains($0.title) })
         return (client, try await client.favorites(in: section))
     }
 
@@ -128,5 +128,12 @@ struct LivePlaybackTests {
         #expect(recorder.advanced == 1, "did not advance to the preloaded track")
         #expect(recorder.finished == 0)
         player.pause()
+    }
+}
+
+extension ServerDiscovery {
+    /// The dev account's own server.
+    func ownedServer(accountToken: String) async throws -> PlexServer {
+        try #require(try await servers(accountToken: accountToken).first(where: \.isOwned))
     }
 }

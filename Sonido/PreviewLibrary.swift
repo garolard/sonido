@@ -18,7 +18,8 @@ struct PreviewLibrary: LibraryService {
             artworkPath: nil, streamPath: nil, isFavorite: index % 3 == 0)
     }
 
-    func musicSections() async throws(PlexError) -> [MusicSection] { [MusicSection(id: "1", title: "Music")] }
+    static let section = MusicSection(id: "1", title: "Music")
+
     func favorites(in section: MusicSection) async throws(PlexError) -> [Track] { (0..<5).map(Self.track) }
     func setFavorite(_ isFavorite: Bool, trackID: String) async throws(PlexError) {}
     func search(_ query: String, in section: MusicSection, limit: Int) async throws(PlexError) -> SearchResults { .empty }
@@ -83,8 +84,8 @@ extension View {
         let library = PreviewLibrary()
         return
             self
-            .environment(LibraryStore(library: library, defaults: UserDefaults(suiteName: "SonidoPreview")!))
-            .environment(FavoritesStore(library: library))
+            .environment(LibraryStore(library: library, section: PreviewLibrary.section, defaults: UserDefaults(suiteName: "SonidoPreview")!))
+            .environment(FavoritesStore(library: library, section: PreviewLibrary.section))
             .environment(PlaybackEngine(player: AVQueueAudioPlayer()) { _ in nil })
     }
 }
@@ -112,7 +113,7 @@ extension View {
 
 #Preview("All artists") {
     NavigationStack {
-        ArtistListView(store: LibraryStore(library: PreviewLibrary(), defaults: UserDefaults(suiteName: "SonidoPreviewArtists")!).allArtists())
+        ArtistListView(store: LibraryStore(library: PreviewLibrary(), section: PreviewLibrary.section, defaults: UserDefaults(suiteName: "SonidoPreviewArtists")!).allArtists())
     }
     .previewLibraryEnvironment()
 }

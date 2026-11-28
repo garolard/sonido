@@ -14,7 +14,7 @@ public enum PlexError: Error, Equatable, Sendable {
     case invalidURL
     /// The sign-in code expired before it was entered at plex.tv/link.
     case pinExpired
-    /// The account has no Plex Media Server of its own.
+    /// The account has no Plex Media Server it can use (or not the one asked for).
     case noServer
     /// The server has no music library (other than excluded ones like Audiobooks).
     case noMusicLibrary

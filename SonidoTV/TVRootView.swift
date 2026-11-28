@@ -12,6 +12,9 @@ struct TVRootView: View {
                 .tint(SonidoColor.textPrimary)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .background { AmbientBackground() }
+        case .setup(let setup):
+            TVServerSetupView(setup: setup)
+                .id(ObjectIdentifier(setup))
         case .signedOut, .awaitingCode:
             TVSignInView()
         case .offline(let error):
@@ -25,6 +28,15 @@ struct TVRootView: View {
                 .environment(session.engine)
                 .environment(session.ambient)
                 .environment(\.artworkLoader, session.artwork)
+                // Change Server / Change Library from the account menu.
+                .fullScreenCover(
+                    isPresented: Binding(get: { model.presentedSetup != nil }, set: { if !$0 { model.cancelSetup() } })
+                ) {
+                    if let setup = model.presentedSetup {
+                        TVServerSetupView(setup: setup, onCancel: model.cancelSetup)
+                            .id(ObjectIdentifier(setup))
+                    }
+                }
         }
     }
 }

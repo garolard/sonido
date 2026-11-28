@@ -16,7 +16,7 @@ struct SearchStoreTests {
     /// A store whose debounce doesn't wait, with recents in a throwaway defaults suite.
     static func makeStore(_ library: StubLibrary) -> SearchStore {
         let defaults = UserDefaults(suiteName: "SearchStoreTests-\(UUID().uuidString)")!
-        return SearchStore(library: library, recents: RecentSearches(defaults: defaults), sleep: { _ in })
+        return SearchStore(library: library, section: .musica, recents: RecentSearches(defaults: defaults), sleep: { _ in })
     }
 
     /// Lets queued main-actor tasks run.
@@ -108,15 +108,6 @@ struct SearchStoreTests {
 
         store.didSelectResult()
         #expect(store.recents.items == ["night"])
-    }
-
-    @Test func noMusicLibraryFails() async throws {
-        let library = StubLibrary()
-        await library.set(sections: .success([]))
-        let store = Self.makeStore(library)
-        store.query = "night"
-        await store.settle()
-        #expect(store.state == .failed(.noMusicLibrary))
     }
 }
 

@@ -1,15 +1,10 @@
 import Foundation
 
-extension MusicSection {
-    /// Stands in for the library while offline (the real one may never have been loaded).
-    /// `RoutingLibrary` swaps it for the real one when the server is back.
-    public static let offline = MusicSection(id: "offline", title: "Downloads")
-}
-
 /// The library as far as the device knows it: what's downloaded, from the download manifest.
 /// Favorites are the downloaded favorites (with hearts made offline applied), Library is the
 /// pinned playlists and albums, and search looks through downloaded tracks. Artists aren't kept.
-/// Hearts go to `PendingActions`, to be sent when the server is back.
+/// Hearts go to `PendingActions`, to be sent when the server is back. The section argument is
+/// ignored: downloads are kept per server.
 public struct OfflineLibrary: LibraryService {
     private let manifest: @Sendable () async -> DownloadManifest
     private let pending: PendingActions
@@ -21,10 +16,6 @@ public struct OfflineLibrary: LibraryService {
 
     public init(engine: DownloadEngine, pending: PendingActions) {
         self.init(manifest: { await engine.snapshot }, pending: pending)
-    }
-
-    public func musicSections() async throws(PlexError) -> [MusicSection] {
-        [.offline]
     }
 
     /// Downloaded favorites, hearts made offline first (newest first), unhearted ones left out.

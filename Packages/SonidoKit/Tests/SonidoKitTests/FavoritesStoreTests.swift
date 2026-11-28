@@ -6,7 +6,7 @@ import Testing
 @Suite("Favorites store")
 struct FavoritesStoreTests {
     @Test func loadsRealFavorites() async throws {
-        let store = FavoritesStore(library: StubLibrary(favorites: .success(try StubLibrary.realFavorites())))
+        let store = FavoritesStore(library: StubLibrary(favorites: .success(try StubLibrary.realFavorites())), section: .musica)
         #expect(store.state == .idle)
         await store.refresh()
         #expect(store.state == .loaded)
@@ -17,7 +17,7 @@ struct FavoritesStoreTests {
     @Test func favoriteCountFollowsToggles() async throws {
         let tracks = try StubLibrary.realFavorites()
         let library = StubLibrary(favorites: .success(Array(tracks.dropFirst())))
-        let store = FavoritesStore(library: library)
+        let store = FavoritesStore(library: library, section: .musica)
         await store.refresh()
         let before = store.favoriteCount
         await store.toggleFavorite(tracks[0])
@@ -29,30 +29,14 @@ struct FavoritesStoreTests {
     }
 
     @Test func emptyLibrary() async {
-        let store = FavoritesStore(library: StubLibrary(favorites: .success([])))
+        let store = FavoritesStore(library: StubLibrary(favorites: .success([])), section: .musica)
         await store.refresh()
         #expect(store.isEmpty)
     }
 
-    @Test func noMusicLibrary() async {
-        let library = StubLibrary(favorites: .success([]))
-        await library.set(sections: .success([MusicSection(id: "5", title: "Audiolibros")]))
-        let store = FavoritesStore(library: library)
-        await store.refresh()
-        #expect(store.state == .failed(.noMusicLibrary))
-    }
-
-    @Test func sectionIsResolvedOnce() async throws {
-        let library = StubLibrary(favorites: .success(try StubLibrary.realFavorites()))
-        let store = FavoritesStore(library: library)
-        await store.refresh()
-        await store.refresh()
-        #expect(await library.sectionCalls == 1)
-    }
-
     @Test func failedRefreshKeepsExistingRows() async throws {
         let library = StubLibrary(favorites: .success(try StubLibrary.realFavorites()))
-        let store = FavoritesStore(library: library)
+        let store = FavoritesStore(library: library, section: .musica)
         await store.refresh()
         await library.set(favorites: .failure(.unreachable))
         await store.refresh()
@@ -62,7 +46,7 @@ struct FavoritesStoreTests {
 
     @Test func unheartFlipsImmediatelyAndKeepsRow() async throws {
         let library = StubLibrary(favorites: .success(try StubLibrary.realFavorites()))
-        let store = FavoritesStore(library: library)
+        let store = FavoritesStore(library: library, section: .musica)
         await store.refresh()
         let track = store.tracks[2]
         await store.toggleFavorite(track)
@@ -75,7 +59,7 @@ struct FavoritesStoreTests {
     @Test func failedToggleRollsBack() async throws {
         let library = StubLibrary(favorites: .success(try StubLibrary.realFavorites()))
         await library.failToggles(with: .unreachable)
-        let store = FavoritesStore(library: library)
+        let store = FavoritesStore(library: library, section: .musica)
         await store.refresh()
         let track = store.tracks[0]
         await store.toggleFavorite(track)
@@ -86,7 +70,7 @@ struct FavoritesStoreTests {
     @Test func refreshDropsUnheartedAndStaleCopiesFollowTheServer() async throws {
         let all = try StubLibrary.realFavorites()
         let library = StubLibrary(favorites: .success(all))
-        let store = FavoritesStore(library: library)
+        let store = FavoritesStore(library: library, section: .musica)
         await store.refresh()
         await store.toggleFavorite(all[0])
         await library.set(favorites: .success(Array(all.dropFirst())))
@@ -100,7 +84,7 @@ struct FavoritesStoreTests {
     @Test func trackHeartedElsewhereShowsAfterRefresh() async throws {
         let all = try StubLibrary.realFavorites()
         let library = StubLibrary(favorites: .success(Array(all.dropFirst())))
-        let store = FavoritesStore(library: library)
+        let store = FavoritesStore(library: library, section: .musica)
         await store.refresh()
         #expect(!store.isFavorite(all[0]))
         await library.set(favorites: .success(all))  // hearted in Plexamp meanwhile
@@ -109,7 +93,7 @@ struct FavoritesStoreTests {
     }
 
     @Test func heartingATrackOutsideTheList() async {
-        let store = FavoritesStore(library: StubLibrary(favorites: .success([])))
+        let store = FavoritesStore(library: StubLibrary(favorites: .success([])), section: .musica)
         let stranger = PlayQueueTests.tracks[0].with(isFavorite: false)
         await store.toggleFavorite(stranger)
         #expect(store.isFavorite(stranger))

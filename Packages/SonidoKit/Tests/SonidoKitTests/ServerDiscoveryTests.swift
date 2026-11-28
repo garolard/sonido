@@ -11,9 +11,9 @@ struct ServerDiscoveryTests {
         ServerDiscovery(http: PlexHTTP(transport: transport, clientInfo: PlexAuthTests.info))
     }
 
-    static func nas() async throws -> PlexResourceDTO {
+    static func nas() async throws -> PlexServer {
         try await discovery(StubTransport([.ok(try Fixture.data("plextv-resources"))]))
-            .ownedServer(accountToken: "account-token")
+            .server(id: nasID, accountToken: "account-token")
     }
 
     /// Answers `/identity` as the NAS for the given hosts and fails everything else.
@@ -24,24 +24,37 @@ struct ServerDiscoveryTests {
         }
     }
 
-    @Test func picksOwnedServerNotSharedOne() async throws {
+    @Test func listsOwnedThenSharedServersButNoClients() async throws {
         let transport = StubTransport([.ok(try Fixture.data("plextv-resources"))])
-        let server = try await Self.discovery(transport).ownedServer(accountToken: "account-token")
-        #expect(server.name == "Home NAS")
-        #expect(server.clientIdentifier == Self.nasID)
+        let servers = try await Self.discovery(transport).servers(accountToken: "account-token")
+        #expect(servers.map(\.name) == ["Home NAS", "Shared Server"])  // the Plexamp client is left out
+        #expect(servers.map(\.isOwned) == [true, false])
+        #expect(servers.map(\.owner) == [nil, "friend-user"])
+        #expect(servers.allSatisfy { $0.isOnline })
+        #expect(servers[0].id == Self.nasID)
+        #expect(servers[0].lastSeen == (try Date("2026-11-25T21:20:30Z", strategy: .iso8601)))
         let request = try #require(transport.recorded.first)
         #expect(request.value(forHTTPHeaderField: "X-Plex-Token") == "account-token")
         #expect(request.queryValue("includeHttps") == "1")
     }
 
-    @Test func noOwnedServer() async throws {
+    @Test func findsASharedServerByID() async throws {
+        let transport = StubTransport([.ok(try Fixture.data("plextv-resources"))])
+        let server = try await Self.discovery(transport)
+            .server(id: "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2", accountToken: "t")
+        #expect(server.name == "Shared Server")
+        #expect(server.resource.accessToken != nil)
+    }
+
+    @Test func noServerWithThatID() async throws {
         await #expect(throws: PlexError.noServer) {
-            try await Self.discovery(StubTransport([.ok(Data("[]".utf8))])).ownedServer(accountToken: "t")
+            try await Self.discovery(StubTransport([.ok(try Fixture.data("plextv-resources"))]))
+                .server(id: "gone", accountToken: "t")
         }
     }
 
     @Test func candidatesAreRankedLocalHTTPSFirstRelayLast() async throws {
-        let candidates = ServerDiscovery.candidates(for: try await Self.nas())
+        let candidates = ServerDiscovery.candidates(for: try await Self.nas().resource)
         #expect(candidates.map(\.rank) == candidates.map(\.rank).sorted())
         #expect(candidates.first?.url.scheme == "https")
         #expect(candidates.contains { $0.url.absoluteString == "http://192.168.0.10:32400" && $0.rank == 1 })

@@ -120,13 +120,13 @@ struct OfflineLibraryTests {
     @Test func favoritesAreTheDownloadedOnesWithOfflineHeartsApplied() async throws {
         let pending = PendingActions(file: temporaryFile())
         let library = library(pending: pending)
-        #expect(try await library.favorites(in: .offline).map(\.id) == ["1"])
+        #expect(try await library.favorites(in: .musica).map(\.id) == ["1"])
 
         // Hearting a downloaded track puts it first; unhearting takes it out.
         try await library.setFavorite(true, trackID: "5")
-        #expect(try await library.favorites(in: .offline).map(\.id) == ["5", "1"])
+        #expect(try await library.favorites(in: .musica).map(\.id) == ["5", "1"])
         try await library.setFavorite(false, trackID: "1")
-        let favorites = try await library.favorites(in: .offline)
+        let favorites = try await library.favorites(in: .musica)
         #expect(favorites.map(\.id) == ["5"])
         #expect(favorites.allSatisfy { $0.isFavorite })
         #expect(await pending.hearts.count == 2)
@@ -134,14 +134,14 @@ struct OfflineLibraryTests {
 
     @Test func searchMatchesEveryWordIgnoringCaseAndAccents() async throws {
         let library = library()
-        let results = try await library.search("cancion bomba", in: .offline, limit: 10)
+        let results = try await library.search("cancion bomba", in: .musica, limit: 10)
         #expect(results.tracks.map(\.id) == ["3"])
         #expect(results.albums.isEmpty)
         // Only downloaded tracks: track 4 is on the album but not on the device.
-        #expect(try await library.search("estereo", in: .offline, limit: 10).tracks.map(\.id) == ["3"])
-        #expect(try await library.search("señales", in: .offline, limit: 10).albums.map(\.id) == ["a"])
-        #expect(try await library.search("road", in: .offline, limit: 10).playlists.map(\.id) == ["p"])
-        #expect(try await library.search("  ", in: .offline, limit: 10) == .empty)
+        #expect(try await library.search("estereo", in: .musica, limit: 10).tracks.map(\.id) == ["3"])
+        #expect(try await library.search("señales", in: .musica, limit: 10).albums.map(\.id) == ["a"])
+        #expect(try await library.search("road", in: .musica, limit: 10).playlists.map(\.id) == ["p"])
+        #expect(try await library.search("  ", in: .musica, limit: 10) == .empty)
     }
 
     @Test func pinnedCollectionsListEveryTrackSoTheScreenCanDimTheMissingOnes() async throws {
@@ -152,13 +152,13 @@ struct OfflineLibraryTests {
         #expect(playlists.map(\.id) == ["p"])
         #expect(playlists.first?.trackCount == 2)
         #expect(try await library.tracks(ofPlaylist: playlists[0]).map(\.id) == ["1", "5"])
-        #expect(try await library.albums(in: .offline, sort: .title, limit: nil).items.first?.artist == "Bomba Estéreo")
+        #expect(try await library.albums(in: .musica, sort: .title, limit: nil).items.first?.artist == "Bomba Estéreo")
     }
 
     @Test func allTracksAreTheDownloadedOnesEachOnce() async throws {
-        let page = try await library().tracks(in: .offline, sort: .recentlyAdded, limit: nil)
+        let page = try await library().tracks(in: .musica, sort: .recentlyAdded, limit: nil)
         #expect(page.items.map(\.id) == ["1", "3", "5"])
-        #expect(try await library().artists(in: .offline, sort: .title, limit: nil).total == 0)
+        #expect(try await library().artists(in: .musica, sort: .title, limit: nil).total == 0)
     }
 }
 
@@ -176,16 +176,16 @@ struct RoutingLibraryTests {
     @Test func followsTheConnection() async throws {
         let online = StubLibrary(favorites: .success([track("online")]))
         let routing = RoutingLibrary(online: online, offline: offline())
-        #expect(try await routing.favorites(in: .offline).map(\.id) == ["online"])
+        #expect(try await routing.favorites(in: .musica).map(\.id) == ["online"])
         routing.setOnline(false)
-        #expect(try await routing.favorites(in: .offline).map(\.id) == ["offline"])
+        #expect(try await routing.favorites(in: .musica).map(\.id) == ["offline"])
     }
 
     @Test func aServerThatWentAwayIsAnsweredOfflineAndReported() async throws {
         let online = StubLibrary(favorites: .failure(.unreachable))
         let reported = Mutex(0)
         let routing = RoutingLibrary(online: online, offline: offline()) { reported.withLock { $0 += 1 } }
-        #expect(try await routing.favorites(in: MusicSection(id: "3", title: "Música")).map(\.id) == ["offline"])
+        #expect(try await routing.favorites(in: .musica).map(\.id) == ["offline"])
         #expect(!routing.isOnline)
         #expect(reported.withLock { $0 } == 1)
     }
@@ -193,21 +193,8 @@ struct RoutingLibraryTests {
     @Test func otherErrorsStillReachTheStore() async {
         let online = StubLibrary(favorites: .failure(.unauthorized))
         let routing = RoutingLibrary(online: online, offline: offline())
-        await #expect(throws: PlexError.unauthorized) { try await routing.favorites(in: .offline) }
+        await #expect(throws: PlexError.unauthorized) { try await routing.favorites(in: .musica) }
         #expect(routing.isOnline)
-    }
-
-    @Test func theOfflineSectionBecomesTheRealOneOnceBack() async throws {
-        let online = StubLibrary(favorites: .success([track("online")]))
-        let routing = RoutingLibrary(online: online, offline: offline(), isOnline: false)
-        // A cold launch offline: the stores only ever saw the stand-in.
-        let section = try #require(try await routing.musicSections().first)
-        #expect(section == .offline)
-        routing.setOnline(true)
-        #expect(try await routing.favorites(in: section).map(\.id) == ["online"])
-        #expect(await online.sectionCalls == 1)
-        _ = try await routing.favorites(in: section)
-        #expect(await online.sectionCalls == 1)
     }
 
     @Test func heartsMadeWhileTheServerIsGoneAreQueued() async throws {

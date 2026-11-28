@@ -21,18 +21,20 @@ public final class SearchStore {
     @ObservationIgnored private let debounce: Duration
     @ObservationIgnored private let sleep: @Sendable (Duration) async throws -> Void
     @ObservationIgnored private var task: Task<Void, Never>?
-    @ObservationIgnored private var section: MusicSection?
+    @ObservationIgnored private let section: MusicSection
 
     /// Results per kind (tracks, artists, albums).
     static let limit = 20
 
     public init(
         library: any LibraryService,
+        section: MusicSection,
         recents: RecentSearches,
         debounce: Duration = .milliseconds(250),
         sleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) }
     ) {
         self.library = library
+        self.section = section
         self.recents = recents
         self.debounce = debounce
         self.sleep = sleep
@@ -78,7 +80,7 @@ public final class SearchStore {
 
     private func run(_ query: String) async {
         do {
-            let found = try await library.search(query, in: resolveSection(), limit: Self.limit)
+            let found = try await library.search(query, in: section, limit: Self.limit)
             guard isCurrent(query) else { return }
             results = found
             resultsQuery = query
@@ -92,15 +94,6 @@ public final class SearchStore {
     /// A response may only land if nobody typed since it was asked for.
     private func isCurrent(_ query: String) -> Bool {
         !Task.isCancelled && trimmedQuery == query
-    }
-
-    private func resolveSection() async throws(PlexError) -> MusicSection {
-        if let section { return section }
-        guard let primary = MusicSection.primary(in: try await library.musicSections()) else {
-            throw .noMusicLibrary
-        }
-        section = primary
-        return primary
     }
 
     /// Waits for the pending search (tests).

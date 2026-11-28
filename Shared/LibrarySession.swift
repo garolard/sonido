@@ -6,6 +6,8 @@ import SonidoKit
 @MainActor
 final class LibrarySession {
     let server: ServerConnection
+    /// The music library chosen in setup.
+    let section: MusicSection
     let client: PlexClient
     let favorites: FavoritesStore
     let search: SearchStore
@@ -33,10 +35,11 @@ final class LibrarySession {
     /// `startsOffline`: the server didn't answer at launch, but there are downloads to play.
     /// `reconnect` finds the server again (the saved address, else plex.tv), or nil.
     init(
-        server: ServerConnection, client: PlexClient, settings: AppSettings, downloader: BackgroundDownloader?,
+        server: ServerConnection, section: MusicSection, client: PlexClient, settings: AppSettings, downloader: BackgroundDownloader?,
         startsOffline: Bool = false, reconnect: @escaping @Sendable () async -> ServerConnection? = { nil }
     ) {
         self.server = server
+        self.section = section
         self.client = client
         let downloadEngine = downloader.map { _ in
             DownloadEngine(directory: DownloadEngine.defaultDirectory(server: server.machineIdentifier))
@@ -61,9 +64,9 @@ final class LibrarySession {
         self.connectivity = connectivity
         self.routing = routing
         let library: any LibraryService = routing ?? client
-        favorites = FavoritesStore(library: library)
-        search = SearchStore(library: library, recents: RecentSearches())
-        self.library = LibraryStore(library: library)
+        favorites = FavoritesStore(library: library, section: section)
+        search = SearchStore(library: library, section: section, recents: RecentSearches())
+        self.library = LibraryStore(library: library, section: section)
         // Read when a lookup happens, so the Settings switch applies from the next track on.
         let lrclibEnabled: @Sendable () async -> Bool = { await MainActor.run { settings.lrclibEnabled } }
         let lyricsChain = FallbackLyricsService(

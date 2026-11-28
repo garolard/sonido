@@ -26,23 +26,50 @@ public struct SessionService: Sendable {
         try await auth.createPIN()
     }
 
-    /// Step 2: waits for the code to be entered, finds the server and saves everything.
-    public func completeSignIn(_ pin: PlexPIN) async throws(PlexError) -> ServerConnection {
-        let token = try await auth.waitForToken(pin)
-        let server = try await discovery.connect(to: discovery.ownedServer(accountToken: token))
-        account.accountToken = token
-        account.server = server
-        return server
+    /// Step 2: waits for the code to be entered and saves the account token. The server and
+    /// library are chosen next.
+    public func completeSignIn(_ pin: PlexPIN) async throws(PlexError) {
+        account.accountToken = try await auth.waitForToken(pin)
     }
 
-    /// On launch: reuse the saved address if it still answers, otherwise ask plex.tv again
-    /// (the server's IP may have changed). `nil` means the user has to sign in.
+    /// Every server the account can use, its own first.
+    public func servers() async throws(PlexError) -> [PlexServer] {
+        guard let token = account.accountToken else { throw .unauthorized }
+        return try await discovery.servers(accountToken: token)
+    }
+
+    /// Finds an address of `server` that answers. Saves nothing.
+    public func connect(to server: PlexServer) async throws(PlexError) -> ServerConnection {
+        try await discovery.connect(to: server)
+    }
+
+    /// The server's music libraries, without the ones that aren't music (Audiobooks).
+    public func musicSections(on server: ServerConnection) async throws(PlexError) -> [MusicSection] {
+        try await client(for: server).musicSections().filter { !MusicSection.excludedTitles.contains($0.title) }
+    }
+
+    /// Saves the server and library to use from now on.
+    public func choose(server: ServerConnection, section: MusicSection) {
+        account.server = server
+        account.musicSection = section
+    }
+
+    /// On launch and when reconnecting: reuse the saved address if it still answers, otherwise
+    /// ask plex.tv where that same server is now (its IP may have changed). `nil` when there's
+    /// no saved server, or the account can't use it any more (then it's forgotten, so the user
+    /// picks again).
     public func restoreSession() async throws(PlexError) -> ServerConnection? {
         guard let token = account.accountToken, let saved = account.server else { return nil }
         if await discovery.probe(saved.baseURL, token: saved.accessToken, expecting: saved.machineIdentifier) {
             return saved
         }
-        let server = try await discovery.ownedServer(accountToken: token)
+        let server: PlexServer
+        do {
+            server = try await discovery.server(id: saved.machineIdentifier, accountToken: token)
+        } catch .noServer {
+            account.server = nil
+            return nil
+        }
         let fresh = try await discovery.connect(to: server)
         account.server = fresh
         return fresh

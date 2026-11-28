@@ -221,8 +221,15 @@ duration. While the server is away, an "Offline · 312 downloaded tracks" captio
 Favorites' count line and sits above "Library", and tracks that aren't downloaded fade
 (`unavailable`). The heart toast then says "will sync to Plex". `PlayShuffleButtons` tightens its
 capsules, then drops their icons, rather than wrap a label onto two lines.
+`ServerSetupView` / `TVServerSetupView` (after sign-in, and from Settings / the tvOS account menu
+with Cancel) choose a server, then a music library, over the fallback room: a display title, then
+rows in a token card (iOS) or full-width capsules (tvOS) with a `server.rack` /
+`music.note.house` icon tile, the name, a tertiary detail ("Your server · Online", "Shared by
+friend-user · Last seen 3 days ago"), and a spinner while connecting, a checkmark on the current
+choice or a chevron. Switching libraries on the same server while Favorites is downloaded asks
+first ("Change Library?").
 `SettingsSheet` (account menu › Settings) is a glass sheet over the room with token-built cards,
-not a `Form`: Downloads ("Download over cellular" `SonidoToggleStyle` switch, storage used,
+not a `Form`: Plex (Server and Library rows that open `ServerSetupView`), Downloads ("Download over cellular" `SonidoToggleStyle` switch, storage used,
 Remove All Downloads) and Lyrics (the LRCLIB switch).
 
 ## Where it lives

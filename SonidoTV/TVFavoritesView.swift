@@ -104,6 +104,8 @@ struct TVFavoritesView: View {
                 .accessibilityLabel("Now playing: \(current.title)")
             }
             Menu {
+                Button("Change Server", systemImage: "server.rack") { model.changeServer() }
+                Button("Change Library", systemImage: "music.note.house") { model.changeLibrary() }
                 Button("Sign Out", role: .destructive) { model.signOut() }
             } label: {
                 Label(serverName, systemImage: "server.rack")
