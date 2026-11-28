@@ -16,7 +16,7 @@ Music only: library type `artist` (sectionType 8). Ignore movie/show/photo endpo
 ## Endpoints (fill in as we verify them against the real server)
 | Purpose | Endpoint | Verified |
 |---|---|---|
-| Music libraries | `GET /library/sections` (filter `type == "artist"`; use "Música" id 3, ignore "Audiolibros" id 5) | ✅ `sections.json` |
+| Music libraries | `GET /library/sections` (filter `type == "artist"`, then hide titles in `MusicSection.excludedTitles`, e.g. "Audiolibros" id 5; the user picks among the rest, "Música" id 3 on the dev server) | ✅ `sections.json` |
 | Artists | `GET /library/sections/{id}/all?type=8&sort=titleSort` (or `viewCount:desc`); 556 | ✅ `library-artists.json` |
 | Albums | `GET /library/sections/{id}/all?type=9&sort=titleSort` (or `addedAt:desc`); 741 | ✅ `library-albums.json` |
 | Tracks | `GET /library/sections/{id}/all?type=10&sort=addedAt:desc` (or `titleSort`, `viewCount:desc`); 981 | ✅ `library-tracks.json` |
@@ -41,9 +41,15 @@ Music only: library type `artist` (sectionType 8). Ignore movie/show/photo endpo
 | Download original file | `GET <Part.key>` (`/library/parts/{id}/{updatedAt}/file.m4a`) with `X-Plex-Token` as a **header** (never in the URL a background session keeps): 200 with `Content-Length`; `Range` gives 206 with `Content-Range: bytes a-b/total`. No token: 401 | ✅ |
 | Reachability | `GET /identity` (5 s timeout) | ✅ |
 | Auth (PIN flow) | `POST https://plex.tv/api/v2/pins`, poll `GET /api/v2/pins/{id}` | ☐ |
-| Server discovery | `GET https://plex.tv/api/v2/resources?includeHttps=1` | ☐ |
+| Server discovery | `GET https://plex.tv/api/v2/resources?includeHttps=1&includeRelay=1` → every device; servers have `server` in `provides`. Each server has its own `accessToken` and `connections` | ✅ `plextv-resources.json` |
 
 ## Findings
+- Resources list **shared servers** too: `owned: false`, `sourceTitle` = the owner's username, and an
+  `accessToken` for that server. Owned servers have `owned: true` and `sourceTitle: null`.
+  `presence` says whether plex.tv hears from the server now (it lags, so an absent server may
+  still answer); `lastSeenAt` is ISO 8601. Clients such as Plexamp are listed too (no `server` in
+  `provides`). Sonido saves the chosen server's `clientIdentifier` (= `/identity`
+  `machineIdentifier`) and looks it up by that when its saved address stops answering.
 - Server: Plex Media Server 1.43.5 on a QNAP NAS (QTS 5.2.8), Plex Pass active. **No sonic analysis** on this server (`/library/metadata/{id}/nearest` returns 404).
 - Favorite = `userRating > 4` (Plex's ❤️ Tracks rule: `track.userRating>>=4`, sorted by `lastRatedAt`). Hearting sets 10, unhearting sends -1. Use the filter, not the smart playlist: it doesn't depend on the playlist's title or id.
 - Filter operators: `>>=` is **strictly greater than** (`userRating>>=8` excludes 8).

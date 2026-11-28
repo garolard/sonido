@@ -26,7 +26,10 @@ the whole music library.
 
 ## v1 scope
 - In: favorites, browse/search, track radio, offline playback, synced and plain lyrics.
-- Out: CarPlay, multiple servers, the Audiobooks library (hidden), any non-music Plex content.
+- Choosing: after sign-in the user picks one server (their own or one shared with them) and one of
+  its music libraries; single choices are made without asking. Both can be changed in Settings.
+- Out: CarPlay, playing from several servers or libraries at once, the Audiobooks library (hidden),
+  any non-music Plex content.
 
 ## Library facts (dev server)
 - Music library "Música": ~556 artists / 741 albums / 981 tracks. Mostly individual tracks rather than full albums, on purpose. Don't build an album-centric UI.
