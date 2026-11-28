@@ -1,0 +1,66 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Test and publish unsigned IPAs
+    runs-on: xcode-27
+    timeout-minutes: 90
+
+    steps:
+      - name: Check out full history and tags
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Validate release tag
+        id: version
+        shell: bash
+        run: |
+          if [[ ! "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Release tags must use vMAJOR.MINOR.PATCH (for example v1.2.3)." >&2
+            exit 1
+          fi
+          echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Run SonidoKit tests
+        run: scripts/test.sh
+
+      - name: Build unsigned iOS IPA
+        run: scripts/package-unsigned-ipa.sh Sonido iOS Sonido "${{ steps.version.outputs.version }}" "$GITHUB_RUN_NUMBER" dist
+
+      - name: Build unsigned tvOS IPA
+        run: scripts/package-unsigned-ipa.sh SonidoTV tvOS SonidoTV "${{ steps.version.outputs.version }}" "$GITHUB_RUN_NUMBER" dist
+
+      - name: Generate changelog
+        run: scripts/generate-changelog.sh "$GITHUB_REF_NAME" dist/CHANGELOG.md
+
+      - name: Generate AltStore source
+        run: |
+          python3 scripts/generate-altstore-source.py \
+            --tag "$GITHUB_REF_NAME" \
+            --build-number "$GITHUB_RUN_NUMBER" \
+            --repository "$GITHUB_REPOSITORY" \
+            --ipa "dist/Sonido-${{ steps.version.outputs.version }}-iOS.ipa" \
+            --changelog dist/CHANGELOG.md \
+            --output dist/altstore-source.json
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --verify-tag \
+            --title "Sonido $GITHUB_REF_NAME" \
+            --notes-file dist/CHANGELOG.md \
+            dist/Sonido-*-iOS.ipa \
+            dist/Sonido-*-tvOS.ipa \
+            dist/CHANGELOG.md \
+            dist/altstore-source.json
