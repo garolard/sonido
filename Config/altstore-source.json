@@ -1,0 +1,32 @@
+{
+  "name": "Sonido",
+  "subtitle": "A focused music player for Plex.",
+  "description": "Sonido is a music-only Plex client for iPhone and iPad. Browse your library, play favorites, follow lyrics, and download music for offline listening.",
+  "iconURL": "https://raw.githubusercontent.com/garolard/sonido/main/Sonido/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+  "website": "https://github.com/garolard/sonido",
+  "tintColor": "#FF8FA3",
+  "nsfw": false,
+  "featuredApps": [
+    "com.devs4fun.sonido"
+  ],
+  "apps": [
+    {
+      "name": "Sonido",
+      "bundleIdentifier": "com.devs4fun.sonido",
+      "developerName": "Gabriel Ferreiro",
+      "subtitle": "A music-only Plex client for iPhone and iPad.",
+      "localizedDescription": "Listen to your personal Plex music library with favorites, browsing, search, lyrics, and offline downloads.",
+      "iconURL": "https://raw.githubusercontent.com/garolard/sonido/main/Sonido/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+      "tintColor": "#FF8FA3",
+      "category": "entertainment",
+      "versions": [],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Sonido connects to your Plex server on your local network to play your music."
+        }
+      }
+    }
+  ],
+  "news": []
+}
