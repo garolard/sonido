@@ -217,8 +217,8 @@ struct SearchView: View {
         Tab("Favorites", systemImage: "heart.fill", value: 0) { Color.clear }
         Tab("Search", systemImage: "magnifyingglass", value: 1, role: .search) { SearchView() }
     }
-    .environment(SearchStore(library: client, recents: recents))
-    .environment(LibraryStore(library: client))
-    .environment(FavoritesStore(library: client))
+    .environment(SearchStore(library: client, section: PreviewLibrary.section, recents: recents))
+    .environment(LibraryStore(library: client, section: PreviewLibrary.section))
+    .environment(FavoritesStore(library: client, section: PreviewLibrary.section))
     .environment(PlaybackEngine(player: AVQueueAudioPlayer()) { _ in nil })
 }

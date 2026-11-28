@@ -17,7 +17,7 @@ struct LibraryStoreTests {
         await library.set(tracksPage: .success(CatalogPage(items: tracks, total: 981)))
         await library.set(playlists: .success([Self.playlist]))
         await library.set(artistsPage: .success(CatalogPage(items: [Artist(id: "a", title: "A", artworkPath: nil)], total: 556)))
-        let store = LibraryStore(library: library, defaults: Self.defaults())
+        let store = LibraryStore(library: library, section: .musica, defaults: Self.defaults())
         #expect(store.isIdle)
 
         await store.refresh()
@@ -35,7 +35,7 @@ struct LibraryStoreTests {
         let library = StubLibrary()
         await library.set(playlists: .failure(.unreachable))
         await library.set(artistsPage: .success(CatalogPage(items: [Artist(id: "a", title: "A", artworkPath: nil)], total: 1)))
-        let store = LibraryStore(library: library, defaults: Self.defaults())
+        let store = LibraryStore(library: library, section: .musica, defaults: Self.defaults())
         await store.refresh()
         #expect(store.playlists.state == .failed(.unreachable))
         #expect(store.topArtists.state == .loaded)
@@ -44,8 +44,11 @@ struct LibraryStoreTests {
 
     @Test func everythingFailingIsAFailure() async throws {
         let library = StubLibrary()
-        await library.set(sections: .failure(.unreachable))
-        let store = LibraryStore(library: library, defaults: Self.defaults())
+        await library.set(tracksPage: .failure(.unreachable))
+        await library.set(playlists: .failure(.unreachable))
+        await library.set(artistsPage: .failure(.unreachable))
+        await library.set(albumsPage: .failure(.unreachable))
+        let store = LibraryStore(library: library, section: .musica, defaults: Self.defaults())
         await store.refresh()
         #expect(store.failure == .unreachable)
     }
@@ -54,7 +57,7 @@ struct LibraryStoreTests {
         let library = StubLibrary()
         let tracks = try StubLibrary.realFavorites()
         await library.set(trackList: .success(tracks))
-        let store = LibraryStore(library: library, defaults: Self.defaults())
+        let store = LibraryStore(library: library, section: .musica, defaults: Self.defaults())
 
         let artist = store.trackList(for: Artist(id: "10651", title: "Luis Miguel", artworkPath: nil))
         await artist.refresh()
@@ -79,7 +82,7 @@ struct LibraryStoreTests {
         }
         await library.set(artistsPage: .success(CatalogPage(items: artists, total: artists.count)))
         let defaults = Self.defaults()
-        let store = LibraryStore(library: library, defaults: defaults)
+        let store = LibraryStore(library: library, section: .musica, defaults: defaults)
 
         let list = store.allArtists()
         #expect(list.sort == .title)
@@ -97,11 +100,11 @@ struct LibraryStoreTests {
         #expect(await library.listingCalls.suffix(2) == ["artists title all", "artists mostPlayed all"])
 
         #expect(store.allArtists().sort == .mostPlayed)  // remembered
-        #expect(LibraryStore(library: library, defaults: Self.defaults()).allArtists().sort == .title)
+        #expect(LibraryStore(library: library, section: .musica, defaults: Self.defaults()).allArtists().sort == .title)
     }
 
     @Test func defaultSorts() {
-        let store = LibraryStore(library: StubLibrary(), defaults: Self.defaults())
+        let store = LibraryStore(library: StubLibrary(), section: .musica, defaults: Self.defaults())
         #expect(store.allAlbums().sort == .recentlyAdded)
         #expect(store.allTracks().sort == .recentlyAdded)
     }
