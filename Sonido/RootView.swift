@@ -13,6 +13,12 @@ struct RootView: View {
                 .tint(SonidoColor.textPrimary)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .background { AmbientBackground() }
+        case .setup:
+            // Placeholder until the pickers land.
+            ProgressView()
+                .tint(SonidoColor.textPrimary)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background { AmbientBackground() }
         case .signedOut, .awaitingCode:
             SignInView()
         case .offline(let error):
