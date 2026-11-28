@@ -30,6 +30,20 @@ jobs:
           fi
           echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
 
+      # The project targets iOS/tvOS 27.2, which needs the 27.2 SDKs. The runner
+      # image defaults to an older Xcode, so select 27.2 explicitly.
+      - name: Select Xcode 27.2
+        shell: bash
+        run: |
+          echo "Installed Xcodes:"; ls -d /Applications/Xcode*.app
+          xcode="$(ls -d /Applications/Xcode_27.2*.app 2>/dev/null | sort -V | tail -n 1)"
+          if [[ -z "$xcode" ]]; then
+            echo "Xcode 27.2 is not installed on this runner image." >&2
+            exit 1
+          fi
+          echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
+          DEVELOPER_DIR="$xcode/Contents/Developer" xcodebuild -version
+
       - name: Run SonidoKit tests
         run: scripts/test.sh
 
