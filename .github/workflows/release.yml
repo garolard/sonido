@@ -42,6 +42,28 @@ jobs:
       - name: Generate changelog
         run: scripts/generate-changelog.sh "$GITHUB_REF_NAME" dist/CHANGELOG.md
 
+      - name: Download previous AltStore source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          previous_source="$RUNNER_TEMP/previous-altstore-source.json"
+          status="$(curl --silent --show-error --location \
+            --output "$previous_source" \
+            --write-out "%{http_code}" \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/altstore-source.json")"
+
+          if [[ "$status" == "200" ]]; then
+            echo "Using source history from the latest release."
+          elif [[ "$status" == "404" ]]; then
+            cp Config/altstore-source.json "$previous_source"
+            echo "No previous source asset found; starting the version history."
+          else
+            echo "Could not download the previous AltStore source (HTTP $status)." >&2
+            exit 1
+          fi
+          echo "previous_source=$previous_source" >> "$GITHUB_ENV"
+
       - name: Generate AltStore source
         run: |
           python3 scripts/generate-altstore-source.py \
@@ -50,6 +72,7 @@ jobs:
             --repository "$GITHUB_REPOSITORY" \
             --ipa "dist/Sonido-${{ steps.version.outputs.version }}-iOS.ipa" \
             --changelog dist/CHANGELOG.md \
+            --previous-source "$previous_source" \
             --output dist/altstore-source.json
 
       - name: Create GitHub release
