@@ -16,11 +16,13 @@ public final class FavoritesStore {
     /// since the queue and Now Playing hold older copies of `Track`. Complete because the
     /// favorites request returns every hearted track in the library.
     private var favoriteIDs: Set<String> = []
-    @ObservationIgnored private var section: MusicSection?
+    @ObservationIgnored private let section: MusicSection
     @ObservationIgnored private let library: any LibraryService
 
-    public init(library: any LibraryService) {
+    /// `section`: the library chosen in setup.
+    public init(library: any LibraryService, section: MusicSection) {
         self.library = library
+        self.section = section
     }
 
     public var isEmpty: Bool { state == .loaded && tracks.isEmpty }
@@ -29,7 +31,6 @@ public final class FavoritesStore {
     public func refresh() async {
         if tracks.isEmpty { state = .loading }
         do {
-            let section = try await resolveSection()
             let fresh = try await library.favorites(in: section)
             tracks = fresh
             favoriteIDs = Set(fresh.map(\.id))
@@ -60,14 +61,5 @@ public final class FavoritesStore {
 
     private func setLocal(_ isFavorite: Bool, _ id: String) {
         if isFavorite { favoriteIDs.insert(id) } else { favoriteIDs.remove(id) }
-    }
-
-    private func resolveSection() async throws(PlexError) -> MusicSection {
-        if let section { return section }
-        guard let primary = MusicSection.primary(in: try await library.musicSections()) else {
-            throw .noMusicLibrary
-        }
-        section = primary
-        return primary
     }
 }

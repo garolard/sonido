@@ -4,11 +4,10 @@ import Testing
 
 @Suite("PlexClient")
 struct PlexClientTests {
-    @Test func musicSectionsKeepsOnlyMusicAndPrimarySkipsAudiobooks() async throws {
+    @Test func musicSectionsKeepsOnlyMusicLibraries() async throws {
         let client = PlexClient.stubbed(StubTransport([.ok(try Fixture.data("sections"))]))
         let sections = try await client.musicSections()
         #expect(Set(sections.map(\.title)) == ["Música", "Audiolibros"])
-        #expect(MusicSection.primary(in: sections) == MusicSection(id: "3", title: "Música"))
     }
 
     @Test func favoritesRequestUsesPlexHeartRule() async throws {

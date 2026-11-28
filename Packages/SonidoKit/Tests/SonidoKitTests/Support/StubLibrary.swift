@@ -4,10 +4,8 @@ import Foundation
 /// Library stub backed by the real fixtures. Searches can be held mid-flight to test ordering.
 actor StubLibrary: LibraryService {
     var favoritesResult: Result<[Track], PlexError>
-    var sectionsResult: Result<[MusicSection], PlexError> = .success([MusicSection(id: "3", title: "Música")])
     var setFavoriteError: PlexError?
     private(set) var setFavoriteCalls: [(Bool, String)] = []
-    private(set) var sectionCalls = 0
 
     var searchResults: [String: Result<SearchResults, PlexError>] = [:]
     private(set) var searchCalls: [String] = []
@@ -33,10 +31,6 @@ actor StubLibrary: LibraryService {
             .container.items.map(Track.init)
     }
 
-    func musicSections() async throws(PlexError) -> [MusicSection] {
-        sectionCalls += 1
-        return try sectionsResult.get()
-    }
     func favorites(in section: MusicSection) async throws(PlexError) -> [Track] { try favoritesResult.get() }
     func setFavorite(_ isFavorite: Bool, trackID: String) async throws(PlexError) {
         setFavoriteCalls.append((isFavorite, trackID))
@@ -89,7 +83,6 @@ actor StubLibrary: LibraryService {
     func set(albumsPage: Result<CatalogPage<Album>, PlexError>) { self.albumsPage = albumsPage }
 
     func set(favorites: Result<[Track], PlexError>) { favoritesResult = favorites }
-    func set(sections: Result<[MusicSection], PlexError>) { sectionsResult = sections }
     func failToggles(with error: PlexError?) { setFavoriteError = error }
     func set(search query: String, _ result: Result<SearchResults, PlexError>) { searchResults[query] = result }
     func set(trackList: Result<[Track], PlexError>) { trackListResult = trackList }
@@ -101,4 +94,9 @@ actor StubLibrary: LibraryService {
         heldQueries.remove(query)
         held.removeValue(forKey: query)?.resume()
     }
+}
+
+extension MusicSection {
+    /// The dev server's music library, as in the sections fixture.
+    static let musica = MusicSection(id: "3", title: "Música")
 }

@@ -45,8 +45,15 @@ final class AppModel {
             return
         }
         phase = .connecting
-        do {
+        do throws(PlexError) {
             if let server = try await sessionService.restoreSession() {
+                // Until the pickers arrive: saved before libraries were saved, take the first.
+                if sessionService.account.musicSection == nil {
+                    guard let section = try await sessionService.musicSections(on: server).first else {
+                        throw .noMusicLibrary
+                    }
+                    sessionService.choose(server: server, section: section)
+                }
                 becomeReady(with: server)
             } else {
                 phase = .signedOut
@@ -56,7 +63,9 @@ final class AppModel {
             phase = .signedOut
         } catch {
             // No server, but music on the device (airplane mode): open with the downloads.
-            if let saved = sessionService.account.server, await hasDownloads(for: saved) {
+            if let saved = sessionService.account.server, sessionService.account.musicSection != nil,
+                await hasDownloads(for: saved)
+            {
                 becomeReady(with: saved, offline: true)
             } else {
                 phase = .offline(error)
@@ -115,11 +124,12 @@ final class AppModel {
     }
 
     private func becomeReady(with server: ServerConnection, offline: Bool = false) {
+        guard let section = sessionService.account.musicSection else { return }
         signInError = nil
         let sessionService = sessionService
         phase = .ready(
             LibrarySession(
-                server: server, client: sessionService.client(for: server), settings: settings, downloader: downloader,
+                server: server, section: section, client: sessionService.client(for: server), settings: settings, downloader: downloader,
                 startsOffline: offline
             ) {
                 try? await sessionService.restoreSession()

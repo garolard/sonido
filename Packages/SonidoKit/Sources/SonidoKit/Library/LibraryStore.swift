@@ -23,13 +23,15 @@ public final class LibraryStore {
 
     @ObservationIgnored private let library: any LibraryService
     @ObservationIgnored private let defaults: UserDefaults
-    @ObservationIgnored private var section: MusicSection?
+    @ObservationIgnored private let section: MusicSection
 
     /// Items per shelf.
     public static let shelfSize = 20
 
-    public init(library: any LibraryService, defaults: UserDefaults = .standard) {
+    /// `section`: the library chosen in setup.
+    public init(library: any LibraryService, section: MusicSection, defaults: UserDefaults = .standard) {
         self.library = library
+        self.section = section
         self.defaults = defaults
     }
 
@@ -52,13 +54,7 @@ public final class LibraryStore {
     /// screen stay there while refreshing.
     public func refresh() async {
         markLoading()
-        let section: MusicSection
-        do {
-            section = try await resolveSection()
-        } catch {
-            fail(with: error)
-            return
-        }
+        let section = section
         let library = library
         let size = Self.shelfSize
         async let tracks = Self.result { () async throws(PlexError) in
@@ -84,8 +80,8 @@ public final class LibraryStore {
 
     /// An artist's tracks, most played first.
     public func trackList(for artist: Artist) -> TrackListStore {
-        TrackListStore { [library] () async throws(PlexError) -> [Track] in
-            try await library.tracks(ofArtist: artist, in: self.resolveSection())
+        TrackListStore { [library, section] () async throws(PlexError) -> [Track] in
+            try await library.tracks(ofArtist: artist, in: section)
         }
     }
 
@@ -108,8 +104,8 @@ public final class LibraryStore {
         CatalogListStore(
             defaultSort: .title, alphabetical: [.title], title: \.title, defaults: defaults,
             key: "librarySort.artists"
-        ) { [library] (sort: ArtistSort) async throws(PlexError) -> [Artist] in
-            try await library.artists(in: self.resolveSection(), sort: sort, limit: nil).items
+        ) { [library, section] (sort: ArtistSort) async throws(PlexError) -> [Artist] in
+            try await library.artists(in: section, sort: sort, limit: nil).items
         }
     }
 
@@ -118,8 +114,8 @@ public final class LibraryStore {
         CatalogListStore(
             defaultSort: .recentlyAdded, alphabetical: [.title], title: \.title, defaults: defaults,
             key: "librarySort.albums"
-        ) { [library] (sort: AlbumSort) async throws(PlexError) -> [Album] in
-            try await library.albums(in: self.resolveSection(), sort: sort, limit: nil).items
+        ) { [library, section] (sort: AlbumSort) async throws(PlexError) -> [Album] in
+            try await library.albums(in: section, sort: sort, limit: nil).items
         }
     }
 
@@ -128,8 +124,8 @@ public final class LibraryStore {
         CatalogListStore(
             defaultSort: .recentlyAdded, alphabetical: [.title], title: \.title, defaults: defaults,
             key: "librarySort.tracks"
-        ) { [library] (sort: TrackSort) async throws(PlexError) -> [Track] in
-            try await library.tracks(in: self.resolveSection(), sort: sort, limit: nil).items
+        ) { [library, section] (sort: TrackSort) async throws(PlexError) -> [Track] in
+            try await library.tracks(in: section, sort: sort, limit: nil).items
         }
     }
 
@@ -140,13 +136,6 @@ public final class LibraryStore {
         if playlists.items.isEmpty { playlists.state = .loading }
         if topArtists.items.isEmpty { topArtists.state = .loading }
         if recentAlbums.items.isEmpty { recentAlbums.state = .loading }
-    }
-
-    private func fail(with error: PlexError) {
-        recentTracks.state = .failed(error)
-        playlists.state = .failed(error)
-        topArtists.state = .failed(error)
-        recentAlbums.state = .failed(error)
     }
 
     private func apply<Item>(_ result: Result<[Item], PlexError>, to shelf: inout Shelf<Item>) {
@@ -167,14 +156,5 @@ public final class LibraryStore {
         } catch {
             return .failure(error)
         }
-    }
-
-    func resolveSection() async throws(PlexError) -> MusicSection {
-        if let section { return section }
-        guard let primary = MusicSection.primary(in: try await library.musicSections()) else {
-            throw .noMusicLibrary
-        }
-        section = primary
-        return primary
     }
 }
