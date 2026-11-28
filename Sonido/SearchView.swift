@@ -203,6 +203,7 @@ struct SearchView: View {
     }
 }
 
+#if DEBUG
 #Preview("Search tab") {
     let client = PlexClient(
         baseURL: URL(string: "http://127.0.0.1:32400")!, token: "",
@@ -222,3 +223,4 @@ struct SearchView: View {
     .environment(FavoritesStore(library: client, section: PreviewLibrary.section))
     .environment(PlaybackEngine(player: AVQueueAudioPlayer()) { _ in nil })
 }
+#endif
