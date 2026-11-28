@@ -1,7 +1,7 @@
 import Foundation
 
 /// What Sonido remembers between launches: the install's client id, the plex.tv account token
-/// and the chosen server connection.
+/// and the chosen server connection and music library.
 public struct AccountStore: Sendable {
     private let store: any SecureStore
 
@@ -9,6 +9,7 @@ public struct AccountStore: Sendable {
         static let clientIdentifier = "clientIdentifier"
         static let accountToken = "accountToken"
         static let server = "server"
+        static let musicSection = "musicSection"
     }
 
     public init(store: any SecureStore = KeychainStore()) {
@@ -30,15 +31,28 @@ public struct AccountStore: Sendable {
         nonmutating set { store.set(newValue.map { Data($0.utf8) }, for: Key.accountToken) }
     }
 
+    /// Setting a different server (another machine id) forgets the library, which belonged to
+    /// the old one. A new address for the same server keeps it.
     public var server: ServerConnection? {
         get { store.data(for: Key.server).flatMap { try? JSONDecoder().decode(ServerConnection.self, from: $0) } }
-        nonmutating set { store.set(newValue.flatMap { try? JSONEncoder().encode($0) }, for: Key.server) }
+        nonmutating set {
+            if newValue?.machineIdentifier != server?.machineIdentifier { musicSection = nil }
+            store.set(newValue.flatMap { try? JSONEncoder().encode($0) }, for: Key.server)
+        }
     }
 
-    public var isSignedIn: Bool { accountToken != nil && server != nil }
+    /// The library Sonido plays from, on `server`.
+    public var musicSection: MusicSection? {
+        get { store.data(for: Key.musicSection).flatMap { try? JSONDecoder().decode(MusicSection.self, from: $0) } }
+        nonmutating set { store.set(newValue.flatMap { try? JSONEncoder().encode($0) }, for: Key.musicSection) }
+    }
+
+    /// Signed in to plex.tv. A server and library may still have to be chosen.
+    public var isSignedIn: Bool { accountToken != nil }
 
     public func signOut() {
         accountToken = nil
         server = nil
+        musicSection = nil
     }
 }

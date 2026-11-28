@@ -79,7 +79,14 @@ final class AppModel {
                 do {
                     let pin = try await sessionService.startSignIn()
                     phase = .awaitingCode(pin)
-                    let server = try await sessionService.completeSignIn(pin)
+                    try await sessionService.completeSignIn(pin)
+                    // Until the pickers arrive: the first server and library.
+                    guard let first = try await sessionService.servers().first else { throw PlexError.noServer }
+                    let server = try await sessionService.connect(to: first)
+                    guard let section = try await sessionService.musicSections(on: server).first else {
+                        throw PlexError.noMusicLibrary
+                    }
+                    sessionService.choose(server: server, section: section)
                     becomeReady(with: server)
                     return
                 } catch PlexError.pinExpired {

@@ -1,7 +1,7 @@
 import Foundation
 
 /// A Plex music library ("artist" section).
-public struct MusicSection: Identifiable, Hashable, Sendable {
+public struct MusicSection: Identifiable, Hashable, Codable, Sendable {
     public let id: String
     public let title: String
 
