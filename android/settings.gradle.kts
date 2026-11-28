@@ -23,4 +23,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Sonido"
-include(":core", ":design", ":app", ":tv")
+include(":core", ":design", ":shared", ":app", ":tv")
