@@ -27,7 +27,7 @@ tool and sign them with their own Apple account. Signing, provisioning, and inst
 handled by the sideloading tool and the user's device setup.
 
 The AltStore Classic source lists the iOS app and is generated from
-[`Config/altstore-source.json`](../Config/altstore-source.json) for each release. Add this stable
+[`apple/Config/altstore-source.json`](../apple/Config/altstore-source.json) for each release. Add this stable
 URL to AltStore after the first release to get the latest source:
 
 ```text

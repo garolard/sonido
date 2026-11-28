@@ -9,24 +9,30 @@ Product vision and priorities: `docs/vision.md`. Plex API notes: `docs/plex-api/
 
 | Path | What |
 |---|---|
-| `Sonido/` | iOS/iPadOS app target. Thin SwiftUI layer only. |
-| `SonidoTV/` | tvOS app target. Thin SwiftUI layer, focus-engine-first UX. |
-| `Packages/SonidoKit/` | Local Swift package. `SonidoKit` target: Plex client, models, playback, cache, palette extraction; all logic lives here. `SonidoDesign` target: the SwiftUI design system (tokens, fonts, components). |
+| `apple/Sonido.xcodeproj` | Xcode project for both Apple apps. |
+| `apple/Sonido/` | iOS/iPadOS app target. Thin SwiftUI layer only. |
+| `apple/SonidoTV/` | tvOS app target. Thin SwiftUI layer, focus-engine-first UX. |
+| `apple/Shared/` | App-layer code compiled into both Apple targets. |
+| `apple/Config/` | `AppInfo.plist`, AltStore source template. |
+| `apple/Packages/SonidoKit/` | Local Swift package. `SonidoKit` target: Plex client, models, playback, cache, palette extraction; all logic lives here. `SonidoDesign` target: the SwiftUI design system (tokens, fonts, components). |
+| `android/` | Android + Android TV port (Kotlin/Compose). Placeholder for now, see `android/README.md`. |
+| `Config/` | Cross-platform dev config: `Secrets.example.env`, fixture redaction map. |
 | `docs/` | Vision, API notes, design language (`docs/design.md`). |
 | `plans/{feature}/` | `/plan` → `plan.md`, `/generate` → `implementation.md`. |
-| `scripts/` | Build/test/format/Plex helpers (below). |
+| `scripts/` | Build/test/format/Plex helpers (below); `scripts/apple/` holds Apple-only release scripts. |
 
 ## Commands
 
 ```bash
-scripts/build.sh [ios|tv|all]   # simulator builds, no signing, trimmed output
-scripts/test.sh [--filter X]    # SonidoKit tests via `swift test` on macOS (fast)
+scripts/build.sh [ios|tv|apple|android|all]   # simulator builds, no signing, trimmed output
+scripts/test.sh [apple|android|all] [args]     # apple: SonidoKit via `swift test` on macOS (fast)
 scripts/test-live.sh            # read-only live tests against plex.tv + dev server (dev.env)
-scripts/format.sh               # swift-format + canonicalise project.xcproj
+scripts/format.sh [apple|android|all]          # swift-format + canonicalise project.xcproj
 scripts/plex.sh <path> [name]   # GET against dev Plex server (dev.env); name → saves test fixture
 ```
 
-Run `scripts/test.sh` after SonidoKit changes and `scripts/build.sh all` after app/project changes.
+`all` (the default) covers every platform that exists; Android joins once `android/gradlew` does.
+Run `scripts/test.sh apple` after SonidoKit changes and `scripts/build.sh apple` after app/project changes.
 
 ## Architecture rules
 
@@ -82,8 +88,8 @@ Non-negotiables:
 
 ## Xcode project file (Xcode 27 text format)
 
-`Sonido.xcodeproj/project.xcproj` is a JSON-like text file. Edit it directly, then run
-`xcrun xcprojformatter --update Sonido.xcodeproj`. The formatter **silently drops unknown keys**,
+`apple/Sonido.xcodeproj/project.xcproj` is a JSON-like text file. Paths in it are relative to `apple/`.
+Edit it directly, then run `xcrun xcprojformatter --update apple/Sonido.xcodeproj`. The formatter **silently drops unknown keys**,
 so check your change survived it. Verified shapes:
 
 - Folder synced into a target: `{ "kind": "folder", "path": "X", "target-membership": [ "Target" ] }` in `files`.

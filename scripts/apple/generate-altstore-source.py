@@ -11,8 +11,8 @@ from pathlib import Path
 from urllib.parse import quote
 
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-TEMPLATE_PATH = REPO_ROOT / "Config" / "altstore-source.json"
+APPLE_ROOT = Path(__file__).resolve().parents[2] / "apple"
+TEMPLATE_PATH = APPLE_ROOT / "Config" / "altstore-source.json"
 APP_BUNDLE_ID = "com.devs4fun.sonido"
 MIN_IOS_VERSION = "27.2"
 

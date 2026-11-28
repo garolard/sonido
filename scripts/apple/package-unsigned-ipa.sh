@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Archive an iOS or tvOS app without a signing identity and wrap it as an IPA.
-# Usage: scripts/package-unsigned-ipa.sh <scheme> <platform> <app-name> <version> <build-number> <output-dir>
+# Usage: scripts/apple/package-unsigned-ipa.sh <scheme> <platform> <app-name> <version> <build-number> <output-dir>
 set -euo pipefail
 
 if [[ $# -ne 6 ]]; then
@@ -14,7 +14,7 @@ app_name=$3
 version=$4
 build_number=$5
 output_dir=$6
-repo_root=$(cd "$(dirname "$0")/.." && pwd)
+source "$(dirname "$0")/../lib.sh"
 
 case "$platform" in
   iOS|tvOS) ;;
@@ -39,9 +39,9 @@ trap 'rm -rf "$work_dir"' EXIT
 archive_path="$work_dir/$app_name.xcarchive"
 ipa_path="$output_dir/Sonido-$version-$platform.ipa"
 
-cd "$repo_root"
+cd "$ROOT"
 xcodebuild \
-  -project Sonido.xcodeproj \
+  -project "$XCODEPROJ" \
   -scheme "$scheme" \
   -configuration Release \
   -destination "generic/platform=$platform" \

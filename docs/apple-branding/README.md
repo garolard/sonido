@@ -7,7 +7,7 @@ Exportación basada en la propuesta elegida **12 · Artwork Room Asimétrica**. 
 - `iOS/AppIcon-1024.png`: PNG cuadrado de 1024 × 1024 px, recortado al arte.
 - `iOS/Assets.xcassets/AppIcon.appiconset`: set de icono de Xcode, compilado con `actool`.
 
-Copia `AppIcon.appiconset` dentro de `Sonido/Assets.xcassets` y selecciona `AppIcon` como fuente del icono del target iOS. El recorte anterior y el original están guardados en `source/`.
+Copia `AppIcon.appiconset` dentro de `apple/Sonido/Assets.xcassets` y selecciona `AppIcon` como fuente del icono del target iOS. El recorte anterior y el original están guardados en `source/`.
 
 ## tvOS
 
@@ -17,7 +17,7 @@ Copia `AppIcon.appiconset` dentro de `Sonido/Assets.xcassets` y selecciona `AppI
 - `tvOS/AppIcon-Layers-Preview-800x480.png`: vista compuesta de las dos capas.
 - `tvOS/layers/`: capas fuente y PNGs ya escalados.
 
-Copia `App Icon & Top Shelf Image.brandassets` dentro de `SonidoTV/Assets.xcassets` y selecciona el icono del catálogo para el target tvOS. El PNG apaisado es una vista plana; el catálogo conserva el efecto parallax.
+Copia `App Icon & Top Shelf Image.brandassets` dentro de `apple/SonidoTV/Assets.xcassets` y selecciona el icono del catálogo para el target tvOS. El PNG apaisado es una vista plana; el catálogo conserva el efecto parallax.
 
 ## Archivos maestros
 

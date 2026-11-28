@@ -45,13 +45,13 @@ jobs:
           DEVELOPER_DIR="$xcode/Contents/Developer" xcodebuild -version
 
       - name: Run SonidoKit tests
-        run: scripts/test.sh
+        run: scripts/test.sh apple
 
       - name: Build unsigned iOS IPA
-        run: scripts/package-unsigned-ipa.sh Sonido iOS Sonido "${{ steps.version.outputs.version }}" "$GITHUB_RUN_NUMBER" dist
+        run: scripts/apple/package-unsigned-ipa.sh Sonido iOS Sonido "${{ steps.version.outputs.version }}" "$GITHUB_RUN_NUMBER" dist
 
       - name: Build unsigned tvOS IPA
-        run: scripts/package-unsigned-ipa.sh SonidoTV tvOS SonidoTV "${{ steps.version.outputs.version }}" "$GITHUB_RUN_NUMBER" dist
+        run: scripts/apple/package-unsigned-ipa.sh SonidoTV tvOS SonidoTV "${{ steps.version.outputs.version }}" "$GITHUB_RUN_NUMBER" dist
 
       - name: Generate changelog
         run: scripts/generate-changelog.sh "$GITHUB_REF_NAME" dist/CHANGELOG.md
@@ -70,7 +70,7 @@ jobs:
           if [[ "$status" == "200" ]]; then
             echo "Using source history from the latest release."
           elif [[ "$status" == "404" ]]; then
-            cp Config/altstore-source.json "$previous_source"
+            cp apple/Config/altstore-source.json "$previous_source"
             echo "No previous source asset found; starting the version history."
           else
             echo "Could not download the previous AltStore source (HTTP $status)." >&2
@@ -80,7 +80,7 @@ jobs:
 
       - name: Generate AltStore source
         run: |
-          python3 scripts/generate-altstore-source.py \
+          python3 scripts/apple/generate-altstore-source.py \
             --tag "$GITHUB_REF_NAME" \
             --build-number "$GITHUB_RUN_NUMBER" \
             --repository "$GITHUB_REPOSITORY" \
