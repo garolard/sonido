@@ -15,7 +15,7 @@ Product vision and priorities: `docs/vision.md`. Plex API notes: `docs/plex-api/
 | `apple/Shared/` | App-layer code compiled into both Apple targets. |
 | `apple/Config/` | `AppInfo.plist`, AltStore source template. |
 | `apple/Packages/SonidoKit/` | Local Swift package. `SonidoKit` target: Plex client, models, playback, cache, palette extraction; all logic lives here. `SonidoDesign` target: the SwiftUI design system (tokens, fonts, components). |
-| `android/` | Android + Android TV port (Kotlin/Compose). Placeholder for now, see `android/README.md`. |
+| `android/` | Android + Android TV port (Gradle, Kotlin/Compose): `core` (UI-free, = SonidoKit), `design` (= SonidoDesign), `app`, `tv`. See `android/README.md`. |
 | `Config/` | Cross-platform dev config: `Secrets.example.env`, fixture redaction map. |
 | `docs/` | Vision, API notes, design language (`docs/design.md`). |
 | `plans/{feature}/` | `/plan` → `plan.md`, `/generate` → `implementation.md`. |
@@ -47,6 +47,10 @@ Run `scripts/test.sh apple` after SonidoKit changes and `scripts/build.sh apple`
   SonidoKit does not. Networking/decoding off the main actor, use `actor`s for shared mutable state.
 - No third-party dependencies without asking first.
 - Tests use Swift Testing (`import Testing`, `@Test`, `#expect`), not XCTest.
+- Android mirrors these rules: `:core` has no Android/Compose imports and tests on the JVM
+  (JUnit Jupiter, same test names as the Swift tests); `:design` is Compose only; `app`/`tv` are
+  separate screens. Material 3 Expressive supplies structure and motion only: no dynamic colour,
+  the colour scheme is mapped from the Ambient tokens.
 - Decode against **real** fixtures captured from the server (`scripts/plex.sh`), not handwritten JSON.
 
 ## Design language: "Ambient"
