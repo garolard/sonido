@@ -16,15 +16,20 @@ public struct ServerConnection: Codable, Sendable, Equatable {
     }
 }
 
-struct PlexResourceDTO: Decodable {
+struct PlexResourceDTO: Decodable, Sendable {
     let name: String
     let clientIdentifier: String
     let provides: String
     let owned: Bool?
+    /// The owner's username, for servers shared with this account.
+    let sourceTitle: String?
+    /// Whether plex.tv hears from the server right now. Can lag behind reality.
+    let presence: Bool?
+    let lastSeenAt: String?
     let accessToken: String?
     let connections: [Connection]?
 
-    struct Connection: Decodable {
+    struct Connection: Decodable, Sendable {
         let `protocol`: String
         let address: String
         let port: Int
@@ -42,7 +47,47 @@ struct PlexIdentityDTO: Decodable {
     enum CodingKeys: String, CodingKey { case container = "MediaContainer" }
 }
 
-/// Finds the user's server via plex.tv and picks the best address that actually answers.
+/// A Plex Media Server the account can use: its own, or one shared with it.
+public struct PlexServer: Identifiable, Hashable, Sendable {
+    /// The server's machine identifier.
+    public let id: String
+    public let name: String
+    /// Who shared it; nil for the account's own servers.
+    public let owner: String?
+    public let isOwned: Bool
+    /// plex.tv's last word on whether the server is up. It can be stale, so offline servers
+    /// may still be tried.
+    public let isOnline: Bool
+    public let lastSeen: Date?
+    let resource: PlexResourceDTO
+
+    init(_ resource: PlexResourceDTO) {
+        self.resource = resource
+        id = resource.clientIdentifier
+        name = resource.name
+        owner = resource.sourceTitle
+        isOwned = resource.owned == true
+        isOnline = resource.presence ?? false
+        lastSeen = resource.lastSeenAt.flatMap { try? Date($0, strategy: .iso8601) }
+    }
+
+    /// For tests and previews: a server with no addresses.
+    public init(id: String, name: String, owner: String? = nil, isOnline: Bool = true, lastSeen: Date? = nil) {
+        self.init(
+            PlexResourceDTO(
+                name: name, clientIdentifier: id, provides: "server", owned: owner == nil, sourceTitle: owner,
+                presence: isOnline, lastSeenAt: lastSeen.map { $0.formatted(.iso8601) }, accessToken: nil,
+                connections: nil))
+    }
+
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.id == rhs.id && lhs.name == rhs.name && lhs.owner == rhs.owner && lhs.isOnline == rhs.isOnline
+    }
+
+    public func hash(into hasher: inout Hasher) { hasher.combine(id) }
+}
+
+/// Finds the user's servers via plex.tv and picks the best address that actually answers.
 struct ServerDiscovery: Sendable {
     let http: PlexHTTP
     var plexTV = URL(string: "https://plex.tv")!
@@ -54,13 +99,24 @@ struct ServerDiscovery: Sendable {
         let rank: Int
     }
 
-    /// The user's own server (single-server app: the first owned one).
-    func ownedServer(accountToken: String) async throws(PlexError) -> PlexResourceDTO {
+    /// Every server the account can use: its own first, then shared ones, each group by name.
+    func servers(accountToken: String) async throws(PlexError) -> [PlexServer] {
         let url = try plexTV.plexURL(
             path: "/api/v2/resources",
             query: [URLQueryItem(name: "includeHttps", value: "1"), URLQueryItem(name: "includeRelay", value: "1")])
         let resources = try await http.decode([PlexResourceDTO].self, from: http.request(.get, url, token: accountToken))
-        guard let server = resources.first(where: { $0.isServer && $0.owned == true }) else { throw .noServer }
+        return resources.filter(\.isServer).map(PlexServer.init).sorted {
+            if $0.isOwned != $1.isOwned { return $0.isOwned }
+            return $0.name.localizedStandardCompare($1.name) == .orderedAscending
+        }
+    }
+
+    /// The server with this machine identifier as plex.tv lists it now (its addresses may have
+    /// changed). `.noServer` when the account can't use it any more.
+    func server(id: String, accountToken: String) async throws(PlexError) -> PlexServer {
+        guard let server = try await servers(accountToken: accountToken).first(where: { $0.id == id }) else {
+            throw .noServer
+        }
         return server
     }
 
@@ -85,7 +141,8 @@ struct ServerDiscovery: Sendable {
 
     /// Probes every candidate in parallel and returns the best-ranked one that answers as the
     /// right server. Returns as soon as no pending candidate could beat the best answer so far.
-    func connect(to server: PlexResourceDTO) async throws(PlexError) -> ServerConnection {
+    func connect(to server: PlexServer) async throws(PlexError) -> ServerConnection {
+        let server = server.resource
         guard let token = server.accessToken else { throw .unauthorized }
         let candidates = Self.candidates(for: server)
         let best = await withTaskGroup(of: (Candidate, Bool).self) { group -> Candidate? in

@@ -29,7 +29,7 @@ public struct SessionService: Sendable {
     /// Step 2: waits for the code to be entered, finds the server and saves everything.
     public func completeSignIn(_ pin: PlexPIN) async throws(PlexError) -> ServerConnection {
         let token = try await auth.waitForToken(pin)
-        let server = try await discovery.connect(to: discovery.ownedServer(accountToken: token))
+        let server = try await discovery.connect(to: ownedServer(accountToken: token))
         account.accountToken = token
         account.server = server
         return server
@@ -42,10 +42,17 @@ public struct SessionService: Sendable {
         if await discovery.probe(saved.baseURL, token: saved.accessToken, expecting: saved.machineIdentifier) {
             return saved
         }
-        let server = try await discovery.ownedServer(accountToken: token)
+        let server = try await ownedServer(accountToken: token)
         let fresh = try await discovery.connect(to: server)
         account.server = fresh
         return fresh
+    }
+
+    private func ownedServer(accountToken: String) async throws(PlexError) -> PlexServer {
+        guard let server = try await discovery.servers(accountToken: accountToken).first(where: \.isOwned) else {
+            throw .noServer
+        }
+        return server
     }
 
     public func signOut() {

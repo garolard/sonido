@@ -130,3 +130,10 @@ struct LivePlaybackTests {
         player.pause()
     }
 }
+
+extension ServerDiscovery {
+    /// The dev account's own server.
+    func ownedServer(accountToken: String) async throws -> PlexServer {
+        try #require(try await servers(accountToken: accountToken).first(where: \.isOwned))
+    }
+}
