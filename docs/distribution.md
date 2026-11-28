@@ -34,5 +34,8 @@ URL to AltStore after the first release to get the latest source:
 https://github.com/garolard/sonido/releases/latest/download/altstore-source.json
 ```
 
+Each release prepends its version to the source's `versions` array and retains prior entries, so
+AltStore can detect updates and offer an older compatible version when needed.
+
 The tvOS IPA remains available as a GitHub release asset and is not listed in the iOS AltStore
 source.
