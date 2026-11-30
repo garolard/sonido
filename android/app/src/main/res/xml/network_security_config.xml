@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plain HTTP is allowed because a Plex server on the LAN is reached by IP when plex.direct DNS
+     is blocked by the router (ServerDiscovery's http://<lan-ip>:32400 fallback), as iOS's
+     NSAllowsLocalNetworking. Android can't scope this to private IP ranges, so it's app-wide;
+     every other Plex address is HTTPS. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

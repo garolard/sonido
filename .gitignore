@@ -10,8 +10,15 @@ build/
 
 # SwiftPM
 .swiftpm/
-Packages/*/.build/
-Packages/*/.swiftpm/
+apple/Packages/*/.build/
+apple/Packages/*/.swiftpm/
+
+# Gradle / Android Studio
+.gradle/
+local.properties
+.idea/
+*.iml
+.kotlin/
 
 # Secrets — never commit
 .env
@@ -23,3 +30,6 @@ Config/fixture-redactions.local.txt
 # Tooling
 .codegraph/
 graphify-out/
+
+# Python
+__pycache__/

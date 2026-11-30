@@ -35,6 +35,8 @@ Music only: library type `artist` (sectionType 8). Ignore movie/show/photo endpo
 | Search | `GET /hubs/search?query={q}&limit={n}` → one hub per type. `sectionId` is **ignored** (returns movies, shows, actors… from every library): keep hubs `artist`/`album`/`track` and items with `librarySectionID` = the music section. Word matching on titles, accent/case-insensitive, typo-tolerant | ✅ `hubs-search.json` |
 | Artist's tracks | `GET /library/sections/{id}/all?type=10&artist.id={artistId}&sort=viewCount:desc` | ✅ `artist-tracks.json` |
 | Album's tracks | `GET /library/metadata/{albumId}/children` (album order) | ✅ `album-children.json` |
+| Record labels | `GET /library/sections/{id}/studio?type=9` → `Directory[] {key, title}`. A label is the album's `studio` (UI: "Record Label"); tracks have none. Use `title` (`key` is double-percent-encoded). Includes a `[no label]` placeholder | ✅ `library-labels.json` |
+| Albums by label | `GET /library/sections/{id}/all?type=9&studio={a},{b}&sort=year:desc`. Each value is a case-insensitive **substring** (`RCA` also returns "Arcade"), comma = OR; not accent-insensitive, word order matters. `studio==` is unreliable (`studio==RCA` → 0): match exactly client-side | ✅ `albums-by-label.json` |
 | ~~Section search~~ | `GET /library/sections/{id}/search?type=10&query=…` returns nothing: don't use | ✅ |
 | Progress | `GET /:/timeline?ratingKey=&key=/library/metadata/{id}&state=playing\|paused\|stopped&time=&duration=` (ms). playing → stopped near the end increments `viewCount` by itself | ✅ |
 | Scrobble | `GET /:/scrobble?key={ratingKey}&identifier=com.plexapp.plugins.library` → 200, `viewCount` +1, `lastViewedAt` now. Only for plays made offline: online plays are counted by the timeline, so scrobbling them too would double-count. Tested live once, with the user's OK | ✅ |
@@ -60,6 +62,7 @@ Music only: library type `artist` (sectionType 8). Ignore movie/show/photo endpo
 - Paging needs **both** `X-Plex-Container-Start` and `X-Plex-Container-Size`; `Size` alone is ignored (the whole list comes back).
 - `GET /library/sections/{id}/recentlyAdded` returns albums, not tracks: use `type=10&sort=addedAt:desc` for recent tracks.
 - Plex's built-in ❤️ Tracks is the smart playlist whose rule is only `track.userRating>>=4` (Fresh ❤️ adds a date filter). Sonido hides it from playlists, since the Favorites tab is that list.
+- `/hubs/search` has no label hub: Sonido matches the query against the label list itself (every word starts a label word, any order, accent-insensitive), then fetches those labels' albums with `studio=`. The `label` filter is Plex's user tags, not record labels.
 - Search's `playlist` hub items have no `librarySectionID`; filter on `playlistType == "audio"`.
 - Responses are paged with `X-Plex-Container-Start` / `X-Plex-Container-Size`. Use `Size=0` to get just `totalSize`.
 - After a metadata refresh, a local `.lrc` or `.txt` sidecar appears in

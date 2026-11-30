@@ -22,7 +22,7 @@ lines since the repo is public), `lrclib-not-found.json`.
 
 - **Identification (required):** `User-Agent: Sonido v<version> (https://github.com/garolard/sonido)`.
 - **Registered app:** `Lrclib-App-Id`, from the developer portal (https://lrclib.net/developers).
-  The client-side App ID is public by design and ships in `Config/AppInfo.plist` (`LRCLIBAppID`).
+  The client-side App ID is public by design and ships in `apple/Config/AppInfo.plist` (`LRCLIBAppID`).
   Limits are roughly 180 requests a minute per IP and 6,000 a minute app-wide (90 per IP
   unregistered, 45 for unidentified clients).
 - **429 / 503** carry `Retry-After`, which must be honoured: the client sends nothing until it

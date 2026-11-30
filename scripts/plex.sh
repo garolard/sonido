@@ -2,9 +2,10 @@
 # Query the dev Plex server with credentials from dev.env (gitignored).
 # Usage: scripts/plex.sh /library/sections            → pretty JSON to stdout
 #        scripts/plex.sh /library/sections sections   → also saves fixture
-#                                                      Packages/SonidoKit/Tests/SonidoKitTests/Fixtures/sections.json
+#                                                      apple/Packages/SonidoKit/Tests/SonidoKitTests/Fixtures/sections.json
 set -euo pipefail
-cd "$(dirname "$0")/.."
+source "$(dirname "$0")/lib.sh"
+cd "$ROOT"
 [[ -f dev.env ]] || { echo "missing dev.env (see Config/Secrets.example.env)"; exit 1; }
 set -a; source dev.env; set +a
 PLEX_URL=${PLEX_LAN_URL:?PLEX_LAN_URL not set in dev.env}
@@ -18,6 +19,6 @@ out=$(curl -fsS -H "Accept: application/json" \
 echo "$out"
 if [[ -n "${2:-}" ]]; then
   # The repo is public: strip the token, ids, names, addresses and file paths before saving.
-  echo "$out" | python3 -I scripts/redact-fixture.py > "Packages/SonidoKit/Tests/SonidoKitTests/Fixtures/$2.json"
+  echo "$out" | python3 -I scripts/redact-fixture.py > "$FIXTURES/$2.json"
   echo "saved fixture: $2.json" >&2
 fi

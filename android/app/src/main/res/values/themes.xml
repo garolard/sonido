@@ -1,0 +1,8 @@
+<resources>
+    <!-- Only what the window shows before Compose draws: always dark, the fallback ground, no
+         action bar. Everything else is SonidoTheme (design module). -->
+    <style name="Theme.Sonido" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/ground</item>
+        <item name="android:windowSplashScreenBackground">@color/ground</item>
+    </style>
+</resources>

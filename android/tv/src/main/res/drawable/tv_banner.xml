@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Placeholder 320×180 launcher banner: the fallback room's slabs (bands set). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <path android:fillColor="#0D1B24" android:pathData="M0,0h320v180h-320z" />
+    <path android:fillColor="#19284A" android:pathData="M80,94L432,94L352,202L-16,202Z" />
+    <path android:fillColor="#0E5553" android:pathData="M0,-9L336,-9L240,81L-112,81Z" />
+    <path android:fillColor="#5D524F" android:pathData="M256,72L416,72L352,90L128,90Z" />
+</vector>
