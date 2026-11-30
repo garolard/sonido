@@ -184,3 +184,20 @@ extension ServerDiscovery {
         try #require(try await servers(accountToken: accountToken).first(where: \.isOwned))
     }
 }
+
+/// The real player, no server needed.
+@MainActor
+@Suite("AVQueueAudioPlayer")
+struct AVQueueAudioPlayerTests {
+    @Test func retriesAFailedItemOnceThenReportsIt() async {
+        let player = AVQueueAudioPlayer()
+        player.isMuted = true
+        let recorder = LivePlaybackTests.Recorder()
+        player.delegate = recorder
+        player.load(
+            current: URL(fileURLWithPath: "/nonexistent/sonido-test.mp3"), next: nil, transition: nil, autoplay: true)
+        await LivePlaybackTests().waitUntil(.seconds(5)) { recorder.failed > 0 }
+        try? await Task.sleep(for: .seconds(1))  // a second report would arrive by now
+        #expect(recorder.failed == 1)
+    }
+}

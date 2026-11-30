@@ -31,6 +31,10 @@ public final class AVQueueAudioPlayer: AudioPlayer {
     /// A `replaceNext` that arrived during a fade (the standby deck is still fading out).
     private var pendingNext: (url: URL?, transition: TrackTransition?)?
     private var boundary: (deck: AVQueuePlayer, token: Any)?
+    /// Playing or paused, as asked: a retried item resumes the same way.
+    private var wantsToPlay = false
+    /// The URL already retried once (see `itemDidFail`).
+    private var retriedURL: URL?
 
     private var timeObservers: [Any] = []
     private var statusObservations: [NSKeyValueObservation] = []
@@ -91,7 +95,9 @@ public final class AVQueueAudioPlayer: AudioPlayer {
         active.insert(item, after: nil)
         nextItem = nil
         nextTransition = nil
+        retriedURL = nil
         replaceNext(next, transition: transition)
+        wantsToPlay = autoplay
         if autoplay { active.play() } else { active.pause() }
     }
 
@@ -136,12 +142,14 @@ public final class AVQueueAudioPlayer: AudioPlayer {
     }
 
     public func play() {
+        wantsToPlay = true
         active.play()
         scheduleCrossfade()  // paused past the crossfade point (seeked there): start it now
     }
 
     // shortcut: pausing mid-fade ends the fade (new track at full volume); resume it if users notice.
     public func pause() {
+        wantsToPlay = false
         finishFade()
         active.pause()
     }
@@ -264,9 +272,42 @@ public final class AVQueueAudioPlayer: AudioPlayer {
         }
     }
 
+    /// Retries once before giving up: Plex ends a client's stream sessions when it gets the
+    /// previous track's "stopped" report, which can kill the next track's request just as it
+    /// starts (seen in the server log at a cross-fade).
     private func itemDidFail(_ item: ObjectIdentifier?) {
         guard let currentItem, item == ObjectIdentifier(currentItem) else { return }
-        delegate?.playerDidFailCurrentItem()
+        guard let url = (currentItem.asset as? AVURLAsset)?.url, url != retriedURL else {
+            delegate?.playerDidFailCurrentItem()
+            return
+        }
+        retriedURL = url
+        let position = currentItem.currentTime()
+        Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(500))  // let Plex finish the report first
+            self?.retry(currentItem, url: url, at: position)
+        }
+    }
+
+    /// A fresh item for `url` replaces the failed one, where it was, on the same deck.
+    private func retry(_ failed: AVPlayerItem, url: URL, at position: CMTime) {
+        guard failed === currentItem else { return }
+        let item = Self.item(for: url)
+        currentItem = item
+        observeStatus(of: item)
+        active.removeAllItems()
+        active.insert(item, after: nil)
+        if let nextItem, nextTransition == nil {
+            if active.canInsert(nextItem, after: item) {
+                active.insert(nextItem, after: item)
+            } else {
+                self.nextItem = nil  // the engine's next replaceNext preloads it again
+            }
+        }
+        if position.seconds.isFinite, position.seconds > 0 {
+            active.seek(to: position, toleranceBefore: .zero, toleranceAfter: .zero)
+        }
+        if wantsToPlay || fade != nil { active.play() }
     }
 
     private func itemDidBecomeReady(_ item: ObjectIdentifier) {
