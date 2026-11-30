@@ -3,7 +3,7 @@ import SonidoKit
 import SwiftUI
 
 /// The Search tab on Apple TV: the system search field and keyboard on top, then rows of
-/// tracks, artists and albums. Selecting a track plays only that track.
+/// tracks, artists, albums and labels. Selecting a track plays only that track.
 struct TVSearchView: View {
     let openNowPlaying: () -> Void
     @Environment(SearchStore.self) private var search
@@ -19,6 +19,8 @@ struct TVSearchView: View {
         case playlist(Playlist.ID)
         case artist(Artist.ID)
         case album(Album.ID)
+        /// An album under a label: it can also be in Albums, so it needs its own focus value.
+        case labelAlbum(label: String, id: Album.ID)
     }
 
     init(palettes: PaletteStore, openNowPlaying: @escaping () -> Void) {
@@ -147,6 +149,22 @@ struct TVSearchView: View {
                 }
             }
         }
+        if !results.labels.isEmpty {
+            Text("Labels")
+                .sonidoText(.title, .semibold)
+                .accessibilityAddTraits(.isHeader)
+                .padding(.horizontal, Spacing.screen)
+            ForEach(results.labels) { label in
+                TVShelf(title: label.name) {
+                    ForEach(label.albums) { album in
+                        TVFocusTile(title: album.title, subtitle: album.byline, artworkPath: album.artworkPath) {
+                            open(.album(album))
+                        }
+                        .focused($focus, equals: .labelAlbum(label: label.name, id: album.id))
+                    }
+                }
+            }
+        }
     }
 
     private func open(_ route: Route) {
@@ -161,6 +179,8 @@ struct TVSearchView: View {
         case .playlist(let id): return results.playlists.first { $0.id == id }?.artworkPath
         case .artist(let id): return results.artists.first { $0.id == id }?.artworkPath
         case .album(let id): return results.albums.first { $0.id == id }?.artworkPath
+        case .labelAlbum(let label, let id):
+            return results.labels.first { $0.name == label }?.albums.first { $0.id == id }?.artworkPath
         }
     }
 
