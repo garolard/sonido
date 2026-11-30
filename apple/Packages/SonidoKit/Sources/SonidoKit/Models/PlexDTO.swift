@@ -43,6 +43,12 @@ struct PlexTrackDTO: Decodable {
     let originalTitle: String?
     let grandparentTitle: String?
     let parentTitle: String?
+    /// Album `ratingKey`.
+    let parentRatingKey: String?
+    /// Track number on its disc.
+    let index: Int?
+    /// Disc number.
+    let parentIndex: Int?
     let duration: Int?
     let thumb: String?
     let parentThumb: String?
@@ -53,7 +59,8 @@ struct PlexTrackDTO: Decodable {
     let media: [Media]?
 
     enum CodingKeys: String, CodingKey {
-        case ratingKey, title, originalTitle, grandparentTitle, parentTitle, duration
+        case ratingKey, title, originalTitle, grandparentTitle, parentTitle, parentRatingKey, index, parentIndex
+        case duration
         case thumb, parentThumb, grandparentThumb, userRating, librarySectionID
         case media = "Media"
     }
@@ -79,6 +86,9 @@ struct PlexTrackDTO: Decodable {
         let streamType: Int
         let codec: String?
         let key: String?
+        /// Loudness ramps of the audio stream, only with `includeLoudnessRamps=1`.
+        let startRamp: String?
+        let endRamp: String?
     }
 }
 

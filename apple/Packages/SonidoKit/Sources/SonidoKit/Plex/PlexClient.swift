@@ -259,6 +259,18 @@ public actor PlexClient {
         return lyrics.lines.isEmpty ? nil : lyrics
     }
 
+    /// How the track starts and ends, from Plex's loudness analysis. Nil when the server hasn't
+    /// analysed it. Only the detail request carries streams, so this is one request per track.
+    public func loudnessRamps(for track: Track) async throws(PlexError) -> LoudnessRamps? {
+        let url = try baseURL.plexURL(
+            path: "/library/metadata/\(track.id)", query: [URLQueryItem(name: "includeLoudnessRamps", value: "1")])
+        let detail = try await http.decode(PlexResponse<PlexTrackDTO>.self, from: http.request(.get, url, token: token))
+            .container.items.first
+        let audio = (detail?.media ?? []).flatMap { $0.part ?? [] }.flatMap { $0.streams ?? [] }
+            .first { $0.streamType == 2 }
+        return LoudnessRamps(startRamp: audio?.startRamp, endRamp: audio?.endRamp)
+    }
+
     /// Hearts (5 stars) or clears the rating of a track. Syncs with every Plex client.
     public func setFavorite(_ isFavorite: Bool, trackID: String) async throws(PlexError) {
         let url = try baseURL.plexURL(
