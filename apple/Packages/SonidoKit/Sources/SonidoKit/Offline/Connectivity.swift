@@ -42,9 +42,10 @@ public final class Connectivity {
         self.probe = probe
     }
 
-    /// Called on the main actor whenever `isOnline` changes.
+    /// Called immediately with the current state, then whenever `isOnline` changes.
     public func addObserver(_ observer: @escaping @MainActor (Bool) -> Void) {
         observers.append(observer)
+        observer(isOnline)
     }
 
     /// Starts following the network. Call once.

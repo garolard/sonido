@@ -39,7 +39,8 @@ struct PendingActionsTests {
         await pending.setFavorite(true, trackID: "1")
         await pending.setFavorite(true, trackID: "2")
         await pending.setFavorite(false, trackID: "1")
-        #expect(await pending.hearts == [.init(trackID: "2", isFavorite: true), .init(trackID: "1", isFavorite: false)])
+        #expect(
+            await pending.hearts == [.init(trackID: "2", isFavorite: true), .init(trackID: "1", isFavorite: false)])
     }
 
     @Test func flushSendsHeartsThenPlaysOldestFirst() async {
@@ -105,7 +106,8 @@ struct OfflineLibraryTests {
                 track("3", title: "Canción Última", artist: "Bomba Estéreo", album: "Señales"),
                 track("4", artist: "Bomba Estéreo", album: "Señales"),
             ])
-        _ = manifest.setCollection(.playlist(id: "p"), title: "Road Trip", artworkPath: nil, tracks: [track("1"), track("5")])
+        _ = manifest.setCollection(
+            .playlist(id: "p"), title: "Road Trip", artworkPath: nil, tracks: [track("1"), track("5")])
         for id in ["1", "3", "5"] {
             _ = manifest.markDownloaded(id, file: "\(id).m4a", part: "/library/parts/\(id)/1/file.m4a")
         }
@@ -201,7 +203,8 @@ struct RoutingLibraryTests {
         let online = StubLibrary()
         await online.failToggles(with: .unreachable)
         let pending = PendingActions(file: temporaryFile())
-        let routing = RoutingLibrary(online: online, offline: OfflineLibrary(manifest: { DownloadManifest() }, pending: pending))
+        let routing = RoutingLibrary(
+            online: online, offline: OfflineLibrary(manifest: { DownloadManifest() }, pending: pending))
         try await routing.setFavorite(true, trackID: "1")
         #expect(await pending.hearts == [.init(trackID: "1", isFavorite: true)])
     }
@@ -284,6 +287,27 @@ struct ConnectivityTests {
         }
     }
 
+    @Test func anOnlineLaunchFlushesActionsSavedBeforeRelaunch() async {
+        let file = temporaryFile()
+        let previous = PendingActions(file: file)
+        await previous.setFavorite(true, trackID: "1")
+        await previous.scrobble(trackID: "2")
+        let pending = PendingActions(file: file)
+        let sink = RecordingPendingSink()
+        let (paths, _) = AsyncStream.makeStream(of: Connectivity.Path.self)
+        let connectivity = Connectivity(isOnline: true, paths: paths) { true }
+        var sync: Task<Void, Never>?
+        connectivity.addObserver { online in
+            if online { sync = Task { await pending.flush(to: sink) } }
+        }
+        await sync?.value
+        #expect(await sink.calls == ["heart 1", "scrobble 2"])
+        #expect(await pending.isEmpty)
+        await connectivity.check()
+        #expect(await sink.calls.count == 2)
+        connectivity.stop()
+    }
+
     @Test func aPathIsOnlyOnlineOnceTheServerAnswers() async {
         let (paths, continuation) = AsyncStream.makeStream(of: Connectivity.Path.self)
         let probe = Probe([false, true])
@@ -302,7 +326,7 @@ struct ConnectivityTests {
         await waitUntil { !connectivity.isOnline }
         #expect(!connectivity.isOnline)
         #expect(!connectivity.hasNetwork)
-        #expect(changes == [true, false])
+        #expect(changes == [false, true, false])
         connectivity.stop()
     }
 
