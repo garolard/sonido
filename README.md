@@ -1,3 +1,10 @@
+<p align="center"><img alt="Sonido Icon" src="https://github.com/garolard/sonido/blob/main/apple/Sonido/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png?raw=true" width="128" />
+<hr />
+<a href="https://altstore.io/source/github.com/garolard/sonido/releases/latest/download/altstore-source.json?app=com.devs4fun.sonido" style="display: inline-block;">
+    <img src="https://github.com/garolard/sonido/blob/main/screenshots/DownloadBadge_light.png" alt="Download on AltStore" style="width: 245px; height: 82px; vertical-align: middle; object-fit: contain;" />
+</a>
+</p>
+
 # Sonido
 
 Sonido is a native music player for Plex. It gives your Plex music library a focused home on
@@ -10,7 +17,7 @@ is for music only; it does not expose Plex movies, shows, or photos.
 | --- | --- |
 | <img src="screenshots/ios-sign-in.png" alt="Sonido on iPhone" width="280"> | <img src="screenshots/tvos-sign-in.png" alt="Sonido on Apple TV" width="640"> |
 
-## Features
+## What can it do now?
 
 - Sign in with Plex, then choose one Plex server and one music library.
 - View and play Plex Favorites. Changes to favorites sync with Plex.
@@ -27,6 +34,11 @@ is for music only; it does not expose Plex movies, shows, or photos.
 
 Offline downloads are available on iPhone and iPad; Apple TV does not support downloads. Track
 radio is not implemented yet.
+
+## What it _can't_ do (yet)?
+* Playlist management (create, modify or delete, only through Favoriting a track)
+* Single track download for offline playback
+* Radio Mixes/Sonic Analysis
 
 ## Platforms
 
@@ -51,12 +63,3 @@ Run the SonidoKit tests with:
 ```sh
 scripts/test.sh apple
 ```
-
-## Project layout
-
-- `apple/Sonido/` — iPhone and iPad app
-- `apple/SonidoTV/` — Apple TV app
-- `apple/Shared/` — shared app state and view support
-- `apple/Packages/SonidoKit/` — Plex client, playback, downloads, lyrics, and design system
-- `android/` — Android port (not started)
-- `docs/` — product and implementation notes
