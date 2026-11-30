@@ -11,12 +11,6 @@ Sonido is a native music player for Plex. It gives your Plex music library a foc
 iPhone, iPad, and Apple TV, with favorites, browsing, search, lyrics, and playback controls. Sonido
 is for music only; it does not expose Plex movies, shows, or photos.
 
-## Screenshots
-
-| iPhone · Plex sign-in | Apple TV · Plex sign-in |
-| --- | --- |
-| <img src="screenshots/ios-sign-in.png" alt="Sonido on iPhone" width="280"> | <img src="screenshots/tvos-sign-in.png" alt="Sonido on Apple TV" width="640"> |
-
 ## What can it do now?
 
 - Sign in with Plex, then choose one Plex server and one music library.
