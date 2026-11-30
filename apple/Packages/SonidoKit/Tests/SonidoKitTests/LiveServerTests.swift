@@ -290,4 +290,37 @@ struct AVQueueAudioPlayerTests {
         let position = try #require(recorder.outgoingElapsed.first)
         #expect(position >= 8 && position < 10)
     }
+
+    @Test(arguments: [false, true])
+    func repeatedTrackGetsItsOwnRetry(crossfade: Bool) async throws {
+        let url = try Self.audioFile()
+        defer { try? FileManager.default.removeItem(at: url) }
+        let player = AVQueueAudioPlayer()
+        let recorder = LivePlaybackTests.Recorder()
+        player.delegate = recorder
+        player.isMuted = true
+        defer { player.pause() }
+        player.load(current: url, next: url, transition: crossfade ? .init(overlap: 2) : nil, autoplay: true)
+        let decks = Self.decks(of: player)
+        await LivePlaybackTests().waitUntil(.seconds(5)) { player.currentTime > 0.1 }
+        let first = try #require(decks[0].currentItem)
+        NotificationCenter.default.post(name: AVPlayerItem.failedToPlayToEndTimeNotification, object: first)
+        await LivePlaybackTests().waitUntil(.seconds(5)) {
+            decks[0].currentItem !== first && decks[0].timeControlStatus == .playing
+        }
+        #expect(decks[0].currentItem !== first)
+        #expect(recorder.failed == 0)
+        player.seek(to: crossfade ? 10 : 11.8)
+        await LivePlaybackTests().waitUntil(.seconds(5)) { recorder.advanced == 1 }
+        #expect(recorder.advanced == 1)
+        let incoming = decks[crossfade ? 1 : 0]
+        let second = try #require(incoming.currentItem)
+        NotificationCenter.default.post(name: AVPlayerItem.failedToPlayToEndTimeNotification, object: second)
+        await LivePlaybackTests().waitUntil(.seconds(5)) { incoming.currentItem !== second }
+        #expect(incoming.currentItem !== second)
+        #expect(recorder.failed == 0)
+        let retried = try #require(incoming.currentItem)
+        NotificationCenter.default.post(name: AVPlayerItem.failedToPlayToEndTimeNotification, object: retried)
+        #expect(recorder.failed == 1)
+    }
 }

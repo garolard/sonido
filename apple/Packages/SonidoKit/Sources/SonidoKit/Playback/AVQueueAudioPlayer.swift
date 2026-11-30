@@ -208,6 +208,7 @@ public final class AVQueueAudioPlayer: AudioPlayer {
         let outgoing = active
         activeIndex = 1 - activeIndex
         currentItem = nextItem
+        retriedURL = nil
         self.nextItem = nil
         nextTransition = nil
         observeStatus(of: nextItem)
@@ -278,6 +279,7 @@ public final class AVQueueAudioPlayer: AudioPlayer {
             beginCrossfade(over: 0)
         } else if let nextItem {
             self.currentItem = nextItem
+            retriedURL = nil
             self.nextItem = nil
             observeStatus(of: nextItem)
             delegate?.playerDidAdvanceToNext(outgoingIsPlaying: false)
