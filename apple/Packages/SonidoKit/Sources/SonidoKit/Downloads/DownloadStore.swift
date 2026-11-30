@@ -290,7 +290,8 @@ public final class DownloadStore {
             progress[track.id] = 0
             await transport.start(request, id: id)
         }
-        for track in manifest.pendingExtras where savingExtras[track.id] == nil && !failed.contains(track.id) {
+        // One extras job at a time also shares album artwork through the saved files.
+        if savingExtras.isEmpty, let track = manifest.pendingExtras.first(where: { !failed.contains($0.id) }) {
             savingExtras[track.id] = Task { await self.saveExtras(track) }
         }
     }
@@ -298,7 +299,10 @@ public final class DownloadStore {
     /// Artwork and lyrics for one downloaded track. Runs beside the transfers (it's small), not
     /// in the work queue. Lyrics are required (a failure retries later); missing artwork isn't.
     private func saveExtras(_ track: Track) async {
-        defer { savingExtras[track.id] = nil }
+        defer {
+            savingExtras[track.id] = nil
+            enqueue { store in await store.schedule() }
+        }
         let lyrics: Lyrics?
         do throws(PlexError) {
             lyrics = try await extras.lyrics(for: track)
@@ -370,11 +374,11 @@ public final class DownloadStore {
 
     /// Waits for queued work (tests).
     func settle() async {
-        for _ in 0..<8 {
+        repeat {
             await work?.value
             for task in Array(savingExtras.values) { await task.value }
             await Task.yield()
-        }
+        } while !savingExtras.isEmpty
     }
 
     /// Stop the old store before another session takes over its transport.

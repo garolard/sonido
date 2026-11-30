@@ -74,6 +74,24 @@ struct FakeExtras: DownloadExtrasSource {
     }
 }
 
+private actor CountingExtras: DownloadExtrasSource {
+    private(set) var active = 0
+    private(set) var peak = 0
+    private(set) var artworkRequests = 0
+    func artwork(path: String, size: Int) async -> Data? {
+        artworkRequests += 1
+        return Data("image".utf8)
+    }
+    func lyrics(for track: Track) async throws(PlexError) -> Lyrics? {
+        active += 1
+        peak = max(peak, active)
+        // Give other jobs a chance to start, exposing unbounded scheduling.
+        for _ in 0..<20 { await Task.yield() }
+        active -= 1
+        return nil
+    }
+}
+
 @Suite("Download store")
 @MainActor
 struct DownloadStoreTests {
@@ -104,6 +122,31 @@ struct DownloadStoreTests {
         }
         await store.settle()
         return store
+    }
+
+    @Test func bulkExtrasAreBoundedAndSharedArtworkIsFetchedOnce() async throws {
+        let engine = DownloadEngine(directory: directory)
+        let tracks = (1...12).map { value in
+            Track(
+                id: String(value), title: "Track", artist: "Artist", album: "Album", duration: 200,
+                artworkPath: "/shared-album", streamPath: "/parts/\(value).m4a", isFavorite: false)
+        }
+        try await engine.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: tracks)
+        for item in tracks {
+            let temporary = directory.appending(path: UUID().uuidString)
+            try Data(count: 100).write(to: temporary)
+            try await engine.store(item.id, part: item.streamPath!, from: temporary)
+        }
+        let extras = CountingExtras()
+        let store = DownloadStore(
+            engine: engine, transport: FakeDownloadTransport(), extras: extras, allowsCellular: { false }
+        ) {
+            _ in nil
+        }
+        await store.settle()
+        #expect(await extras.peak == 1)
+        #expect(await extras.artworkRequests == DownloadStore.artworkSizes.count)
+        #expect(store.manifest.pendingExtras.isEmpty)
     }
 
     @Test func pinningStartsAFewTransfersInPinOrder() async {
