@@ -50,6 +50,7 @@ public final class DownloadStore {
     /// What's pinned and on disk, as of the last change.
     public private(set) var manifest = DownloadManifest()
     /// Fraction received per track being downloaded.
+    public var persistenceError: DownloadError?
     public private(set) var progress: [Track.ID: Double] = [:]
     /// Whether `refresh` follows collections. Off while offline: the lists screens show then come
     /// from the downloads themselves, and following them would drop what isn't downloaded yet.
@@ -163,7 +164,12 @@ public final class DownloadStore {
     /// Pins a collection with its current tracks and starts downloading.
     public func pin(_ pin: DownloadPin, title: String, artworkPath: String?, tracks: [Track]) async {
         await run { store in
-            _ = try? await store.engine.pin(pin, title: title, artworkPath: artworkPath, tracks: tracks)
+            do throws(DownloadError) {
+                try await store.engine.pin(pin, title: title, artworkPath: artworkPath, tracks: tracks)
+            } catch {
+                store.persistenceError = error
+                return
+            }
             await store.reload()
             await store.cancelUnwanted()
             store.clearFailures()
@@ -179,7 +185,10 @@ public final class DownloadStore {
 
     public func unpin(_ pin: DownloadPin) async {
         await run { store in
-            try? await store.engine.unpin(pin)
+            do throws(DownloadError) { try await store.engine.unpin(pin) } catch {
+                store.persistenceError = error
+                return
+            }
             await store.reload()
             await store.cancelUnwanted()
             await store.schedule()
@@ -188,7 +197,10 @@ public final class DownloadStore {
 
     public func removeAll() async {
         await run { store in
-            try? await store.engine.removeAll()
+            do throws(DownloadError) { try await store.engine.removeAll() } catch {
+                store.persistenceError = error
+                return
+            }
             await store.reload()
             await store.cancelUnwanted()
         }
@@ -242,6 +254,7 @@ public final class DownloadStore {
                 if try await engine.store(trackID, part: part, from: file) { attempts[trackID] = nil }
             } catch {
                 try? FileManager.default.removeItem(at: file)
+                persistenceError = error
                 noteFailure(trackID, what: "store (\(error))")
             }
             await reload()
@@ -321,7 +334,12 @@ public final class DownloadStore {
             }
         }
         await run { store in
-            try? await store.engine.storeExtras(track.id, lyrics: lyrics, artwork: artwork)
+            do throws(DownloadError) {
+                try await store.engine.storeExtras(track.id, lyrics: lyrics, artwork: artwork)
+            } catch {
+                store.persistenceError = error
+                store.noteFailure(track.id, what: "save extras")
+            }
             await store.reload()
         }
     }

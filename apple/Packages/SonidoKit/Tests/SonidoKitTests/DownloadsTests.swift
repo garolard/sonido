@@ -111,12 +111,54 @@ struct DownloadEngineTests {
         return url
     }
 
+    @Test(arguments: [false, true])
+    func lateCompletionsCannotOverwriteSavedAudio(stalePart: Bool) async throws {
+        let engine = DownloadEngine(directory: directory)
+        let item = track("1")
+        try await engine.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: [item])
+        try await engine.store("1", part: item.streamPath!, from: temporaryFile("original"))
+        let before = await engine.snapshot
+        let late = try temporaryFile("late")
+        #expect(try await !engine.store("1", part: stalePart ? "/old/file.m4a" : item.streamPath!, from: late))
+        #expect(await engine.snapshot == before)
+        #expect(try String(contentsOf: directory.appending(path: "1.m4a"), encoding: .utf8) == "original")
+        #expect(!FileManager.default.fileExists(atPath: late.path))
+    }
+
+    @Test(arguments: ["pin", "unpin", "removeAll", "audio", "extras"])
+    func failedPersistenceLeavesTheManifestAndExistingAudioIntact(operation: String) async throws {
+        let engine = DownloadEngine(directory: directory)
+        try await engine.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("1"), track("2")])
+        try await engine.store("1", part: track("1").streamPath!, from: temporaryFile())
+        let before = await engine.snapshot
+        let manifest = directory.appending(path: "manifest.json")
+        let backup = directory.appending(path: "backup.json")
+        try FileManager.default.moveItem(at: manifest, to: backup)
+        try FileManager.default.createDirectory(at: manifest, withIntermediateDirectories: false)
+        do {
+            switch operation {
+            case "pin": try await engine.pin(.favorites, title: "Changed", artworkPath: nil, tracks: [track("2")])
+            case "unpin": try await engine.unpin(.favorites)
+            case "removeAll": try await engine.removeAll()
+            case "audio": try await engine.store("2", part: track("2").streamPath!, from: temporaryFile())
+            default: try await engine.storeExtras("1", lyrics: nil, artwork: [])
+            }
+            Issue.record("Expected a filesystem error")
+        } catch {}
+        #expect(await engine.snapshot == before)
+        #expect(exists("1.m4a"))
+        try FileManager.default.removeItem(at: manifest)
+        try FileManager.default.moveItem(at: backup, to: manifest)
+        #expect(await DownloadEngine(directory: directory).snapshot == before)
+    }
+
     private func exists(_ name: String) -> Bool {
         FileManager.default.fileExists(atPath: directory.appending(path: name).path)
     }
 
     @Test func fileNamesComeFromTheTrackAndThePartExtension() {
-        #expect(DownloadEngine.fileName(trackID: "10661", part: "/library/parts/12728/1735069902/file.mp3") == "10661.mp3")
+        #expect(
+            DownloadEngine.fileName(trackID: "10661", part: "/library/parts/12728/1735069902/file.mp3") == "10661.mp3")
         #expect(DownloadEngine.fileName(trackID: "../x", part: "/library/parts/1/2/file") == "x")
     }
 

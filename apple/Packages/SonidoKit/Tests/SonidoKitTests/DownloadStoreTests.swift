@@ -149,6 +149,16 @@ struct DownloadStoreTests {
         #expect(store.manifest.pendingExtras.isEmpty)
     }
 
+    @Test func failedPinIsVisibleAndDoesNotStartTransfers() async throws {
+        try Data().write(to: directory)
+        let transport = FakeDownloadTransport()
+        let store = await makeStore(transport: transport)
+        await store.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("1")])
+        #expect(store.persistenceError != nil)
+        #expect(store.isEmpty)
+        #expect(transport.startedIDs.isEmpty)
+    }
+
     @Test func pinningStartsAFewTransfersInPinOrder() async {
         let transport = FakeDownloadTransport()
         let store = await makeStore(transport: transport)

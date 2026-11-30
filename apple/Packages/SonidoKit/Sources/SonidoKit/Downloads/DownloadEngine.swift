@@ -66,8 +66,9 @@ public actor DownloadEngine {
     public func pin(_ pin: DownloadPin, title: String, artworkPath: String?, tracks: [Track]) throws(DownloadError)
         -> [Track]
     {
-        let obsolete = manifest.setCollection(pin, title: title, artworkPath: artworkPath, tracks: tracks)
-        try save()
+        var updated = manifest
+        let obsolete = updated.setCollection(pin, title: title, artworkPath: artworkPath, tracks: tracks)
+        try save(updated)
         delete(obsolete)
         return manifest.pending
     }
@@ -75,15 +76,17 @@ public actor DownloadEngine {
     public var pendingExtras: [Track] { manifest.pendingExtras }
 
     public func unpin(_ pin: DownloadPin) throws(DownloadError) {
-        let obsolete = manifest.removeCollection(pin)
-        try save()
+        var updated = manifest
+        let obsolete = updated.removeCollection(pin)
+        try save(updated)
         delete(obsolete)
     }
 
     /// Unpins everything and deletes every file.
     public func removeAll() throws(DownloadError) {
-        let obsolete = manifest.removeAll()
-        try save()
+        var updated = manifest
+        let obsolete = updated.removeAll()
+        try save(updated)
         delete(obsolete)
     }
 
@@ -91,6 +94,11 @@ public actor DownloadEngine {
     /// folder. Returns false, deleting it, if the track isn't wanted any more.
     @discardableResult
     public func store(_ trackID: String, part: String, from temporary: URL) throws(DownloadError) -> Bool {
+        // A stale or duplicate completion must never replace an already valid audio file.
+        guard let entry = manifest.entries[trackID], entry.track.streamPath == part, !entry.isDownloaded else {
+            try? FileManager.default.removeItem(at: temporary)
+            return false
+        }
         let name = Self.fileName(trackID: trackID, part: part)
         let destination = directory.appending(path: name)
         let fileManager = FileManager.default
@@ -103,11 +111,15 @@ public actor DownloadEngine {
             throw .fileSystem(String(describing: error))
         }
         let bytes = (try? destination.resourceValues(forKeys: [.fileSizeKey]))?.fileSize.map(Int64.init)
-        guard manifest.markDownloaded(trackID, file: name, part: part, bytes: bytes) else {
+        var updated = manifest
+        guard updated.markDownloaded(trackID, file: name, part: part, bytes: bytes) else {
             try? fileManager.removeItem(at: destination)
             return false
         }
-        try save()
+        do throws(DownloadError) { try save(updated) } catch {
+            try? fileManager.removeItem(at: destination)
+            throw error
+        }
         return true
     }
 
@@ -130,8 +142,9 @@ public actor DownloadEngine {
         } catch {
             throw .fileSystem(String(describing: error))
         }
-        manifest.markExtrasSaved(trackID)
-        try save()
+        var updated = manifest
+        updated.markExtrasSaved(trackID)
+        try save(updated)
     }
 
     /// The saved lyrics of a downloaded track: nil when there's no copy, `.some(nil)` when the
@@ -147,7 +160,8 @@ public actor DownloadEngine {
     /// A saved artwork image, if there is one. Synchronous, so the artwork loader can check it
     /// before going to the network.
     public nonisolated func artworkFile(path: String, size: Int) -> URL? {
-        let url = directory.appending(path: Self.artworkFolder).appending(path: Self.artworkName(path: path, size: size))
+        let url = directory.appending(path: Self.artworkFolder).appending(
+            path: Self.artworkName(path: path, size: size))
         return FileManager.default.fileExists(atPath: url.path) ? url : nil
     }
 
@@ -177,11 +191,12 @@ public actor DownloadEngine {
         String(id.filter { $0.isLetter || $0.isNumber })
     }
 
-    private func save() throws(DownloadError) {
+    private func save(_ updated: DownloadManifest) throws(DownloadError) {
         do {
             try prepareDirectory()
-            let data = try JSONEncoder().encode(manifest)
+            let data = try JSONEncoder().encode(updated)
             try data.write(to: directory.appending(path: Self.manifestName), options: .atomic)
+            manifest = updated
         } catch {
             throw .fileSystem(String(describing: error))
         }

@@ -25,6 +25,17 @@ struct MainView: View {
                 SearchView()
             }
         }
+        .alert(
+            "Couldn't save downloads",
+            isPresented: Binding(
+                get: { session.downloads?.persistenceError != nil },
+                set: { if !$0 { session.downloads?.persistenceError = nil } }
+            )
+        ) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Check the available storage on your device and try again.")
+        }
         .environment(toasts)
         .toastHost(toasts)
         .tint(SonidoColor.heart)
