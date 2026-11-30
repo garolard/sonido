@@ -231,9 +231,14 @@ rows in a token card (iOS) or full-width capsules (tvOS) with a `server.rack` /
 friend-user · Last seen 3 days ago"), and a spinner while connecting, a checkmark on the current
 choice or a chevron. Switching libraries on the same server while Favorites is downloaded asks
 first ("Change Library?").
-`SettingsSheet` (account menu › Settings) is a glass sheet over the room with token-built cards,
-not a `Form`: Plex (Server and Library rows that open `ServerSetupView`), Downloads ("Download over cellular" `SonidoToggleStyle` switch, storage used,
-Remove All Downloads) and Lyrics (the LRCLIB switch).
+`SettingsView` (iOS, account menu › Settings) is a pushed screen over `AmbientBackground` with a
+display title and token-built cards, not a `Form`: Plex (Server and Library rows that open
+`ServerSetupView`), Playback (Off / Crossfade / Smart as `Chip`s with the chosen mode explained
+underneath; with Crossfade, a 1–12 s `Slider` tinted `textPrimary`, never heart pink), Downloads
+("Download over cellular" `SonidoToggleStyle` switch, storage used, Remove All Downloads) and
+Lyrics (the LRCLIB switch). `TVSettingsView` (tvOS account menu › Settings) has the same
+sections, minus Downloads, as rows of secondary capsule buttons (focus turns them white; the
+current choice carries a checkmark); the crossfade length is picked from 2 / 4 / 6 / 8 / 10 / 12 s.
 
 ## Where it lives
 
