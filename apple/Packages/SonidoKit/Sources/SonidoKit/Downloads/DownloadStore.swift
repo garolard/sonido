@@ -55,6 +55,7 @@ public final class DownloadStore {
     /// from the downloads themselves, and following them would drop what isn't downloaded yet.
     @ObservationIgnored public var followsCollections = true
 
+    @ObservationIgnored private var stopped = false
     @ObservationIgnored private let engine: DownloadEngine
     @ObservationIgnored private let transport: any DownloadTransport
     @ObservationIgnored private let request: @Sendable (Track) -> URLRequest?
@@ -96,7 +97,13 @@ public final class DownloadStore {
         self.allowsCellular = allowsCellular
         self.maxTransfers = maxTransfers
         self.request = request
-        transport.setHandler { [weak self] event in await self?.receive(event) }
+        transport.setHandler { [weak self] event in
+            guard let self else {
+                if case .finished(_, let file) = event { try? FileManager.default.removeItem(at: file) }
+                return
+            }
+            await self.receive(event)
+        }
         enqueue { store in await store.load() }
     }
 
@@ -106,7 +113,8 @@ public final class DownloadStore {
         guard let collection = manifest.collection(pin) else { return .notPinned }
         let playable = collection.trackIDs.filter { manifest.entries[$0]?.track.streamPath != nil }
         let done = playable.count { manifest.entries[$0]?.isDownloaded == true }
-        return done == playable.count ? .downloaded(total: playable.count) : .downloading(done: done, total: playable.count)
+        return done == playable.count
+            ? .downloaded(total: playable.count) : .downloading(done: done, total: playable.count)
     }
 
     /// How far a pin is, counting the part of each track already received (for the ring).
@@ -212,14 +220,22 @@ public final class DownloadStore {
             return
         }
         await run { store in await store.handle(event) }
+        if stopped, case .finished(_, let file) = event { try? FileManager.default.removeItem(at: file) }
     }
 
     private func handle(_ event: DownloadEvent) async {
+        guard !stopped else {
+            if case .finished(_, let file) = event { try? FileManager.default.removeItem(at: file) }
+            return
+        }
         switch event {
         case .progress:
             break
         case .finished(let id, let file):
-            let (trackID, part) = Self.parse(id)
+            guard let (trackID, part) = parseOwned(id) else {
+                try? FileManager.default.removeItem(at: file)
+                return
+            }
             inFlight[id] = nil
             progress[trackID] = nil
             do throws(DownloadError) {
@@ -231,8 +247,8 @@ public final class DownloadStore {
             await reload()
         case .failed(let id):
             // A cancelled transfer was already forgotten; anything else is a real failure.
-            guard inFlight.removeValue(forKey: id) != nil else { return }
-            let (trackID, _) = Self.parse(id)
+            guard let track = inFlight.removeValue(forKey: id) else { return }
+            let trackID = track.id
             progress[trackID] = nil
             noteFailure(trackID, what: "download")
         }
@@ -242,8 +258,13 @@ public final class DownloadStore {
     private func load() async {
         await reload()
         for id in await transport.runningIDs() {
-            let (trackID, _) = Self.parse(id)
-            if let track = manifest.entries[trackID]?.track { inFlight[id] = track }
+            if let (trackID, part) = parseOwned(id), let track = manifest.entries[trackID]?.track,
+                track.streamPath == part
+            {
+                inFlight[id] = track
+            } else {
+                await transport.cancel(id: id)
+            }
         }
         await schedule()
     }
@@ -254,6 +275,7 @@ public final class DownloadStore {
 
     /// Fills free transfer slots with pending tracks, then saves missing extras.
     private func schedule() async {
+        guard !stopped else { return }
         let busy = Set(inFlight.values.map(\.id))
         for track in manifest.pending where inFlight.count < maxTransfers {
             guard !busy.contains(track.id), !failed.contains(track.id), var request = request(track),
@@ -263,7 +285,7 @@ public final class DownloadStore {
             request.allowsCellularAccess = cellular
             request.allowsExpensiveNetworkAccess = cellular
             request.allowsConstrainedNetworkAccess = cellular
-            let id = Self.id(trackID: track.id, part: part)
+            let id = Self.id(directory: engine.directory, trackID: track.id, part: part)
             inFlight[id] = track
             progress[track.id] = 0
             await transport.start(request, id: id)
@@ -341,7 +363,7 @@ public final class DownloadStore {
         let previous = work
         work = Task { [weak self] in
             await previous?.value
-            guard let self else { return }
+            guard let self, !self.stopped else { return }
             await operation(self)
         }
     }
@@ -355,8 +377,28 @@ public final class DownloadStore {
         }
     }
 
+    /// Stop the old store before another session takes over its transport.
+    public func stop(cancelTransfers: Bool = true) {
+        stopped = true
+        for task in savingExtras.values { task.cancel() }
+        let ids = Array(inFlight.keys)
+        inFlight = [:]
+        let transport = transport
+        if cancelTransfers { Task { for id in ids { await transport.cancel(id: id) } } }
+    }
+
+    private func parseOwned(_ id: String) -> (trackID: String, part: String)? {
+        let prefix = Self.owner(engine.directory) + " "
+        guard id.hasPrefix(prefix) else { return nil }
+        return Self.parse(String(id.dropFirst(prefix.count)))
+    }
+
+    private static func owner(_ directory: URL) -> String {
+        Data(directory.standardizedFileURL.path.utf8).base64EncodedString()
+    }
+
     /// Transfer ids carry the Part key, so a relaunch knows what an adopted transfer is.
-    static func id(trackID: String, part: String) -> String { "\(trackID) \(part)" }
+    static func id(directory: URL, trackID: String, part: String) -> String { "\(owner(directory)) \(trackID) \(part)" }
 
     static func parse(_ id: String) -> (trackID: String, part: String) {
         let pieces = id.split(separator: " ", maxSplits: 1)

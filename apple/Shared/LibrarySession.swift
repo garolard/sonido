@@ -125,7 +125,8 @@ final class LibrarySession {
         if connectivity?.isOnline == false { await connectivity?.check() }
     }
 
-    func tearDown() {
+    func tearDown(keepingDownloads: Bool = false) {
+        downloads?.stop(cancelTransfers: !keepingDownloads)
         connectivity?.stop()
         engine.pause()
     }

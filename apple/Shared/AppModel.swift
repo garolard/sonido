@@ -166,7 +166,7 @@ final class AppModel {
         if let session, session.server.machineIdentifier == server.machineIdentifier, session.section == section {
             return
         }
-        session?.tearDown()
+        session?.tearDown(keepingDownloads: session?.server.machineIdentifier == server.machineIdentifier)
         sessionService.choose(server: server, section: section)
         becomeReady(with: server)
     }
@@ -177,7 +177,8 @@ final class AppModel {
         let sessionService = sessionService
         phase = .ready(
             LibrarySession(
-                server: server, section: section, client: sessionService.client(for: server), settings: settings, downloader: downloader,
+                server: server, section: section, client: sessionService.client(for: server), settings: settings,
+                downloader: downloader,
                 startsOffline: offline
             ) {
                 try? await sessionService.restoreSession()

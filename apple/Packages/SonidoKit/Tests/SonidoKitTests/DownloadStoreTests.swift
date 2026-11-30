@@ -86,7 +86,9 @@ struct DownloadStoreTests {
             streamPath: "/library/parts/\(id)/1/file.m4a", isFavorite: false, fileSize: 100)
     }
 
-    private func id(_ trackID: String) -> String { DownloadStore.id(trackID: trackID, part: "/library/parts/\(trackID)/1/file.m4a") }
+    private func id(_ trackID: String) -> String {
+        DownloadStore.id(directory: directory, trackID: trackID, part: "/library/parts/\(trackID)/1/file.m4a")
+    }
 
     private func makeStore(
         transport: FakeDownloadTransport, extras: FakeExtras = FakeExtras(), cellular: Bool = false,
@@ -307,9 +309,62 @@ struct DownloadStoreTests {
         #expect(transport.cancelled == [id("2")])
     }
 
+    @Test func switchingServersRejectsOldTransfersEvenWithIdenticalTracks() async throws {
+        let transport = FakeDownloadTransport()
+        let old = await makeStore(transport: transport)
+        await old.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("1")])
+        let oldID = id("1")
+        old.stop()
+        let other = DownloadStoreTests()
+        let current = await other.makeStore(transport: transport)
+        await current.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("1")])
+        try await transport.finish(oldID)
+        await current.settle()
+        #expect(!current.isDownloaded(track("1")))
+        #expect(transport.startedIDs.last != oldID)
+        try await transport.finish(other.id("1"))
+        await current.settle()
+        #expect(current.isDownloaded(track("1")))
+    }
+
+    @Test func switchingLibrariesOnTheSameServerKeepsRunningTransfers() async throws {
+        let transport = FakeDownloadTransport()
+        let old = await makeStore(transport: transport)
+        await old.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("1")])
+        old.stop(cancelTransfers: false)
+        let current = await makeStore(transport: transport)
+        #expect(transport.startedIDs == [id("1")])
+        #expect(transport.cancelled.isEmpty)
+        try await transport.finish(id("1"))
+        await current.settle()
+        #expect(current.isDownloaded(track("1")))
+    }
+
+    @Test func stoppedStoresDiscardLateFilesAndCannotRestartDownloads() async throws {
+        let transport = FakeDownloadTransport()
+        let store = await makeStore(transport: transport)
+        await store.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: [track("1"), track("2")])
+        store.stop()
+        let file = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
+        try Data(count: 100).write(to: file)
+        await transport.emit(.finished(id: id("1"), file: file))
+        await store.resume()
+        #expect(!FileManager.default.fileExists(atPath: file.path))
+        #expect(!store.isDownloaded(track("1")))
+        #expect(transport.startedIDs.count == 2)
+    }
+
+    @Test func legacyTransfersAreCancelledRatherThanAdopted() async {
+        let legacy = "1 /library/parts/1/1/file.m4a"
+        let transport = FakeDownloadTransport(running: [legacy])
+        _ = await makeStore(transport: transport)
+        #expect(transport.cancelled == [legacy])
+    }
+
     @Test func transferIDsRoundTrip() {
-        let id = DownloadStore.id(trackID: "10661", part: "/library/parts/12728/1735069902/file.mp3")
-        #expect(DownloadStore.parse(id) == ("10661", "/library/parts/12728/1735069902/file.mp3"))
+        let id = DownloadStore.id(
+            directory: directory, trackID: "10661", part: "/library/parts/12728/1735069902/file.mp3")
+        #expect(id.hasSuffix("10661 /library/parts/12728/1735069902/file.mp3"))
     }
 }
 
@@ -345,7 +400,8 @@ struct DownloadedCopiesTests {
             streamPath: "/library/parts/3/1/file.m4a", isFavorite: false)
         await store.pin(.favorites, title: "Favorites", artworkPath: nil, tracks: [one, two, three])
         for id in ["1", "2", "3"] {
-            try await transport.finish(DownloadStore.id(trackID: id, part: "/library/parts/\(id)/1/file.m4a"))
+            try await transport.finish(
+                DownloadStore.id(directory: directory, trackID: id, part: "/library/parts/\(id)/1/file.m4a"))
         }
         await store.settle()
 
