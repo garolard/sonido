@@ -55,11 +55,11 @@ struct PreviewLibrary: LibraryService {
 /// Plays nothing; reports "playing" so previews look live.
 final class SilentPlayer: AudioPlayer {
     weak var delegate: (any AudioPlayerDelegate)?
-    func load(current: URL, next: URL?, autoplay: Bool) {
+    func load(current: URL, next: URL?, transition: TrackTransition?, autoplay: Bool) {
         started = Date()
         if autoplay { delegate?.playerDidChange(isPlaying: true, isBuffering: false) }
     }
-    func replaceNext(_ url: URL?) {}
+    func replaceNext(_ url: URL?, transition: TrackTransition?) {}
     func play() { delegate?.playerDidChange(isPlaying: true, isBuffering: false) }
     func pause() { delegate?.playerDidChange(isPlaying: false, isBuffering: false) }
     func seek(to seconds: TimeInterval) {}

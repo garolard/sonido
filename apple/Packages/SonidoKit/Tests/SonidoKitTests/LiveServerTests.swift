@@ -85,12 +85,19 @@ struct LiveServerTests {
         #expect(recent.items.count == 20)
         #expect(recent.total > 20)
     }
+
+    @Test func loudnessRampsOfARealTrack() async throws {
+        let (client, tracks) = try await LivePlaybackTests().favorites()
+        let track = try #require(tracks.first)
+        let ramps = try #require(try await client.loudnessRamps(for: track))
+        #expect(!ramps.start.isEmpty && !ramps.end.isEmpty)
+    }
 }
 
 /// Streams real files from the dev server through the real AVQueuePlayer (muted).
 /// Doesn't report anything to Plex, so play counts are untouched.
 @MainActor
-@Suite("Live playback", .enabled(if: ProcessInfo.processInfo.environment["PLEX_TOKEN"] != nil))
+@Suite("Live playback", .serialized, .enabled(if: ProcessInfo.processInfo.environment["PLEX_TOKEN"] != nil))
 struct LivePlaybackTests {
     final class Recorder: AudioPlayerDelegate {
         var advanced = 0
@@ -130,7 +137,8 @@ struct LivePlaybackTests {
         player.delegate = recorder
 
         player.load(
-            current: try #require(client.streamURL(for: first)), next: client.streamURL(for: second), autoplay: true)
+            current: try #require(client.streamURL(for: first)), next: client.streamURL(for: second), transition: nil,
+            autoplay: true)
         await waitUntil { recorder.sawPlaying && recorder.maxElapsed > 0.5 }
         #expect(recorder.sawPlaying, "never started playing")
         #expect(recorder.failed == 0)
@@ -142,11 +150,54 @@ struct LivePlaybackTests {
         #expect(recorder.finished == 0)
         player.pause()
     }
+
+    @Test func crossfadesIntoTheNextTrackBeforeTheEnd() async throws {
+        let (client, tracks) = try await favorites()
+        let first = try #require(tracks.first), second = try #require(tracks.dropFirst().first)
+        let player = AVQueueAudioPlayer()
+        player.isMuted = true
+        let recorder = Recorder()
+        player.delegate = recorder
+
+        player.load(
+            current: try #require(client.streamURL(for: first)), next: client.streamURL(for: second),
+            transition: TrackTransition(overlap: 2), autoplay: true)
+        await waitUntil { recorder.sawPlaying && recorder.maxElapsed > 0.5 }
+        #expect(recorder.failed == 0)
+
+        // 5 s before the end with a 2 s overlap: the next track takes over about 3 s later,
+        // while the first one still has about 2 s to go.
+        player.seek(to: first.duration - 5)
+        let seeked = ContinuousClock.now
+        await waitUntil { recorder.advanced > 0 }
+        let took = ContinuousClock.now - seeked
+        #expect(recorder.advanced == 1, "did not cross-fade into the next track")
+        #expect(took > .seconds(2) && took < .seconds(4.5), "took \(took)")
+        #expect(recorder.finished == 0)
+        player.pause()
+    }
 }
 
 extension ServerDiscovery {
     /// The dev account's own server.
     func ownedServer(accountToken: String) async throws -> PlexServer {
         try #require(try await servers(accountToken: accountToken).first(where: \.isOwned))
+    }
+}
+
+/// The real player, no server needed.
+@MainActor
+@Suite("AVQueueAudioPlayer")
+struct AVQueueAudioPlayerTests {
+    @Test func retriesAFailedItemOnceThenReportsIt() async {
+        let player = AVQueueAudioPlayer()
+        player.isMuted = true
+        let recorder = LivePlaybackTests.Recorder()
+        player.delegate = recorder
+        player.load(
+            current: URL(fileURLWithPath: "/nonexistent/sonido-test.mp3"), next: nil, transition: nil, autoplay: true)
+        await LivePlaybackTests().waitUntil(.seconds(5)) { recorder.failed > 0 }
+        try? await Task.sleep(for: .seconds(1))  // a second report would arrive by now
+        #expect(recorder.failed == 1)
     }
 }

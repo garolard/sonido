@@ -91,7 +91,15 @@ final class LibrarySession {
             } ?? lyricsChain)
         // Downloaded tracks play from the device, everything else streams; offline, tracks that
         // aren't downloaded are skipped.
-        engine = PlaybackEngine(player: AVQueueAudioPlayer()) { track in
+        engine = PlaybackEngine(
+            player: AVQueueAudioPlayer(),
+            transitionSettings: { (settings.transitionMode, settings.crossfadeDuration) },
+            loudness: { track in
+                // Offline there's no analysis to fetch: throwing isn't cached, so it's asked again later.
+                guard routing?.isOnline != false else { throw PlexError.unreachable }
+                return try await client.loudnessRamps(for: track)
+            }
+        ) { track in
             downloads?.localURL(for: track) ?? (routing?.isOnline == false ? nil : client.streamURL(for: track))
         }
         artwork = ArtworkLoader {

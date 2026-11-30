@@ -14,10 +14,16 @@ public struct Track: Identifiable, Hashable, Sendable, Codable {
     /// Bytes of the playable file (`Part.size`), when Plex says.
     public let fileSize: Int64?
     public var isFavorite: Bool
+    /// Album `ratingKey`, track and disc number: tell whether two tracks follow each other on an
+    /// album (Smart transitions keep those gapless). Optional so older download manifests decode.
+    public let albumID: String?
+    public let trackNumber: Int?
+    public let discNumber: Int?
 
     public init(
         id: String, title: String, artist: String, album: String, duration: TimeInterval,
-        artworkPath: String?, streamPath: String?, isFavorite: Bool, fileSize: Int64? = nil
+        artworkPath: String?, streamPath: String?, isFavorite: Bool, fileSize: Int64? = nil,
+        albumID: String? = nil, trackNumber: Int? = nil, discNumber: Int? = nil
     ) {
         self.id = id
         self.title = title
@@ -28,6 +34,9 @@ public struct Track: Identifiable, Hashable, Sendable, Codable {
         self.streamPath = streamPath
         self.fileSize = fileSize
         self.isFavorite = isFavorite
+        self.albumID = albumID
+        self.trackNumber = trackNumber
+        self.discNumber = discNumber
     }
 }
 
@@ -45,7 +54,10 @@ extension Track {
             artworkPath: dto.thumb ?? dto.parentThumb ?? dto.grandparentThumb,
             streamPath: dto.media?.first?.part?.first?.key,
             isFavorite: (dto.userRating ?? 0) > favoriteRatingThreshold,
-            fileSize: dto.media?.first?.part?.first?.size
+            fileSize: dto.media?.first?.part?.first?.size,
+            albumID: dto.parentRatingKey,
+            trackNumber: dto.index,
+            discNumber: dto.parentIndex
         )
     }
 }

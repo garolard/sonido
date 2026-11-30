@@ -30,6 +30,7 @@ Music only: library type `artist` (sectionType 8). Ignore movie/show/photo endpo
 | Favorites (filter) | `GET /library/sections/3/all?type=10&userRating>>=4&sort=lastRatedAt:desc`. This is Plex's own ❤️ Tracks rule (`>>=` means strictly greater than), and it returns exactly the 13 tracks | ✅ |
 | Set/clear favorite | `PUT /:/rate?key={ratingKey}&identifier=com.plexapp.plugins.library&rating=10` (`-1` clears) → 200. Tested live: rating set, then restored | ✅ |
 | Track detail | `GET /library/metadata/{id}` (Genre, Mood, Media/Part) | ✅ `track-detail.json` |
+| Loudness ramps | `GET /library/metadata/{id}?includeLoudnessRamps=1`: the audio stream (`streamType` 2) gains `startRamp` / `endRamp`, `"dB seconds;"` pairs (the level first reaches `dB` at `seconds` from the start, or back from the end). Detail only: list endpoints carry no streams, even with this flag | ✅ `track-loudness.json` |
 | Lyric stream | `GET /library/streams/{id}`, using a `streamType: 4` key from track detail | ✅ `lyrics-track-detail.json`, `lyrics-student-discount.lrc` |
 | Artist detail | `GET /library/metadata/{id}?includeStations=1&includeRelated=1` (Similar, Style, Stations) | ✅ `artist-detail.json` |
 | Search | `GET /hubs/search?query={q}&limit={n}` → one hub per type. `sectionId` is **ignored** (returns movies, shows, actors… from every library): keep hubs `artist`/`album`/`track` and items with `librarySectionID` = the music section. Word matching on titles, accent/case-insensitive, typo-tolerant | ✅ `hubs-search.json` |
@@ -81,3 +82,11 @@ Music only: library type `artist` (sectionType 8). Ignore movie/show/photo endpo
   downloaded track whose key differs is downloaded again.
 - A background `URLSession` that resumes an interrupted transfer finishes with **206**. The
   file is whole when its size matches the `Content-Range` total.
+- Loudness ramps drive Smart transitions: quiet intro/outro = seconds until the ramp first reaches
+  −20 dB (read as relative to the track's loudness, an inference: values cross 0 dB once the song's
+  body starts). List items carry `parentRatingKey` (album), `index` (track) and `parentIndex` (disc),
+  which keep an album played in order gapless.
+- A `/:/timeline` **stopped** report ends every stream session this token has open ("Terminated
+  session … Client stopped playback"), including a request for the next track that has only just
+  started: it fails (503, or the connection drops). Seen at cross-fades, where the next track starts
+  as the previous one is reported stopped; the player retries such an item once.

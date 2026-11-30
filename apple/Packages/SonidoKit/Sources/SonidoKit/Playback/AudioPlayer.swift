@@ -6,9 +6,10 @@ import Foundation
 public protocol AudioPlayer: AnyObject {
     var delegate: (any AudioPlayerDelegate)? { get set }
     /// Replaces everything: `current` starts (or waits paused), `next` is preloaded behind it.
-    func load(current: URL, next: URL?, autoplay: Bool)
-    /// Swaps the preloaded item without touching the one playing.
-    func replaceNext(_ url: URL?)
+    /// `transition` says how `next` takes over (nil: gapless).
+    func load(current: URL, next: URL?, transition: TrackTransition?, autoplay: Bool)
+    /// Swaps the preloaded item (and its transition) without touching the one playing.
+    func replaceNext(_ url: URL?, transition: TrackTransition?)
     func play()
     func pause()
     func seek(to seconds: TimeInterval)
@@ -19,7 +20,7 @@ public protocol AudioPlayer: AnyObject {
 
 @MainActor
 public protocol AudioPlayerDelegate: AnyObject {
-    /// The current item ended and the preloaded one is now playing.
+    /// The preloaded item took over: the current one ended, or a crossfade into it began.
     func playerDidAdvanceToNext()
     /// The current item ended with nothing preloaded.
     func playerDidFinishQueue()

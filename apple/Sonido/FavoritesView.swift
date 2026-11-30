@@ -34,7 +34,7 @@ struct FavoritesView: View {
         .overlay { stateOverlay }
         .safeAreaInset(edge: .top) { errorBanner }
         .toolbarVisibility(.hidden, for: .navigationBar)
-        .sheet(isPresented: $showsSettings) { SettingsSheet() }
+        .navigationDestination(isPresented: $showsSettings) { SettingsView() }
         .refreshable { await favorites.refresh() }
         .task { if favorites.state == .idle { await favorites.refresh() } }
         .onChange(of: scenePhase) { _, phase in

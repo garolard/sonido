@@ -11,6 +11,7 @@ struct TVFavoritesView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var focusTint: AmbientTint
     @State private var heroTrackID: Track.ID?
+    @State private var showsSettings = false
     @FocusState private var focus: Focus?
 
     enum Focus: Hashable {
@@ -45,6 +46,7 @@ struct TVFavoritesView: View {
         .background { background }
         .overlay { stateOverlay }
         .defaultFocus($focus, .play)
+        .navigationDestination(isPresented: $showsSettings) { TVSettingsView() }
         .onChange(of: favorites.tracks.isEmpty) { _, isEmpty in
             // Play is disabled while loading, so focus first lands elsewhere; move it once
             // there's something to play.
@@ -103,6 +105,15 @@ struct TVFavoritesView: View {
                 .focused($focus, equals: .nowPlaying)
                 .accessibilityLabel("Now playing: \(current.title)")
             }
+            // A button, not a menu item: pushing from a closing menu left focus on the tab bar,
+            // so Back couldn't pop the screen.
+            Button {
+                showsSettings = true
+            } label: {
+                Image(systemName: "gearshape")
+            }
+            .buttonStyle(.sonidoIcon(size: Sizes.capsule))
+            .accessibilityLabel("Settings")
             Menu {
                 Button("Change Server", systemImage: "server.rack") { model.changeServer() }
                 Button("Change Library", systemImage: "music.note.house") { model.changeLibrary() }

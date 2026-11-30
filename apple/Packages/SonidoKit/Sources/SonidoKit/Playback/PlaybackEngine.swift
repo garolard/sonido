@@ -43,9 +43,28 @@ public final class PlaybackEngine {
     @ObservationIgnored private var gaveUp = false
     /// The entry the player has preloaded as next, so edits only swap it when it changes.
     @ObservationIgnored private var preloadedEntryID: UUID?
+    /// How the preloaded entry takes over, so a new plan only swaps it when it differs.
+    @ObservationIgnored private var preloadedTransition: TrackTransition?
+    @ObservationIgnored private let transitionSettings: @MainActor () -> (mode: TransitionMode, crossfade: TimeInterval)
+    @ObservationIgnored private let loudness: (@Sendable (Track) async throws -> LoudnessRamps?)?
+    /// Loudness analysis per track; a stored nil means the server has none.
+    // shortcut: unbounded per-session cache of small structs; bound it if sessions get huge.
+    @ObservationIgnored private var rampCache: [Track.ID: LoudnessRamps?] = [:]
+    @ObservationIgnored private var rampRequests: Set<Track.ID> = []
 
-    public init(player: any AudioPlayer, urlForTrack: @escaping (Track) -> URL?) {
+    /// `transitionSettings` is read at every preload. `loudness` feeds Smart transitions; a throw
+    /// (offline, server error) isn't cached, so it's asked again later.
+    public init(
+        player: any AudioPlayer,
+        transitionSettings: @escaping @MainActor () -> (mode: TransitionMode, crossfade: TimeInterval) = {
+            (.off, 0)
+        },
+        loudness: (@Sendable (Track) async throws -> LoudnessRamps?)? = nil,
+        urlForTrack: @escaping (Track) -> URL?
+    ) {
         self.player = player
+        self.transitionSettings = transitionSettings
+        self.loudness = loudness
         self.urlForTrack = urlForTrack
         player.delegate = self
     }
@@ -171,12 +190,18 @@ public final class PlaybackEngine {
         preloadNext()
     }
 
+    /// The transition settings changed: the preloaded track takes over the new way.
+    public func transitionSettingsChanged() {
+        refreshTransition()
+    }
+
     // MARK: Internals
 
     private func loadCurrent(autoplay: Bool, previous: Track?, previousElapsed: TimeInterval) {
         elapsed = 0
         if let track = currentTrack, let url = urlForTrack(track) {
-            player.load(current: url, next: nextURL(), autoplay: autoplay)
+            let next = preparedNext()
+            player.load(current: url, next: next.url, transition: next.transition, autoplay: autoplay)
         } else if currentTrack != nil {
             // No playable file for this track: treat it as a failure and move on.
             emit(.trackChanged(from: previous, previousElapsed: previousElapsed, to: currentTrack))
@@ -188,15 +213,58 @@ public final class PlaybackEngine {
         emit(.trackChanged(from: previous, previousElapsed: previousElapsed, to: currentTrack))
     }
 
-    private func nextURL() -> URL? {
+    /// What plays next and how it takes over, remembered so later changes only swap it when needed.
+    private func preparedNext() -> (url: URL?, transition: TrackTransition?) {
         let next = queue.upcoming(entries: 1).first
         preloadedEntryID = next?.id
-        return next.flatMap { urlForTrack($0.track) }
+        let url = next.flatMap { urlForTrack($0.track) }
+        preloadedTransition = url == nil ? nil : next.flatMap { transition(to: $0.track) }
+        return (url, preloadedTransition)
     }
 
     private func preloadNext() {
         guard currentTrack != nil else { return }
-        player.replaceNext(nextURL())
+        let next = preparedNext()
+        player.replaceNext(next.url, transition: next.transition)
+    }
+
+    /// `fetching: false` after a fetch, so a failing one (offline) isn't retried in a loop.
+    private func transition(to next: Track, fetching: Bool = true) -> TrackTransition? {
+        guard let current = currentTrack else { return nil }
+        let settings = transitionSettings()
+        if settings.mode == .smart, fetching { fetchRamps(for: [current, next]) }
+        return TransitionPlanner.transition(
+            mode: settings.mode, crossfade: settings.crossfade, from: current, to: next,
+            rampsFrom: rampCache[current.id] ?? nil, rampsTo: rampCache[next.id] ?? nil)
+    }
+
+    /// Asks for the loudness analysis Smart transitions need, then replans the preloaded one.
+    private func fetchRamps(for tracks: [Track]) {
+        guard let loudness else { return }
+        let missing = tracks.filter { rampCache[$0.id] == nil && !rampRequests.contains($0.id) }
+        guard !missing.isEmpty else { return }
+        rampRequests.formUnion(missing.map(\.id))
+        Task { [weak self] in
+            for track in missing {
+                let ramps: LoudnessRamps??
+                do { ramps = .some(try await loudness(track)) } catch { ramps = nil }
+                guard let self else { return }
+                rampRequests.remove(track.id)
+                if let ramps { rampCache.updateValue(ramps, forKey: track.id) }
+            }
+            self?.refreshTransition(fetching: false)
+        }
+    }
+
+    /// Replans how the preloaded entry takes over; swaps it only if the plan changed.
+    private func refreshTransition(fetching: Bool = true) {
+        guard currentTrack != nil, let next = queue.upcoming(entries: 1).first, next.id == preloadedEntryID,
+            let url = urlForTrack(next.track)
+        else { return }
+        let planned = transition(to: next.track, fetching: fetching)
+        guard planned != preloadedTransition else { return }
+        preloadedTransition = planned
+        player.replaceNext(url, transition: planned)
     }
 
     /// After an Up Next edit: swap the preloaded item only if what plays next changed, so gapless
@@ -212,7 +280,8 @@ public final class PlaybackEngine {
         elapsed = 0
         if let track = currentTrack, let url = urlForTrack(track) {
             preloadedEntryID = nil
-            player.load(current: url, next: nil, autoplay: false)
+            preloadedTransition = nil
+            player.load(current: url, next: nil, transition: nil, autoplay: false)
         }
         isPlaying = false
         emit(.playStateChanged(isPlaying: false))
