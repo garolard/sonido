@@ -61,17 +61,37 @@ public struct SearchResults: Hashable, Sendable {
     public var playlists: [Playlist]
     public var artists: [Artist]
     public var albums: [Album]
+    /// Record labels matching the query, with their albums. Online only.
+    public var labels: [LabelResult]
 
-    public init(tracks: [Track] = [], playlists: [Playlist] = [], artists: [Artist] = [], albums: [Album] = []) {
+    public init(
+        tracks: [Track] = [], playlists: [Playlist] = [], artists: [Artist] = [], albums: [Album] = [],
+        labels: [LabelResult] = []
+    ) {
         self.tracks = tracks
         self.playlists = playlists
         self.artists = artists
         self.albums = albums
+        self.labels = labels
     }
 
     public static let empty = SearchResults()
 
-    public var isEmpty: Bool { tracks.isEmpty && playlists.isEmpty && artists.isEmpty && albums.isEmpty }
+    public var isEmpty: Bool {
+        tracks.isEmpty && playlists.isEmpty && artists.isEmpty && albums.isEmpty && labels.isEmpty
+    }
+}
+
+/// A record label (Plex's album `studio`) and the albums released on it, newest first.
+public struct LabelResult: Identifiable, Hashable, Sendable {
+    public let name: String
+    public let albums: [Album]
+    public var id: String { name }
+
+    public init(name: String, albums: [Album]) {
+        self.name = name
+        self.albums = albums
+    }
 }
 
 /// Some or all of a library listing, with the library's total.

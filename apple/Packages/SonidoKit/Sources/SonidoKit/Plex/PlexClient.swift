@@ -11,6 +11,8 @@ public actor PlexClient {
     private let http: PlexHTTP
     /// Smart playlist id → whether it's Plex's ❤️ Tracks (needs a detail request, so cached).
     private var favoritesPlaylists: [String: Bool] = [:]
+    /// Section id → its record labels, fetched once (search matches every query against them).
+    private var labels: [String: [String]] = [:]
 
     /// Items per page when listing; Plex handles a few hundred comfortably.
     static let pageSize = 200
@@ -51,9 +53,10 @@ public actor PlexClient {
         ).items.map(Track.init)
     }
 
-    /// Searches artists, albums and tracks in `section`. Plex matches words in titles,
-    /// ignoring accents and case, and tolerates small typos. Its search spans every library
-    /// (movies, shows…), so everything outside the music hubs and `section` is dropped here.
+    /// Searches artists, albums, tracks and playlists in `section`, plus the albums of matching
+    /// record labels. Plex matches words in titles, ignoring accents and case, and tolerates small
+    /// typos. Its search spans every library (movies, shows…), so everything outside the music
+    /// hubs and `section` is dropped here.
     public func search(_ query: String, in section: MusicSection, limit: Int = 20) async throws(PlexError)
         -> SearchResults
     {
@@ -85,7 +88,82 @@ public actor PlexClient {
                 continue
             }
         }
+        // Best effort: the hubs already answered, so a label lookup that fails leaves the Labels
+        // section out instead of failing the whole search.
+        results.labels = (try? await labelResults(terms, in: section, limit: limit)) ?? []
         return results
+    }
+
+    /// Most labels a search shows.
+    static let labelLimit = 5
+
+    /// Albums of the labels matching `query`, grouped by label in match order, newest first.
+    /// `/hubs/search` doesn't look at labels, so they're matched here against the label list.
+    /// Plex's `studio` filter matches a substring (case-insensitive, comma = OR): "RCA" also
+    /// brings "Arcade", so only albums whose label is exactly a matched one are kept.
+    private func labelResults(_ query: String, in section: MusicSection, limit: Int) async throws(PlexError)
+        -> [LabelResult]
+    {
+        let matched = Self.matchingLabels(query, in: try await labelNames(in: section))
+        guard !matched.isEmpty else { return [] }
+        // A comma inside a label would split the OR: send what comes before it (still a substring).
+        let values = matched.map { label in
+            label.split(separator: ",", maxSplits: 1).first.map { $0.trimmingCharacters(in: .whitespaces) } ?? label
+        }
+        let albums = try await listing(
+            PlexDirectoryItemDTO.self, path: "/library/sections/\(section.id)/all",
+            query: [
+                URLQueryItem(name: "type", value: "9"),
+                URLQueryItem(name: "studio", value: values.uniqued().joined(separator: ",")),
+                URLQueryItem(name: "sort", value: "year:desc"),
+            ],
+            limit: Self.pageSize
+        ).items
+        return matched.compactMap { label in
+            let found = albums.filter { $0.studio == label }.prefix(limit).map(Album.init)
+            return found.isEmpty ? nil : LabelResult(name: label, albums: Array(found))
+        }
+    }
+
+    /// The record labels in `section` (Plex's album `studio`), minus the "[no label]" placeholder.
+    private func labelNames(in section: MusicSection) async throws(PlexError) -> [String] {
+        if let known = labels[section.id] { return known }
+        let url = try baseURL.plexURL(
+            path: "/library/sections/\(section.id)/studio", query: [URLQueryItem(name: "type", value: "9")])
+        let names = try await http.decode(PlexResponse<PlexTagDTO>.self, from: http.request(.get, url, token: token))
+            .container.items.map(\.title)
+            .filter { $0.compare("[no label]", options: .caseInsensitive) != .orderedSame }
+        labels[section.id] = names
+        return names
+    }
+
+    /// Labels where every word of `query` starts a word of the label, in any order, ignoring case
+    /// and accents ("rca" finds RCA but not Arcade, "music sony" finds Sony Music). Exact matches
+    /// first, then labels starting with the first word, then the rest; A–Z within each; capped.
+    static func matchingLabels(_ query: String, in labels: [String]) -> [String] {
+        let wanted = labelWords(query)
+        guard let first = wanted.first else { return [] }
+        func rank(_ words: [String]) -> Int {
+            if words == wanted { return 0 }
+            return words.first?.hasPrefix(first) == true ? 1 : 2
+        }
+        let matches = labels.compactMap { label -> (label: String, rank: Int)? in
+            let words = labelWords(label)
+            guard wanted.allSatisfy({ word in words.contains { $0.hasPrefix(word) } }) else { return nil }
+            return (label, rank(words))
+        }
+        return
+            matches
+            .sorted {
+                $0.rank != $1.rank
+                    ? $0.rank < $1.rank : $0.label.localizedStandardCompare($1.label) == .orderedAscending
+            }
+            .prefix(labelLimit)
+            .map(\.label)
+    }
+
+    private static func labelWords(_ text: String) -> [String] {
+        OfflineLibrary.fold(text).split { !$0.isLetter && !$0.isNumber }.map(String.init)
     }
 
     /// Plex hands the query to a full-text search: an unbalanced `(`, `)` or `"` makes it fail
@@ -101,8 +179,10 @@ public actor PlexClient {
     /// and without empty ones.
     public func playlists() async throws(PlexError) -> [Playlist] {
         let url = try baseURL.plexURL(path: "/playlists", query: [URLQueryItem(name: "playlistType", value: "audio")])
-        let dtos = try await http.decode(PlexResponse<PlexPlaylistDTO>.self, from: http.request(.get, url, token: token))
-            .container.items
+        let dtos = try await http.decode(
+            PlexResponse<PlexPlaylistDTO>.self, from: http.request(.get, url, token: token)
+        )
+        .container.items
         let kept = try await keptPlaylists(dtos)
         return kept.filter { !$0.isSmart } + kept.filter(\.isSmart)
     }
@@ -158,7 +238,8 @@ public actor PlexClient {
 
     /// The tracks of `album`, in album order.
     public func tracks(ofAlbum album: Album) async throws(PlexError) -> [Track] {
-        try await listing(PlexTrackDTO.self, path: "/library/metadata/\(album.id)/children", query: []).items.map(Track.init)
+        try await listing(PlexTrackDTO.self, path: "/library/metadata/\(album.id)/children", query: []).items.map(
+            Track.init)
     }
 
     /// The track's lyrics, or nil when it has none. Plex lists them as `streamType 4` streams on
@@ -269,7 +350,8 @@ public actor PlexClient {
     private func isFavoritesPlaylist(_ id: String) async throws(PlexError) -> Bool {
         if let known = favoritesPlaylists[id] { return known }
         let url = try baseURL.plexURL(path: "/playlists/\(id)")
-        let detail = try await http.decode(PlexResponse<PlexPlaylistDTO>.self, from: http.request(.get, url, token: token))
+        let detail = try await http.decode(
+            PlexResponse<PlexPlaylistDTO>.self, from: http.request(.get, url, token: token))
         let isFavorites = Playlist.isFavoritesRule(detail.container.items.first?.content)
         favoritesPlaylists[id] = isFavorites
         return isFavorites
@@ -289,7 +371,8 @@ public actor PlexClient {
                     URLQueryItem(name: "X-Plex-Container-Start", value: String(items.count)),
                     URLQueryItem(name: "X-Plex-Container-Size", value: String(size)),
                 ])
-            let page = try await http.decode(PlexResponse<DTO>.self, from: http.request(.get, url, token: token)).container
+            let page = try await http.decode(PlexResponse<DTO>.self, from: http.request(.get, url, token: token))
+                .container
             items += page.items
             let total = page.totalSize ?? items.count
             if page.items.isEmpty || items.count >= total || items.count >= (limit ?? .max) {

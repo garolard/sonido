@@ -92,6 +92,13 @@ struct PlexDirectoryItemDTO: Decodable {
     let thumb: String?
     let parentThumb: String?
     let librarySectionID: Int?
+    /// Record label, on albums.
+    let studio: String?
+}
+
+/// A value of a library filter (`/library/sections/{id}/studio`…).
+struct PlexTagDTO: Decodable {
+    let title: String
 }
 
 /// A playlist (`/playlists`, its detail, the search hub).

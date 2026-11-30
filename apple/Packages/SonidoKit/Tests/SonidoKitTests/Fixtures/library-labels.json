@@ -1,0 +1,614 @@
+{
+    "MediaContainer": {
+        "size": 119,
+        "allowSync": false,
+        "art": "/:/resources/artist-fanart.jpg",
+        "content": "secondary",
+        "identifier": "com.plexapp.plugins.library",
+        "mediaTagPrefix": "/system/bundle/media/flags/",
+        "mediaTagVersion": 1792751779,
+        "nocache": true,
+        "thumb": "/:/resources/artist.png",
+        "title1": "M\u00fasica",
+        "title2": "By Studio",
+        "viewGroup": "secondary",
+        "viewMode": 65592,
+        "Directory": [
+            {
+                "fastKey": "/library/sections/3/all?studio=100% Electronica",
+                "key": "100%2525%2520Electronica",
+                "title": "100% Electronica"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=[no label]",
+                "key": "%255Bno%2520label%255D",
+                "title": "[no label]"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=A&M Records",
+                "key": "A%2526M%2520Records",
+                "title": "A&M Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=AFM Records",
+                "key": "AFM%2520Records",
+                "title": "AFM Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Anthem Records",
+                "key": "Anthem%2520Records",
+                "title": "Anthem Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Aquarius Records",
+                "key": "Aquarius%2520Records",
+                "title": "Aquarius Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Arcade",
+                "key": "Arcade",
+                "title": "Arcade"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Arista",
+                "key": "Arista",
+                "title": "Arista"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=ATCO Records",
+                "key": "ATCO%2520Records",
+                "title": "ATCO Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Atlantic",
+                "key": "Atlantic",
+                "title": "Atlantic"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Aura Music Corp.",
+                "key": "Aura%2520Music%2520Corp%252E",
+                "title": "Aura Music Corp."
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Bearsville Records",
+                "key": "Bearsville%2520Records",
+                "title": "Bearsville Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=BELIFT LAB",
+                "key": "BELIFT%2520LAB",
+                "title": "BELIFT LAB"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Big Break Records",
+                "key": "Big%2520Break%2520Records",
+                "title": "Big Break Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=BMG Special Products",
+                "key": "BMG%2520Special%2520Products",
+                "title": "BMG Special Products"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Brocoli Records",
+                "key": "Brocoli%2520Records",
+                "title": "Brocoli Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=business casual",
+                "key": "business%2520casual",
+                "title": "business casual"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Camden Deluxe",
+                "key": "Camden%2520Deluxe",
+                "title": "Camden Deluxe"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Capitol Latin",
+                "key": "Capitol%2520Latin",
+                "title": "Capitol Latin"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Capitol Records",
+                "key": "Capitol%2520Records",
+                "title": "Capitol Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Casablanca Record and FilmWorks",
+                "key": "Casablanca%2520Record%2520and%2520FilmWorks",
+                "title": "Casablanca Record and FilmWorks"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Casablanca Records",
+                "key": "Casablanca%2520Records",
+                "title": "Casablanca Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=CBS",
+                "key": "CBS",
+                "title": "CBS"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=CBS/Sony",
+                "key": "CBS%252FSony",
+                "title": "CBS/Sony"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Chaos Reigns",
+                "key": "Chaos%2520Reigns",
+                "title": "Chaos Reigns"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Chrysalis",
+                "key": "Chrysalis",
+                "title": "Chrysalis"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Columbia",
+                "key": "Columbia",
+                "title": "Columbia"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Commercial Dreams Ltd.",
+                "key": "Commercial%2520Dreams%2520Ltd%252E",
+                "title": "Commercial Dreams Ltd."
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Crash Symbols",
+                "key": "Crash%2520Symbols",
+                "title": "Crash Symbols"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Cutucupl\u00e1 Records",
+                "key": "Cutucupl%25C3%25A1%2520Records",
+                "title": "Cutucupl\u00e1 Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Dais Records",
+                "key": "Dais%2520Records",
+                "title": "Dais Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Darkroom Records",
+                "key": "Darkroom%2520Records",
+                "title": "Darkroom Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Def Soul",
+                "key": "Def%2520Soul",
+                "title": "Def Soul"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Discos Crack",
+                "key": "Discos%2520Crack",
+                "title": "Discos Crack"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Doom Trip",
+                "key": "Doom%2520Trip",
+                "title": "Doom Trip"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Dream Catalogue",
+                "key": "Dream%2520Catalogue",
+                "title": "Dream Catalogue"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=DreamWorks Records",
+                "key": "DreamWorks%2520Records",
+                "title": "DreamWorks Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Elektra",
+                "key": "Elektra",
+                "title": "Elektra"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=EMI United Kingdom",
+                "key": "EMI%2520United%2520Kingdom",
+                "title": "EMI United Kingdom"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Endel Sound GmbH",
+                "key": "Endel%2520Sound%2520GmbH",
+                "title": "Endel Sound GmbH"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=eOne",
+                "key": "eOne",
+                "title": "eOne"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Epic",
+                "key": "Epic",
+                "title": "Epic"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Exactamundo Discs",
+                "key": "Exactamundo%2520Discs",
+                "title": "Exactamundo Discs"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Forest Kids Collective",
+                "key": "Forest%2520Kids%2520Collective",
+                "title": "Forest Kids Collective"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Geffen",
+                "key": "Geffen",
+                "title": "Geffen"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=HYBE \u00d7 GEFFEN",
+                "key": "HYBE%2520%25C3%2597%2520GEFFEN",
+                "title": "HYBE \u00d7 GEFFEN"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Hyperbolic Club",
+                "key": "Hyperbolic%2520Club",
+                "title": "Hyperbolic Club"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=IBGM",
+                "key": "IBGM",
+                "title": "IBGM"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Interscope Records",
+                "key": "Interscope%2520Records",
+                "title": "Interscope Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Island",
+                "key": "Island",
+                "title": "Island"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Island Def Jam",
+                "key": "Island%2520Def%2520Jam",
+                "title": "Island Def Jam"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Jive",
+                "key": "Jive",
+                "title": "Jive"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=KISS Records",
+                "key": "KISS%2520Records",
+                "title": "KISS Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Legacy",
+                "key": "Legacy",
+                "title": "Legacy"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=London Records",
+                "key": "London%2520Records",
+                "title": "London Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Mercury Records",
+                "key": "Mercury%2520Records",
+                "title": "Mercury Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=miHoYo",
+                "key": "miHoYo",
+                "title": "miHoYo"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Mobile Fidelity Sound Lab",
+                "key": "Mobile%2520Fidelity%2520Sound%2520Lab",
+                "title": "Mobile Fidelity Sound Lab"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Motown",
+                "key": "Motown",
+                "title": "Motown"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=MSM Music Group",
+                "key": "MSM%2520Music%2520Group",
+                "title": "MSM Music Group"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=My Pet Flamingo",
+                "key": "My%2520Pet%2520Flamingo",
+                "title": "My Pet Flamingo"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Nacional Records",
+                "key": "Nacional%2520Records",
+                "title": "Nacional Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Needlejuice Records",
+                "key": "Needlejuice%2520Records",
+                "title": "Needlejuice Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Neoncity Records",
+                "key": "Neoncity%2520Records",
+                "title": "Neoncity Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Nuclear Blast",
+                "key": "Nuclear%2520Blast",
+                "title": "Nuclear Blast"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Parlophone",
+                "key": "Parlophone",
+                "title": "Parlophone"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Philly World Records",
+                "key": "Philly%2520World%2520Records",
+                "title": "Philly World Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Pleasure P",
+                "key": "Pleasure%2520P",
+                "title": "Pleasure P"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Polydor",
+                "key": "Polydor",
+                "title": "Polydor"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Polydor Records",
+                "key": "Polydor%2520Records",
+                "title": "Polydor Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Portrait",
+                "key": "Portrait",
+                "title": "Portrait"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Purple Records",
+                "key": "Purple%2520Records",
+                "title": "Purple Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Qwest Records",
+                "key": "Qwest%2520Records",
+                "title": "Qwest Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=RCA",
+                "key": "RCA",
+                "title": "RCA"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Real World",
+                "key": "Real%2520World",
+                "title": "Real World"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Relativity Records",
+                "key": "Relativity%2520Records",
+                "title": "Relativity Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Republic Records",
+                "key": "Republic%2520Records",
+                "title": "Republic Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Rhino",
+                "key": "Rhino",
+                "title": "Rhino"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Rhino Atlantic",
+                "key": "Rhino%2520Atlantic",
+                "title": "Rhino Atlantic"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Riot Games",
+                "key": "Riot%2520Games",
+                "title": "Riot Games"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Roadrunner Records",
+                "key": "Roadrunner%2520Records",
+                "title": "Roadrunner Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Rock Candy",
+                "key": "Rock%2520Candy",
+                "title": "Rock Candy"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=RSO",
+                "key": "RSO",
+                "title": "RSO"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=SACRA MUSIC",
+                "key": "SACRA%2520MUSIC",
+                "title": "SACRA MUSIC"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Scotti Bros. Records",
+                "key": "Scotti%2520Bros%252E%2520Records",
+                "title": "Scotti Bros. Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Silverline",
+                "key": "Silverline",
+                "title": "Silverline"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=SM Entertainment",
+                "key": "SM%2520Entertainment",
+                "title": "SM Entertainment"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=SoBe Entertainment",
+                "key": "SoBe%2520Entertainment",
+                "title": "SoBe Entertainment"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Sony BMG Music Entertainment",
+                "key": "Sony%2520BMG%2520Music%2520Entertainment",
+                "title": "Sony BMG Music Entertainment"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Sony Music",
+                "key": "Sony%2520Music",
+                "title": "Sony Music"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Sony Music | Latin",
+                "key": "Sony%2520Music%2520%257C%2520Latin",
+                "title": "Sony Music | Latin"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Sony Urban Music",
+                "key": "Sony%2520Urban%2520Music",
+                "title": "Sony Urban Music"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=SOURCE MUSIC",
+                "key": "SOURCE%2520MUSIC",
+                "title": "SOURCE MUSIC"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Spinefarm Records",
+                "key": "Spinefarm%2520Records",
+                "title": "Spinefarm Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=SQUARE ENIX MUSIC",
+                "key": "SQUARE%2520ENIX%2520MUSIC",
+                "title": "SQUARE ENIX MUSIC"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Stax",
+                "key": "Stax",
+                "title": "Stax"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Steamhammer",
+                "key": "Steamhammer",
+                "title": "Steamhammer"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Strut",
+                "key": "Strut",
+                "title": "Strut"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Swanyard Records",
+                "key": "Swanyard%2520Records",
+                "title": "Swanyard Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Telefuture",
+                "key": "Telefuture",
+                "title": "Telefuture"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Tiger Blood Tapes",
+                "key": "Tiger%2520Blood%2520Tapes",
+                "title": "Tiger Blood Tapes"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Top Stop Music",
+                "key": "Top%2520Stop%2520Music",
+                "title": "Top Stop Music"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Triplicate Records",
+                "key": "Triplicate%2520Records",
+                "title": "Triplicate Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=UMC",
+                "key": "UMC",
+                "title": "UMC"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Underwater Computing _",
+                "key": "Underwater%2520Computing%2520_",
+                "title": "Underwater Computing _"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Unity Entertainment Corp.",
+                "key": "Unity%2520Entertainment%2520Corp%252E",
+                "title": "Unity Entertainment Corp."
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Universal International",
+                "key": "Universal%2520International",
+                "title": "Universal International"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Universal Music AB",
+                "key": "Universal%2520Music%2520AB",
+                "title": "Universal Music AB"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Universal Music Latino",
+                "key": "Universal%2520Music%2520Latino",
+                "title": "Universal Music Latino"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Vested in Culture",
+                "key": "Vested%2520in%2520Culture",
+                "title": "Vested in Culture"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Virgin",
+                "key": "Virgin",
+                "title": "Virgin"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Volcano Records",
+                "key": "Volcano%2520Records",
+                "title": "Volcano Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Warner Bros. Records",
+                "key": "Warner%2520Bros%252E%2520Records",
+                "title": "Warner Bros. Records"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Warner Music Benelux",
+                "key": "Warner%2520Music%2520Benelux",
+                "title": "Warner Music Benelux"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Warner Music Finland",
+                "key": "Warner%2520Music%2520Finland",
+                "title": "Warner Music Finland"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Warner Music Latina",
+                "key": "Warner%2520Music%2520Latina",
+                "title": "Warner Music Latina"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=Warner/Chappell Music, Inc.",
+                "key": "Warner%252FChappell%2520Music%252C%2520Inc%252E",
+                "title": "Warner/Chappell Music, Inc."
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=wea",
+                "key": "wea",
+                "title": "wea"
+            },
+            {
+                "fastKey": "/library/sections/3/all?studio=WEA Latina",
+                "key": "WEA%2520Latina",
+                "title": "WEA Latina"
+            }
+        ]
+    }
+}

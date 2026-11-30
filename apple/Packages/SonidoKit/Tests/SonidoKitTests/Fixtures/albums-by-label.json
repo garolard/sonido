@@ -1,0 +1,620 @@
+{
+    "MediaContainer": {
+        "size": 14,
+        "allowSync": true,
+        "art": "/:/resources/artist-fanart.jpg",
+        "identifier": "com.plexapp.plugins.library",
+        "librarySectionID": 3,
+        "librarySectionTitle": "M\u00fasica",
+        "librarySectionUUID": "00000000-0000-4000-8000-000000000001",
+        "mediaTagPrefix": "/system/bundle/media/flags/",
+        "mediaTagVersion": 1792751779,
+        "nocache": true,
+        "thumb": "/:/resources/artist.png",
+        "title1": "M\u00fasica",
+        "title2": "All Artists",
+        "viewGroup": "artist",
+        "viewMode": 65592,
+        "Metadata": [
+            {
+                "ratingKey": "13172",
+                "key": "/library/metadata/13172/children",
+                "parentRatingKey": "13171",
+                "guid": "plex://album/64e41a767a3f307a73bd70f0",
+                "parentGuid": "plex://artist/5d07bd78403c6402905ed3e3",
+                "studio": "Sony Music | Latin",
+                "type": "album",
+                "title": "Me EnRD",
+                "parentKey": "/library/metadata/13171",
+                "parentTitle": "Prince Royce",
+                "summary": "",
+                "index": 1,
+                "year": 2023,
+                "thumb": "/library/metadata/13172/thumb/1755806245",
+                "art": "/library/metadata/13171/art/1793409723",
+                "parentThumb": "/library/metadata/13171/thumb/1793409723",
+                "originallyAvailableAt": "2023-04-20",
+                "addedAt": 1755806239,
+                "updatedAt": 1755806245,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "Me EnRD",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/13172/thumb/1755806245"
+                    },
+                    {
+                        "alt": "Me EnRD",
+                        "type": "background",
+                        "url": "/library/metadata/13171/art/1793409723"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "123430",
+                    "topRight": "256873",
+                    "bottomRight": "80512a",
+                    "bottomLeft": "1f4d46"
+                }
+            },
+            {
+                "ratingKey": "13203",
+                "key": "/library/metadata/13203/children",
+                "parentRatingKey": "12865",
+                "guid": "plex://album/674656a9b00e4e36829c7924",
+                "parentGuid": "plex://artist/5d07bdeb403c640290633fcb",
+                "studio": "Sony Music | Latin",
+                "type": "album",
+                "title": "Desde Otro Malec\u00f3n",
+                "titleSort": "Desde Otro Malecon",
+                "parentKey": "/library/metadata/12865",
+                "parentTitle": "Vicente Garcia",
+                "summary": "",
+                "index": 1,
+                "year": 2023,
+                "thumb": "/library/metadata/13203/thumb/1755806338",
+                "parentThumb": "/library/metadata/12865/thumb/1793761200",
+                "originallyAvailableAt": "2023-05-23",
+                "addedAt": 1755806335,
+                "updatedAt": 1755806338,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "Desde Otro Malec\u00f3n",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/13203/thumb/1755806338"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "293213",
+                    "topRight": "5e622c",
+                    "bottomRight": "313e3d",
+                    "bottomLeft": "3e6a40"
+                }
+            },
+            {
+                "ratingKey": "12866",
+                "key": "/library/metadata/12866/children",
+                "parentRatingKey": "12865",
+                "guid": "plex://album/5d07cd6f403c640290f08f60",
+                "parentGuid": "plex://artist/5d07bdeb403c640290633fcb",
+                "studio": "Sony Music",
+                "type": "album",
+                "title": "Candela",
+                "parentKey": "/library/metadata/12865",
+                "parentTitle": "Vicente Garcia",
+                "summary": "",
+                "index": 1,
+                "viewCount": 4,
+                "skipCount": 2,
+                "lastViewedAt": 1759778331,
+                "year": 2019,
+                "thumb": "/library/metadata/12866/thumb/1755258634",
+                "parentThumb": "/library/metadata/12865/thumb/1793761200",
+                "originallyAvailableAt": "2019-05-24",
+                "addedAt": 1755258629,
+                "updatedAt": 1755258634,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "Candela",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/12866/thumb/1755258634"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "073343",
+                    "topRight": "1d6876",
+                    "bottomRight": "532c14",
+                    "bottomLeft": "150303"
+                }
+            },
+            {
+                "ratingKey": "13183",
+                "key": "/library/metadata/13183/children",
+                "parentRatingKey": "13182",
+                "guid": "plex://album/5d07ccfd403c640290eca9bc",
+                "parentGuid": "plex://artist/5d07bc1d403c6402904be241",
+                "studio": "Sony Music | Latin",
+                "type": "album",
+                "title": "\u00bfD\u00f3nde Nos Quedamos?",
+                "titleSort": "Donde Nos Quedamos?",
+                "parentKey": "/library/metadata/13182",
+                "parentTitle": "Bacilos",
+                "summary": "",
+                "index": 1,
+                "year": 2018,
+                "thumb": "/library/metadata/13183/thumb/1755806253",
+                "parentThumb": "/library/metadata/13182/thumb/1793409729",
+                "originallyAvailableAt": "2018-08-24",
+                "addedAt": 1755806247,
+                "updatedAt": 1755806253,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "\u00bfD\u00f3nde Nos Quedamos?",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/13183/thumb/1755806253"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "13030c",
+                    "topRight": "340403",
+                    "bottomRight": "62272a",
+                    "bottomLeft": "843a36"
+                }
+            },
+            {
+                "ratingKey": "13198",
+                "key": "/library/metadata/13198/children",
+                "parentRatingKey": "12865",
+                "guid": "plex://album/5d07cbe9403c640290e3035b",
+                "parentGuid": "plex://artist/5d07bdeb403c640290633fcb",
+                "studio": "Sony BMG Music Entertainment",
+                "type": "album",
+                "title": "A la Mar",
+                "titleSort": "la Mar",
+                "parentKey": "/library/metadata/12865",
+                "parentTitle": "Vicente Garcia",
+                "summary": "",
+                "index": 1,
+                "year": 2016,
+                "thumb": "/library/metadata/13198/thumb/1755806334",
+                "parentThumb": "/library/metadata/12865/thumb/1793761200",
+                "originallyAvailableAt": "2016-08-26",
+                "addedAt": 1755806331,
+                "updatedAt": 1755806334,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "A la Mar",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/13198/thumb/1755806334"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "2d2724",
+                    "topRight": "675e2a",
+                    "bottomRight": "2d2824",
+                    "bottomLeft": "675e2a"
+                }
+            },
+            {
+                "ratingKey": "13262",
+                "key": "/library/metadata/13262/children",
+                "parentRatingKey": "13261",
+                "guid": "plex://album/5d07c9b2403c640290cb2589",
+                "parentGuid": "plex://artist/5d07bbfd403c6402904a6431",
+                "studio": "RCA",
+                "type": "album",
+                "title": "The Buffet (Deluxe Version)",
+                "titleSort": "Buffet (Deluxe Version)",
+                "parentKey": "/library/metadata/13261",
+                "parentTitle": "R. Kelly",
+                "summary": "Robert Kelly remains driven as ever to take a metaphorical theme to a comedic extreme and then deviate from it in direct and explicit fashion. He does so from the start of The Buffet, an album released almost exactly two years after the thin Black Panties. In the voice-only \"The Poem,\" he sets the tone -- make that table -- by announcing that he'll be \"toasting your juices all night.\" If that doesn't get the point across, he makes a slurping sound, for five seconds, that could make Hannibal Lecter shudder. The following \"Poetic Sex\" involves a sweetened plea, \"Baby, feed me,\" and a defiant punctuation of \"My lyrics got a big dick and I just fucked the shit outta y'all.\" Anyone who has heard more than a handful of Kelly hits could accurately predict what a song titled \"Marching Band\" entails, and the pied piper comes through with what's easily the set's silliest and catchiest song. With recent R&B hits from younger peers increasingly blunt with lines like \"eat the booty like groceries\" and \"so big it's like a foot is in your mouth,\" Kelly's form of lewd lyricism is decreasingly distinctive. He gets by here, as he always does, on his regenerative inventory of frisky melodies, and even teams up with some of the artists who have either headlined or assisted the more explicit end of pop-R\\&B. Jhen\u00e9 Aiko appears on the Aaliyah-jacking slow jam \"Let's Make Some Noise,\" and though she was recorded in a studio far from Kelly's Chicago-based Chocolate Factory, the duet partners don't hesitate to make like they're beneath the sheets with one another. \"Switch Up\" likewise features a younger and vulgar R\\&B artist, Jeremih, who debuted six years earlier with the Kelly-lite \"Birthday Sex,\" though the song is closer to Empire soundtrack filler. The Buffet does have more dimensions than Black Panties, including the enjoyable \"Step in the Name of Love\" rewrite \"Backyard Party\" and the throwback, Love Letter-styled \"All My Fault.\" ~ Andy Kellman",
+                "index": 1,
+                "rating": 6.0,
+                "viewCount": 6,
+                "lastViewedAt": 1795824429,
+                "year": 2015,
+                "thumb": "/library/metadata/13262/thumb/1762572314",
+                "art": "/library/metadata/13261/art/1793761359",
+                "parentThumb": "/library/metadata/13261/thumb/1793761359",
+                "originallyAvailableAt": "2015-12-11",
+                "addedAt": 1756055947,
+                "updatedAt": 1762572314,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "The Buffet (Deluxe Version)",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/13262/thumb/1762572314"
+                    },
+                    {
+                        "alt": "The Buffet (Deluxe Version)",
+                        "type": "background",
+                        "url": "/library/metadata/13261/art/1793761359"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "521618",
+                    "topRight": "963c3e",
+                    "bottomRight": "632827",
+                    "bottomLeft": "aa1e28"
+                },
+                "Genre": [
+                    {
+                        "tag": "R&B"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "13321",
+                "key": "/library/metadata/13321/children",
+                "parentRatingKey": "13316",
+                "guid": "plex://album/5d07c708403c640290b566ca",
+                "parentGuid": "plex://artist/5d07bc3e403c6402904db169",
+                "studio": "RCA",
+                "type": "album",
+                "title": "Love, Charlie",
+                "parentKey": "/library/metadata/13316",
+                "parentTitle": "Charlie Wilson",
+                "summary": "Charlie Wilson's fourth album in eight years -- his fourth consecutive release to feature his first name in the title -- is his most modest and low-key set. Some listeners might bemoan the increasingly reserved nature of Wilson's releases since the singer's unexpected 2000s resurgence, but the direction is natural. It would make little sense for him to continue teaming with songwriters and producers accustomed to working with pop-oriented R&B artists less than half his age. Besides, these love songs -- all of which were co-written beside wife Mahin Wilson and an assortment of others -- are not lacking in energy and spirit. For someone who has been through as much as Wilson, who beat prostate cancer, seemingly basic sentiments expressed in \"If I Believe\" and \"I Still Have You\" ring clearly and loudly with conviction and vigor. While it does not feature as many standouts as the three previous \"Charlie\" albums, Love, Charlie is another enjoyable and genuine addition to the catalog of a funk heavyweight. ~ Andy Kellman",
+                "index": 1,
+                "rating": 6.0,
+                "viewCount": 5,
+                "skipCount": 1,
+                "lastViewedAt": 1765225588,
+                "year": 2013,
+                "thumb": "/library/metadata/13321/thumb/1756055986",
+                "art": "/library/metadata/13316/art/1793761400",
+                "parentThumb": "/library/metadata/13316/thumb/1793761400",
+                "originallyAvailableAt": "2013-01-01",
+                "addedAt": 1756055981,
+                "updatedAt": 1756055986,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "Love, Charlie",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/13321/thumb/1756055986"
+                    },
+                    {
+                        "alt": "Love, Charlie",
+                        "type": "background",
+                        "url": "/library/metadata/13316/art/1793761400"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "0c2743",
+                    "topRight": "1a4058",
+                    "bottomRight": "173453",
+                    "bottomLeft": "183254"
+                },
+                "Genre": [
+                    {
+                        "tag": "R&B"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "14434",
+                "key": "/library/metadata/14434/children",
+                "parentRatingKey": "14428",
+                "guid": "plex://album/5d07c614403c640290ade8cf",
+                "parentGuid": "plex://artist/5d07bbfd403c6402904a649a",
+                "studio": "RCA",
+                "type": "album",
+                "title": "Comeblack",
+                "parentKey": "/library/metadata/14428",
+                "parentTitle": "Scorpions",
+                "summary": "Released while Scorpions were still on their farewell world tour, Comeblack features the iconic German rockers delivering newly recorded versions of some of their most popular songs. \u201cRock You Like a Hurricane,\u201d \u201cRhythm of Love,\u201d and others are still as good as ever, but the new versions freshen up these classic songs, sweetening the sound so they\u2019re bigger than their \u201880s counterparts. The album is more than just a re-recorded greatest-hits collection, though, as it also features the bandmembers looking back at some of their influences with covers of the Beatles, the Rolling Stones, and the Kinks. Standing out among the covers, however, are their massive, hard-rocking versions of the T. Rex classic \u201cChildren of the Revolution\u201d and Gloria Jones' (and later Soft Cell\u2019s) \u201cTainted Love.\u201d More than anything else, the album feels like Scorpions are just trying to have some fun on their way out the door, and as far as \u201cgoodbye\u201d albums go, you can\u2019t ask for much more than that. ~ Gregory Heaney",
+                "index": 1,
+                "rating": 6.0,
+                "viewCount": 1,
+                "lastViewedAt": 1758822948,
+                "year": 2011,
+                "thumb": "/library/metadata/14434/thumb/1756571334",
+                "art": "/library/metadata/14428/art/1793761052",
+                "parentThumb": "/library/metadata/14428/thumb/1793761052",
+                "originallyAvailableAt": "2011-11-07",
+                "addedAt": 1756571326,
+                "updatedAt": 1756571334,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "Comeblack",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/14434/thumb/1756571334"
+                    },
+                    {
+                        "alt": "Comeblack",
+                        "type": "background",
+                        "url": "/library/metadata/14428/art/1793761052"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "080808",
+                    "topRight": "0d0f0e",
+                    "bottomRight": "111212",
+                    "bottomLeft": "030403"
+                },
+                "Genre": [
+                    {
+                        "tag": "Pop/Rock"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "13340",
+                "key": "/library/metadata/13340/children",
+                "parentRatingKey": "13339",
+                "guid": "plex://album/5d07c439403c6402909db656",
+                "parentGuid": "plex://artist/5d07bbfc403c6402904a5e3c",
+                "studio": "Sony BMG Music Entertainment",
+                "type": "album",
+                "title": "Playlist: The Very Best Of Ginuwine",
+                "parentKey": "/library/metadata/13339",
+                "parentTitle": "Ginuwine",
+                "summary": "Covering his five albums for Epic, from 1996's Ginuwine...The Bachelor through 2005's Back II da Basics, Playlist: The Very Best of Ginuwine features most of the singer's charting singles from this period. His number one Hip-Hop/R&B singles, \"Pony\" and \"Differences,\" are included, but the lack of \"In Those Jeans\" and \"None of Ur Friends Business\" (both of which went Top Ten) is inexplicable, surely some kind of error on the part of Epic/Legacy. As a result, the 2006 compilation Greatest Hits is the favorable Ginuwine overview, but this disc will do if you do not need those two particular songs, as successful as they were. ~ Andy Kellman",
+                "index": 1,
+                "rating": 8.0,
+                "year": 2008,
+                "thumb": "/library/metadata/13340/thumb/1756055996",
+                "art": "/library/metadata/13339/art/1792892973",
+                "parentThumb": "/library/metadata/13339/thumb/1792892973",
+                "originallyAvailableAt": "2008-01-01",
+                "addedAt": 1756055989,
+                "updatedAt": 1756055996,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "Playlist: The Very Best Of Ginuwine",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/13340/thumb/1756055996"
+                    },
+                    {
+                        "alt": "Playlist: The Very Best Of Ginuwine",
+                        "type": "background",
+                        "url": "/library/metadata/13339/art/1792892973"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "013342",
+                    "topRight": "30618e",
+                    "bottomRight": "2f5a8d",
+                    "bottomLeft": "30618f"
+                },
+                "Genre": [
+                    {
+                        "tag": "R&B"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "13327",
+                "key": "/library/metadata/13327/children",
+                "parentRatingKey": "13326",
+                "guid": "plex://album/5d07c22a403c6402908ad81c",
+                "parentGuid": "plex://artist/5d07bc4e403c6402904e91e9",
+                "studio": "Sony Urban Music",
+                "type": "album",
+                "title": "O",
+                "parentKey": "/library/metadata/13326",
+                "parentTitle": "Omarion",
+                "summary": "Omarion's career didn't slow down after the breakup of B2K. In addition to playing Reggie in Fat Albert, he went about recording his debut album with an extended cast of producers. As with most other former boy band members gone solo, Omarion makes an attempt to break from his teen pop past by getting as racy and raunchy as possible -- \"I don't mean no disrespect to you, but a ngga really tryin' to fck with you\" being one of the least up-front come-ons from \"Take It Off.\" (Note: there is no parental advisory label on the album.) The content runs the spectrum of a relationship, though there's lots of courtship going on, carried by the expected assortment of ballads, mid-tempo grooves, and club tracks. Omarion is most effective when sticking to lighthearted, summery funk -- like the Kool & the Gang-tinged \"Never Gonna Let You Go (She's a Keepa)\" (featuring an out-of-place drop-by from OutKast's Big Boi), and when he gets heavyweight assistance from the Neptunes (\"Touch\") and Rodney Jerkins (\"Drop That Heater\"). Had Omarion been less concerned with street credibility, realizing that it might be better to allow his young fan base to mature along with him, this debut would've been more than satisfactory. ~ Andy Kellman",
+                "index": 1,
+                "rating": 5.0,
+                "year": 2005,
+                "thumb": "/library/metadata/13327/thumb/1756055990",
+                "art": "/library/metadata/13326/art/1793761404",
+                "parentThumb": "/library/metadata/13326/thumb/1793761404",
+                "originallyAvailableAt": "2005-02-16",
+                "addedAt": 1756055984,
+                "updatedAt": 1756055990,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "O",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/13327/thumb/1756055990"
+                    },
+                    {
+                        "alt": "O",
+                        "type": "background",
+                        "url": "/library/metadata/13326/art/1793761404"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "0e100f",
+                    "topRight": "030414",
+                    "bottomRight": "0d020e",
+                    "bottomLeft": "505154"
+                },
+                "Genre": [
+                    {
+                        "tag": "R&B"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "13363",
+                "key": "/library/metadata/13363/children",
+                "parentRatingKey": "13362",
+                "guid": "plex://album/5d07c433403c6402909d811e",
+                "parentGuid": "plex://artist/5d07bc04403c6402904ab4d7",
+                "studio": "RCA",
+                "type": "album",
+                "title": "Tyrese",
+                "parentKey": "/library/metadata/13362",
+                "parentTitle": "Tyrese",
+                "summary": "Funk guitar, '70s soul string arrangements, hip-hop-inflected beats and sophisticated electronica-derived mixing techniques all play a part in the musical pastiche that is Tyrese's self-titled debut.  While the album falls squarely in the contemporary R&B mold, and is bound to appeal to fans of the genre, Tyrese skillfully avoids many of the style's cliches.  Though his voice is smooth and flexible, he never engages in R. Kelly-style histrionics, preferring to play it cool and communicate the emotions of the songs without over-extending himself.  While all the tunes here are carefully produced and arranged, there's an agreeable grittiness that sets Tyrese apart from many of his contemporaries.",
+                "index": 1,
+                "rating": 8.0,
+                "year": 1998,
+                "thumb": "/library/metadata/13363/thumb/1756056009",
+                "art": "/library/metadata/13362/art/1790821735",
+                "parentThumb": "/library/metadata/13362/thumb/1790821735",
+                "originallyAvailableAt": "1998-08-31",
+                "addedAt": 1756056001,
+                "updatedAt": 1756056009,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "Tyrese",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/13363/thumb/1756056009"
+                    },
+                    {
+                        "alt": "Tyrese",
+                        "type": "background",
+                        "url": "/library/metadata/13362/art/1790821735"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "312c30",
+                    "topRight": "625b61",
+                    "bottomRight": "795703",
+                    "bottomLeft": "3c312b"
+                },
+                "Genre": [
+                    {
+                        "tag": "R&B"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "14389",
+                "key": "/library/metadata/14389/children",
+                "parentRatingKey": "14388",
+                "guid": "plex://album/5d07c1f7403c64029088fdfa",
+                "parentGuid": "plex://artist/5d07bc41403c6402904dd58e",
+                "studio": "Arcade",
+                "type": "album",
+                "title": "Live",
+                "parentKey": "/library/metadata/14388",
+                "parentTitle": "Alan Parsons",
+                "summary": "",
+                "index": 1,
+                "year": 1994,
+                "thumb": "/library/metadata/14389/thumb/1756571314",
+                "art": "/library/metadata/14388/art/1792892550",
+                "parentThumb": "/library/metadata/14388/thumb/1792892550",
+                "originallyAvailableAt": "1994-01-01",
+                "addedAt": 1756571302,
+                "updatedAt": 1756571314,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "Live",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/14389/thumb/1756571314"
+                    },
+                    {
+                        "alt": "Live",
+                        "type": "background",
+                        "url": "/library/metadata/14388/art/1792892550"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "402710",
+                    "topRight": "313436",
+                    "bottomRight": "221205",
+                    "bottomLeft": "4c2f15"
+                }
+            },
+            {
+                "ratingKey": "12852",
+                "key": "/library/metadata/12852/children",
+                "parentRatingKey": "12851",
+                "guid": "plex://album/5d07c17b403c64029084a485",
+                "parentGuid": "plex://artist/5d07bbfd403c6402904a66c4",
+                "studio": "RCA",
+                "type": "album",
+                "title": "Touch (Reissue - Deluxe Edition)",
+                "parentKey": "/library/metadata/12851",
+                "parentTitle": "Eurythmics",
+                "summary": "Eurythmics followed their 1982 breakthrough album Sweet Dreams with the superior Touch, which yielded three hit singles and kept the innovative duo at the forefront of the 1980s British new wave explosion and MTV phenomenon. Mixing cold, hard, synthesized riffs with warm, luscious vocals, the duo crafted some of the most unique and trendsetting music the 1980s had to offer. Subsequent albums found the duo leaning heavier toward straightforward rock -- this album found them at the height of their electronic incarnation. The lead single, \"Here Comes the Rain Again,\" is a melodramatic opus, complete with pre-techno beats, sweeping strings, and Annie Lennox' rushing, cool vocals. The soulful \"Who's That Girl\" is an icy, steamy throwback to the torch songs of yesteryear, with Lennox oozing sensuality from every syllable emitted from her lips. The final hit, \"Right by Your Side,\" finds the duo in a cheerful, Caribbean-inspired mode. Other standouts include the seven-and-a-half-minute disco trance of \"Paint a Rumour,\" the driving \"The First Cut,\" and the icy, spellbinding, and sparse \"No Fear No Hate No Pain (No Broken Hearts).\" The cool, sophisticated musical experimentalism all over Touch cemented Eurythmics' reputation as one of the most innovative duos of their time; the hit singles solidified their reputation as dependable 1980s hitmakers and MTV mainstays. Touch is a testament to what Eurythmics were at the height of their electronic-techno phase and, without doubt, is a milestone in 1980s pop music. ~ Jose F. Promis",
+                "index": 1,
+                "rating": 9.0,
+                "year": 1983,
+                "thumb": "/library/metadata/12852/thumb/1770522792",
+                "art": "/library/metadata/12851/art/1793761180",
+                "parentThumb": "/library/metadata/12851/thumb/1793761180",
+                "originallyAvailableAt": "1983-11-14",
+                "addedAt": 1755257437,
+                "updatedAt": 1770522792,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "Touch (Reissue - Deluxe Edition)",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/12852/thumb/1770522792"
+                    },
+                    {
+                        "alt": "Touch (Reissue - Deluxe Edition)",
+                        "type": "background",
+                        "url": "/library/metadata/12851/art/1793761180"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "4b2002",
+                    "topRight": "7c541d",
+                    "bottomRight": "7e5322",
+                    "bottomLeft": "883e36"
+                },
+                "Genre": [
+                    {
+                        "tag": "Pop/Rock"
+                    }
+                ]
+            },
+            {
+                "ratingKey": "14437",
+                "key": "/library/metadata/14437/children",
+                "parentRatingKey": "14436",
+                "guid": "plex://album/5d07c1ca403c640290875ca4",
+                "parentGuid": "plex://artist/5d07bbfc403c6402904a6116",
+                "studio": "CBS/Sony",
+                "type": "album",
+                "title": "Frontiers",
+                "parentKey": "/library/metadata/14436",
+                "parentTitle": "Journey",
+                "summary": "Frontiers managed to give Journey four Top 40 hits, with \"After the Fall\" and \"Send Her My Love\" both reaching number 23, \"Faithfully\" at number 12, and \"Separate Ways\" peaking at number eight -- the same amount that 1981's Escape brandished. While they tried to use the same musical recipe as Escape, Frontiers comes up a little short, mainly because the keyboards seem to overtake both Schon's guitar playing and Steve Perry's strong singing. An overabundance of Jonathan Cain's synth work cloaks the quicker tunes and seeps into the ballads, slightly widening the strong partnership of Perry and Schon. \"Faithfully\" tried to match the powerful beauty of \"Open Arms,\" and while it's a gorgeous ballad, it just comes inches away from conjuring up the same soft magic. \"Separate Ways\" grabs attention right off the bat with stinging synthesizer and a catchy guitar riff, and \"Send Her My Love\" emphasizes Perry's keen ability to pour his heart out. The rest of the songs on the album lack the warmth that Journey is famous for, especially in their mix of fervor and intimacy shown on this album's predecessor. ~ Mike DeGagne",
+                "index": 1,
+                "rating": 8.0,
+                "lastViewedAt": 1770102769,
+                "year": 1983,
+                "thumb": "/library/metadata/14437/thumb/1756571338",
+                "art": "/library/metadata/14436/art/1793761055",
+                "parentThumb": "/library/metadata/14436/thumb/1793761055",
+                "originallyAvailableAt": "1983-02-22",
+                "addedAt": 1756571329,
+                "updatedAt": 1756571338,
+                "loudnessAnalysisVersion": "2",
+                "Image": [
+                    {
+                        "alt": "Frontiers",
+                        "type": "coverPoster",
+                        "url": "/library/metadata/14437/thumb/1756571338"
+                    },
+                    {
+                        "alt": "Frontiers",
+                        "type": "background",
+                        "url": "/library/metadata/14436/art/1793761055"
+                    }
+                ],
+                "UltraBlurColors": {
+                    "topLeft": "083247",
+                    "topRight": "05668c",
+                    "bottomRight": "215579",
+                    "bottomLeft": "196588"
+                },
+                "Genre": [
+                    {
+                        "tag": "Pop/Rock"
+                    }
+                ]
+            }
+        ]
+    }
+}
