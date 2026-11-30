@@ -17,15 +17,19 @@ final class FakeAudioPlayer: AudioPlayer {
     var currentTime: TimeInterval = 0
     private(set) var current: String?
     private(set) var next: String?
+    /// How the preloaded item takes over, as last given.
+    private(set) var transition: TrackTransition?
 
-    func load(current: URL, next: URL?, autoplay: Bool) {
+    func load(current: URL, next: URL?, transition: TrackTransition?, autoplay: Bool) {
         self.current = current.lastPathComponent
         self.next = next?.lastPathComponent
+        self.transition = transition
         calls.append(.load(current: current.lastPathComponent, next: next?.lastPathComponent, autoplay: autoplay))
     }
 
-    func replaceNext(_ url: URL?) {
+    func replaceNext(_ url: URL?, transition: TrackTransition?) {
         next = url?.lastPathComponent
+        self.transition = transition
         calls.append(.replaceNext(url?.lastPathComponent))
     }
 

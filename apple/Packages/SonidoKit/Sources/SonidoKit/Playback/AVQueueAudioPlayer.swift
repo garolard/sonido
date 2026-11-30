@@ -49,18 +49,18 @@ public final class AVQueueAudioPlayer: AudioPlayer {
         notificationTokens.forEach(NotificationCenter.default.removeObserver)
     }
 
-    public func load(current: URL, next: URL?, autoplay: Bool) {
+    public func load(current: URL, next: URL?, transition: TrackTransition?, autoplay: Bool) {
         player.removeAllItems()
         let item = Self.item(for: current)
         currentItem = item
         observeStatus(of: item)
         player.insert(item, after: nil)
         nextItem = nil
-        replaceNext(next)
+        replaceNext(next, transition: transition)
         if autoplay { player.play() } else { player.pause() }
     }
 
-    public func replaceNext(_ url: URL?) {
+    public func replaceNext(_ url: URL?, transition: TrackTransition?) {
         if let nextItem { player.remove(nextItem) }
         nextItem = nil
         guard let url, let currentItem else { return }

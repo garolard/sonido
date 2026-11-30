@@ -29,4 +29,23 @@ struct AppSettingsTests {
         #expect(relaunched.downloadsOverCellular == true)
         #expect(relaunched.lrclibEnabled == false)
     }
+
+    @Test func transitionsDefaultToGaplessAndSurviveARelaunch() {
+        let defaults = freshDefaults()
+        let settings = AppSettings(defaults: defaults)
+        #expect(settings.transitionMode == .off)
+        #expect(settings.crossfadeDuration == 6)
+        settings.transitionMode = .smart
+        settings.crossfadeDuration = 9
+
+        let relaunched = AppSettings(defaults: defaults)
+        #expect(relaunched.transitionMode == .smart)
+        #expect(relaunched.crossfadeDuration == 9)
+    }
+
+    @Test func storedCrossfadeOutOfRangeIsClamped() {
+        let defaults = freshDefaults()
+        defaults.set(60.0, forKey: "settings.crossfadeDuration")
+        #expect(AppSettings(defaults: defaults).crossfadeDuration == AppSettings.crossfadeRange.upperBound)
+    }
 }

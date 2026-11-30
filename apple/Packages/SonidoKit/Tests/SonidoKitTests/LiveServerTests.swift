@@ -130,7 +130,8 @@ struct LivePlaybackTests {
         player.delegate = recorder
 
         player.load(
-            current: try #require(client.streamURL(for: first)), next: client.streamURL(for: second), autoplay: true)
+            current: try #require(client.streamURL(for: first)), next: client.streamURL(for: second), transition: nil,
+            autoplay: true)
         await waitUntil { recorder.sawPlaying && recorder.maxElapsed > 0.5 }
         #expect(recorder.sawPlaying, "never started playing")
         #expect(recorder.failed == 0)
