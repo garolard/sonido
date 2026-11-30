@@ -126,7 +126,7 @@ public actor PlexClient {
     }
 
     /// The record labels in `section` (Plex's album `studio`), minus the "[no label]" placeholder.
-    private func labelNames(in section: MusicSection) async throws(PlexError) -> [String] {
+    func labelNames(in section: MusicSection) async throws(PlexError) -> [String] {
         if let known = labels[section.id] { return known }
         let url = try baseURL.plexURL(
             path: "/library/sections/\(section.id)/studio", query: [URLQueryItem(name: "type", value: "9")])

@@ -206,6 +206,9 @@ Screens: `LibraryView` (shelves: Recently added, Playlists, Artists, Albums, All
 `PlaylistView`, `ArtistListView`, `AlbumListView`, `AllTracksView`, `PlaylistGridView`,
 `SearchView`, `ArtistView`, `AlbumView` and their `TV…` counterparts (`TVGrid` for see-all).
 Library lists play from the tapped track; Search plays only the tapped track.
+Search results run Tracks, Playlists, Artists, Albums, then **Labels**: record labels matching the
+query, each a label-name heading and a row of its album tiles (tvOS: one shelf per label), opening
+the album screen. Labels are online only.
 Queue: `UpNextCapsule` (under the transport on iOS Now Playing: next track, opens the queue) ·
 `UpNextSheet` (now playing, Shuffle/Repeat capsules white when on, "Up next from …" with Clear,
 restyled `List` rows: tap to jump, long-press drag to reorder, swipe to remove; glass over the

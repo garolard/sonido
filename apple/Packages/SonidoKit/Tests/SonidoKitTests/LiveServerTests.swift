@@ -51,6 +51,19 @@ struct LiveServerTests {
         #expect(results.tracks.allSatisfy { $0.streamPath != nil })
     }
 
+    @Test func searchesARealRecordLabel() async throws {
+        let discovery = ServerDiscovery(http: http)
+        let connection = try await discovery.connect(to: discovery.ownedServer(accountToken: token))
+        let client = PlexClient(baseURL: connection.baseURL, token: connection.accessToken, clientInfo: http.clientInfo)
+        let section = try #require(try await client.musicSections().first { !MusicSection.excludedTitles.contains($0.title) })
+        let label = try #require(try await client.labelNames(in: section).first { $0.first?.isLetter == true })
+        let results = try await client.search(label, in: section)
+        print("label \"\(label)\": \(results.labels.map { "\($0.name) (\($0.albums.count))" })")
+        // The label itself ranks first, and has at least the album it came from.
+        #expect(results.labels.first?.name == label)
+        #expect(results.labels.first?.albums.isEmpty == false)
+    }
+
     @Test func libraryListsAndPlaylists() async throws {
         let discovery = ServerDiscovery(http: http)
         let connection = try await discovery.connect(to: discovery.ownedServer(accountToken: token))
