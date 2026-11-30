@@ -6,6 +6,7 @@ import MediaPlayer
 /// (`setArtwork`), since building an `MPMediaItemArtwork` needs a platform image type.
 @MainActor
 public final class SystemMediaControls {
+    private var commandTargets: [(MPRemoteCommand, Any)] = []
     private let engine: PlaybackEngine
     private var artwork: (trackID: String, artwork: MPMediaItemArtwork)?
 
@@ -18,6 +19,22 @@ public final class SystemMediaControls {
         }
     }
 
+    isolated deinit { stop() }
+
+    public func stop() {
+        guard !commandTargets.isEmpty else { return }
+        for (command, target) in commandTargets { command.removeTarget(target) }
+        commandTargets = []
+        MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
+        MPNowPlayingInfoCenter.default().playbackState = .stopped
+    }
+
+    private func register(
+        _ command: MPRemoteCommand, handler: @escaping @Sendable (MPRemoteCommandEvent) -> MPRemoteCommandHandlerStatus
+    ) {
+        commandTargets.append((command, command.addTarget(handler: handler)))
+    }
+
     public func setArtwork(_ artwork: MPMediaItemArtwork?, for trackID: String) {
         self.artwork = artwork.map { (trackID, $0) }
         update()
@@ -26,12 +43,15 @@ public final class SystemMediaControls {
     private func registerCommands() {
         let center = MPRemoteCommandCenter.shared()
         // Handlers are @Sendable: MediaPlayer doesn't promise which thread calls them.
-        center.playCommand.addTarget { @Sendable [weak self] _ in self?.run { $0.resume() } ?? .commandFailed }
-        center.pauseCommand.addTarget { @Sendable [weak self] _ in self?.run { $0.pause() } ?? .commandFailed }
-        center.togglePlayPauseCommand.addTarget { @Sendable [weak self] _ in self?.run { $0.togglePlayPause() } ?? .commandFailed }
-        center.nextTrackCommand.addTarget { @Sendable [weak self] _ in self?.run { $0.next() } ?? .commandFailed }
-        center.previousTrackCommand.addTarget { @Sendable [weak self] _ in self?.run { $0.previous() } ?? .commandFailed }
-        center.changePlaybackPositionCommand.addTarget { @Sendable [weak self] event in
+        register(center.playCommand) { @Sendable [weak self] _ in self?.run { $0.resume() } ?? .commandFailed }
+        register(center.pauseCommand) { @Sendable [weak self] _ in self?.run { $0.pause() } ?? .commandFailed }
+        register(center.togglePlayPauseCommand) { @Sendable [weak self] _ in
+            self?.run { $0.togglePlayPause() } ?? .commandFailed
+        }
+        register(center.nextTrackCommand) { @Sendable [weak self] _ in self?.run { $0.next() } ?? .commandFailed }
+        register(center.previousTrackCommand) { @Sendable [weak self] _ in self?.run { $0.previous() } ?? .commandFailed
+        }
+        register(center.changePlaybackPositionCommand) { @Sendable [weak self] event in
             guard let position = (event as? MPChangePlaybackPositionCommandEvent)?.positionTime else {
                 return .commandFailed
             }
@@ -52,12 +72,13 @@ public final class SystemMediaControls {
     }
 
     private func perform(_ action: @MainActor (PlaybackEngine) -> Void) -> MPRemoteCommandHandlerStatus {
-        guard engine.currentTrack != nil else { return .noActionableNowPlayingItem }
+        guard !commandTargets.isEmpty, engine.currentTrack != nil else { return .noActionableNowPlayingItem }
         action(engine)
         return .success
     }
 
     private func update() {
+        guard !commandTargets.isEmpty else { return }
         let center = MPNowPlayingInfoCenter.default()
         guard let track = engine.currentTrack else {
             center.nowPlayingInfo = nil

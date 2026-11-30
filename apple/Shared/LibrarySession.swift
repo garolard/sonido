@@ -35,7 +35,8 @@ final class LibrarySession {
     /// `startsOffline`: the server didn't answer at launch, but there are downloads to play.
     /// `reconnect` finds the server again (the saved address, else plex.tv), or nil.
     init(
-        server: ServerConnection, section: MusicSection, client: PlexClient, settings: AppSettings, downloader: BackgroundDownloader?,
+        server: ServerConnection, section: MusicSection, client: PlexClient, settings: AppSettings,
+        downloader: BackgroundDownloader?,
         startsOffline: Bool = false, reconnect: @escaping @Sendable () async -> ServerConnection? = { nil }
     ) {
         self.server = server
@@ -44,7 +45,9 @@ final class LibrarySession {
         let downloadEngine = downloader.map { _ in
             DownloadEngine(directory: DownloadEngine.defaultDirectory(server: server.machineIdentifier))
         }
-        let pending = downloader.map { _ in PendingActions(file: PendingActions.defaultFile(server: server.machineIdentifier)) }
+        let pending = downloader.map { _ in
+            PendingActions(file: PendingActions.defaultFile(server: server.machineIdentifier))
+        }
         let connectivity = downloader.map { _ in
             Connectivity(isOnline: !startsOffline) {
                 // The saved address, else wherever plex.tv says the server is now.
@@ -83,7 +86,9 @@ final class LibrarySession {
         self.downloads = downloads
         downloads?.followsCollections = !startsOffline
         lyrics = LyricsStore(
-            service: downloads.map { DownloadedLyricsService(downloads: $0, fallback: lyricsChain, lrclibEnabled: lrclibEnabled) } ?? lyricsChain)
+            service: downloads.map {
+                DownloadedLyricsService(downloads: $0, fallback: lyricsChain, lrclibEnabled: lrclibEnabled)
+            } ?? lyricsChain)
         // Downloaded tracks play from the device, everything else streams; offline, tracks that
         // aren't downloaded are skipped.
         engine = PlaybackEngine(player: AVQueueAudioPlayer()) { track in
@@ -129,6 +134,7 @@ final class LibrarySession {
         downloads?.stop(cancelTransfers: !keepingDownloads)
         connectivity?.stop()
         engine.pause()
+        mediaControls.stop()
     }
 }
 
