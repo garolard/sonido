@@ -2,8 +2,8 @@ import AVFoundation
 import Foundation
 
 /// `AudioPlayer` on two AVQueuePlayer "decks". Without a transition the next item waits in the
-/// active deck's queue and follows without a gap. With one, it waits paused and silent on the
-/// other deck, starts `overlap` seconds before the current item ends and the two cross-fade.
+/// active deck's queue and follows without a gap. With one, it starts on the other deck
+/// `overlap` seconds before the current item ends and the two cross-fade.
 @MainActor
 public final class AVQueueAudioPlayer: AudioPlayer {
     public weak var delegate: (any AudioPlayerDelegate)?
@@ -14,7 +14,10 @@ public final class AVQueueAudioPlayer: AudioPlayer {
     private var standby: AVQueuePlayer { decks[1 - activeIndex] }
 
     private var currentItem: AVPlayerItem?
-    /// In the active deck's queue (gapless) or on the standby deck (`nextTransition` set).
+    /// In the active deck's queue (gapless), or not on a deck yet (`nextTransition` set): Plex
+    /// answers 503 or drops the connection when an item left prerolled on a paused second player
+    /// starts, so it goes on the standby deck only as the fade begins (it fades in from silence,
+    /// so its start-up time isn't heard).
     private var nextItem: AVPlayerItem?
     private var nextTransition: TrackTransition?
 
@@ -99,16 +102,13 @@ public final class AVQueueAudioPlayer: AudioPlayer {
         }
         removeBoundary()
         if let nextItem {
-            if nextTransition == nil { active.remove(nextItem) } else { standby.removeAllItems() }
+            if nextTransition == nil { active.remove(nextItem) }
         }
         nextItem = nil
         nextTransition = nil
         guard let url, let currentItem else { return }
         let item = Self.item(for: url)
         if let transition {
-            standby.volume = 0
-            standby.insert(item, after: nil)
-            standby.pause()
             nextItem = item
             nextTransition = transition
             scheduleCrossfade()
@@ -202,6 +202,8 @@ public final class AVQueueAudioPlayer: AudioPlayer {
         self.nextItem = nil
         nextTransition = nil
         observeStatus(of: nextItem)
+        active.volume = 0
+        active.insert(nextItem, after: nil)
         active.play()
         if duration > 0 {
             let timer = Timer(timeInterval: 1.0 / 30, repeats: true) { @Sendable [weak self] _ in
