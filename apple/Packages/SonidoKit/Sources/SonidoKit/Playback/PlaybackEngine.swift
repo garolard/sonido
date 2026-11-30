@@ -178,8 +178,8 @@ public final class PlaybackEngine {
     public func seek(to seconds: TimeInterval) {
         let target = min(max(0, seconds), duration)
         elapsed = target
-        player.seek(to: target)
         emit(.seeked(to: target))
+        player.seek(to: target)
     }
 
     public func toggleShuffle() {

@@ -16,6 +16,7 @@ final class FakeAudioPlayer: AudioPlayer {
 
     private(set) var calls: [Call] = []
     var currentTime: TimeInterval = 0
+    var onSeek: (() -> Void)?
     private(set) var current: String?
     private(set) var next: String?
     /// How the preloaded item takes over, as last given.
@@ -36,7 +37,10 @@ final class FakeAudioPlayer: AudioPlayer {
 
     func play() { calls.append(.play) }
     func pause() { calls.append(.pause) }
-    func seek(to seconds: TimeInterval) { calls.append(.seek(seconds)) }
+    func seek(to seconds: TimeInterval) {
+        calls.append(.seek(seconds))
+        onSeek?()
+    }
 
     func clearCalls() { calls = [] }
 

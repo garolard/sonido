@@ -65,6 +65,22 @@ struct PlaybackReporterTests {
             ])
     }
 
+    @Test func seekThatStartsACrossfadeReportsThePositionOnTheOutgoingTrack() async {
+        let player = FakeAudioPlayer()
+        let engine = PlaybackEngine(player: player) { _ in URL(string: "https://example.test/track") }
+        reporter.attach(to: engine)
+        engine.play([a, b])
+        engine.playerDidChange(isPlaying: true, isBuffering: false)
+        player.onSeek = { [weak player] in player?.finishCurrentItem(outgoingIsPlaying: true) }
+        engine.seek(to: 198)
+        let sent = await reports()
+        #expect(sent.contains(.init(trackID: a.id, state: .playing, elapsed: 198)))
+        #expect(!sent.contains(.init(trackID: b.id, state: .playing, elapsed: 198)))
+        #expect(sent.last == .init(trackID: b.id, state: .playing, elapsed: 0))
+        #expect(engine.currentTrack == b)
+        #expect(engine.elapsed == 0)
+    }
+
     @Test func ticksAreThrottledToInterval() async {
         reporter.handle(.trackChanged(from: nil, previousElapsed: 0, to: a))
         reporter.handle(.playStateChanged(isPlaying: true))  // report at t=1000
