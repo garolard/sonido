@@ -281,6 +281,28 @@ struct RoutingLibraryTests {
 @MainActor
 @Suite("Offline plays")
 struct OfflinePlaysTests {
+    @Test(arguments: [50.0, 60.0])
+    func crossfadeCountsTheOutgoingAudioUntilItStops(position: TimeInterval) async {
+        let track = TransitionPlannerTests.track("short", duration: 60)
+        let player = FakeAudioPlayer()
+        let engine = PlaybackEngine(player: player) { _ in URL(string: "https://example.test/track") }
+        reporter.attach(to: engine)
+        engine.play([track, b])
+        engine.playerDidUpdate(elapsed: 48)
+        player.finishCurrentItem(outgoingIsPlaying: true)
+        await reporter.flush()
+        #expect(await pending.isEmpty)
+        engine.playerDidUpdate(elapsed: 10)
+        engine.playerDidFinishOutgoingItem(elapsed: position)
+        await reporter.flush()
+        #expect(await pending.scrobbles.map(\.trackID) == (position == 60 ? [track.id] : []))
+        #expect(engine.elapsed == 10)
+        // A second completion cannot count the same play twice.
+        engine.playerDidFinishOutgoingItem(elapsed: position)
+        await reporter.flush()
+        #expect(await pending.scrobbles.count == (position == 60 ? 1 : 0))
+    }
+
     final class Flag { var isOnline = false }
 
     let sink = RecordingSink()

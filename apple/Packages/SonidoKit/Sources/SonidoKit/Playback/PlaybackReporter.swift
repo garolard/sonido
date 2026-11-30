@@ -53,13 +53,15 @@ public final class PlaybackReporter {
 
     func handle(_ event: PlaybackEvent) {
         switch event {
-        case .trackChanged(let from, let previousElapsed, let to):
-            if let from {
+        case .trackChanged(let from, let previousElapsed, let to, let outgoingIsPlaying):
+            if let from, !outgoingIsPlaying {
                 send(from, .stopped, at: previousElapsed, finished: Self.wasPlayed(from, at: previousElapsed))
             }
             current = to
             elapsed = 0
             if let to { send(to, isPlaying ? .playing : .paused, at: 0) }
+        case .outgoingPlaybackEnded(let track, let position):
+            send(track, .stopped, at: position, finished: Self.wasPlayed(track, at: position))
         case .playbackEnded(let track, let position):
             send(track, .stopped, at: position, finished: Self.wasPlayed(track, at: position))
             elapsed = 0

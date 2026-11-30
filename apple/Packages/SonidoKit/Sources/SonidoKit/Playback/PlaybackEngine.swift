@@ -5,7 +5,8 @@ import Observation
 /// (lock-screen info, Plex progress reports).
 public enum PlaybackEvent: Sendable, Equatable {
     /// The current track changed. `previousElapsed` is how far the old one got.
-    case trackChanged(from: Track?, previousElapsed: TimeInterval, to: Track?)
+    case trackChanged(from: Track?, previousElapsed: TimeInterval, to: Track?, outgoingIsPlaying: Bool = false)
+    case outgoingPlaybackEnded(track: Track, elapsed: TimeInterval)
     case playbackEnded(track: Track, elapsed: TimeInterval)
     case playStateChanged(isPlaying: Bool)
     case seeked(to: TimeInterval)
@@ -45,6 +46,7 @@ public final class PlaybackEngine {
     @ObservationIgnored private var preloadedEntryID: UUID?
     /// How the preloaded entry takes over, so a new plan only swaps it when it differs.
     @ObservationIgnored private var preloadedTransition: TrackTransition?
+    @ObservationIgnored private var outgoingTrack: Track?
     @ObservationIgnored private let transitionSettings: @MainActor () -> (mode: TransitionMode, crossfade: TimeInterval)
     @ObservationIgnored private let loudness: (@Sendable (Track) async throws -> LoudnessRamps?)?
     /// Loudness analysis per track; a stored nil means the server has none.
@@ -298,13 +300,23 @@ public final class PlaybackEngine {
 }
 
 extension PlaybackEngine: AudioPlayerDelegate {
-    public func playerDidAdvanceToNext() {
+    public func playerDidAdvanceToNext(outgoingIsPlaying: Bool) {
         let previous = currentTrack
         let previousElapsed = elapsed
+        if outgoingIsPlaying { outgoingTrack = previous }
         queue.advanceAfterFinish()
         elapsed = 0
-        emit(.trackChanged(from: previous, previousElapsed: previousElapsed, to: currentTrack))
+        emit(
+            .trackChanged(
+                from: previous, previousElapsed: previousElapsed, to: currentTrack, outgoingIsPlaying: outgoingIsPlaying
+            ))
         preloadNext()
+    }
+
+    public func playerDidFinishOutgoingItem(elapsed: TimeInterval) {
+        guard let track = outgoingTrack else { return }
+        outgoingTrack = nil
+        emit(.outgoingPlaybackEnded(track: track, elapsed: elapsed))
     }
 
     public func playerDidFinishQueue() {

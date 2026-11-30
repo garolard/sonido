@@ -23,6 +23,7 @@ public final class AVQueueAudioPlayer: AudioPlayer {
 
     private struct Fade {
         let outgoing: AVQueuePlayer
+        let outgoingItem: AVPlayerItem
         var start: TimeInterval?
         var duration: TimeInterval
         let timer: Timer
@@ -202,7 +203,7 @@ public final class AVQueueAudioPlayer: AudioPlayer {
 
     /// The standby deck takes over: it starts silent and rises while the old deck falls.
     private func beginCrossfade(over duration: TimeInterval) {
-        guard fade == nil, let nextItem, nextTransition != nil else { return }
+        guard fade == nil, let nextItem, nextTransition != nil, let outgoingItem = currentItem else { return }
         removeBoundary()
         let outgoing = active
         activeIndex = 1 - activeIndex
@@ -218,13 +219,13 @@ public final class AVQueueAudioPlayer: AudioPlayer {
                 MainActor.assumeIsolated { self?.stepFade() }
             }
             RunLoop.main.add(timer, forMode: .common)
-            fade = Fade(outgoing: outgoing, duration: duration, timer: timer)
+            fade = Fade(outgoing: outgoing, outgoingItem: outgoingItem, duration: duration, timer: timer)
         } else {
             Self.stop(outgoing)
             active.volume = 1
         }
         reportStatus()
-        delegate?.playerDidAdvanceToNext()
+        delegate?.playerDidAdvanceToNext(outgoingIsPlaying: fade != nil)
     }
 
     private func stepFade() {
@@ -251,8 +252,12 @@ public final class AVQueueAudioPlayer: AudioPlayer {
         guard let fade else { return }
         fade.timer.invalidate()
         self.fade = nil
+        let position =
+            fade.outgoing.currentItem == nil
+            ? fade.outgoingItem.duration.seconds : fade.outgoingItem.currentTime().seconds
         Self.stop(fade.outgoing)
         active.volume = 1
+        delegate?.playerDidFinishOutgoingItem(elapsed: position.isFinite ? position : 0)
         if let pending = pendingNext {
             pendingNext = nil
             replaceNext(pending.url, transition: pending.transition)
@@ -275,7 +280,7 @@ public final class AVQueueAudioPlayer: AudioPlayer {
             self.currentItem = nextItem
             self.nextItem = nil
             observeStatus(of: nextItem)
-            delegate?.playerDidAdvanceToNext()
+            delegate?.playerDidAdvanceToNext(outgoingIsPlaying: false)
         } else {
             self.currentItem = nil
             delegate?.playerDidFinishQueue()

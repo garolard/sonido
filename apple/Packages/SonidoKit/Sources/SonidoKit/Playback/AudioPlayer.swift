@@ -21,7 +21,9 @@ public protocol AudioPlayer: AnyObject {
 @MainActor
 public protocol AudioPlayerDelegate: AnyObject {
     /// The preloaded item took over: the current one ended, or a crossfade into it began.
-    func playerDidAdvanceToNext()
+    func playerDidAdvanceToNext(outgoingIsPlaying: Bool)
+    /// The overlapping outgoing item stopped, naturally or because playback was interrupted.
+    func playerDidFinishOutgoingItem(elapsed: TimeInterval)
     /// The current item ended with nothing preloaded.
     func playerDidFinishQueue()
     func playerDidUpdate(elapsed: TimeInterval)

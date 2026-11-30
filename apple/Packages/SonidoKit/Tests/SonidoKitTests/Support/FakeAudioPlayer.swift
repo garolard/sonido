@@ -1,4 +1,5 @@
 import Foundation
+
 @testable import SonidoKit
 
 /// Records what the engine asks the player to do; tests drive "the track ended" etc. by hand.
@@ -42,11 +43,11 @@ final class FakeAudioPlayer: AudioPlayer {
     // MARK: Simulated player behaviour
 
     /// The current item played to the end; mimics AVQueuePlayer moving to the preloaded item.
-    func finishCurrentItem() {
+    func finishCurrentItem(outgoingIsPlaying: Bool = false) {
         if let next {
             current = next
             self.next = nil
-            delegate?.playerDidAdvanceToNext()
+            delegate?.playerDidAdvanceToNext(outgoingIsPlaying: outgoingIsPlaying)
         } else {
             current = nil
             delegate?.playerDidFinishQueue()

@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+
 @testable import SonidoKit
 
 actor RecordingSink: PlaybackReportSink {
@@ -42,11 +43,26 @@ struct PlaybackReporterTests {
         reporter.handle(.playStateChanged(isPlaying: true))
         reporter.handle(.trackChanged(from: nil, previousElapsed: 0, to: a))
         reporter.handle(.trackChanged(from: a, previousElapsed: 198, to: b))
-        #expect(await reports() == [
-            .init(trackID: "0", state: .playing, elapsed: 0),
-            .init(trackID: "0", state: .stopped, elapsed: 198),
-            .init(trackID: "1", state: .playing, elapsed: 0),
-        ])
+        #expect(
+            await reports() == [
+                .init(trackID: "0", state: .playing, elapsed: 0),
+                .init(trackID: "0", state: .stopped, elapsed: 198),
+                .init(trackID: "1", state: .playing, elapsed: 0),
+            ])
+    }
+
+    @Test func outgoingCompletionDoesNotResetTheIncomingPosition() async {
+        reporter.handle(.trackChanged(from: nil, previousElapsed: 0, to: a))
+        reporter.handle(.trackChanged(from: a, previousElapsed: 160, to: b, outgoingIsPlaying: true))
+        #expect(await reports().contains { $0.trackID == a.id && $0.state == .stopped } == false)
+        reporter.handle(.tick(elapsed: 12))
+        reporter.handle(.outgoingPlaybackEnded(track: a, elapsed: 199))
+        reporter.handle(.playStateChanged(isPlaying: false))
+        #expect(
+            Array(await reports().suffix(2)) == [
+                .init(trackID: a.id, state: .stopped, elapsed: 199),
+                .init(trackID: b.id, state: .paused, elapsed: 12),
+            ])
     }
 
     @Test func ticksAreThrottledToInterval() async {
@@ -74,9 +90,10 @@ struct PlaybackReporterTests {
         reporter.handle(.playStateChanged(isPlaying: false))
         reporter.handle(.seeked(to: 120))
         let tail = Array(await reports().suffix(2))
-        #expect(tail == [
-            .init(trackID: "0", state: .paused, elapsed: 5),
-            .init(trackID: "0", state: .paused, elapsed: 120),
-        ])
+        #expect(
+            tail == [
+                .init(trackID: "0", state: .paused, elapsed: 5),
+                .init(trackID: "0", state: .paused, elapsed: 120),
+            ])
     }
 }

@@ -14,7 +14,7 @@ final class NowPlayingArtworkBridge {
         self.artwork = artwork
         self.controls = controls
         engine.addObserver { [weak self] event in
-            if case .trackChanged(_, _, let track) = event { self?.load(for: track) }
+            if case .trackChanged(_, _, let track, _) = event { self?.load(for: track) }
         }
     }
 

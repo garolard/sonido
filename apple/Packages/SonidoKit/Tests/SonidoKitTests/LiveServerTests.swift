@@ -114,7 +114,9 @@ struct LivePlaybackTests {
         var failed = 0
         var maxElapsed: TimeInterval = 0
         var sawPlaying = false
-        func playerDidAdvanceToNext() { advanced += 1 }
+        var outgoingElapsed: [TimeInterval] = []
+        func playerDidAdvanceToNext(outgoingIsPlaying: Bool) { advanced += 1 }
+        func playerDidFinishOutgoingItem(elapsed: TimeInterval) { outgoingElapsed.append(elapsed) }
         func playerDidFinishQueue() { finished += 1 }
         func playerDidUpdate(elapsed: TimeInterval) { maxElapsed = max(maxElapsed, elapsed) }
         func playerDidChange(isPlaying: Bool, isBuffering: Bool) { if isPlaying && !isBuffering { sawPlaying = true } }
@@ -239,6 +241,8 @@ struct AVQueueAudioPlayerTests {
         let url = try Self.audioFile()
         defer { try? FileManager.default.removeItem(at: url) }
         let player = AVQueueAudioPlayer()
+        let recorder = LivePlaybackTests.Recorder()
+        player.delegate = recorder
         player.isMuted = true
         defer { player.pause() }
         player.load(current: url, next: url, transition: .init(overlap: 2), autoplay: true)
@@ -252,6 +256,8 @@ struct AVQueueAudioPlayerTests {
         #expect(decks[0].currentItem == nil)
         #expect(decks[1].volume == 1)
         #expect(player.currentTime > 0)
+        #expect(recorder.outgoingElapsed.count == 1)
+        #expect(try #require(recorder.outgoingElapsed.first) > 11.5)
     }
 
     @Test func retriesAFailedItemOnceThenReportsIt() async {
@@ -264,5 +270,24 @@ struct AVQueueAudioPlayerTests {
         await LivePlaybackTests().waitUntil(.seconds(5)) { recorder.failed > 0 }
         try? await Task.sleep(for: .seconds(1))  // a second report would arrive by now
         #expect(recorder.failed == 1)
+    }
+
+    @Test func interruptedFadeReportsOnlyAudioAlreadyPlayed() async throws {
+        let url = try Self.audioFile()
+        defer { try? FileManager.default.removeItem(at: url) }
+        let player = AVQueueAudioPlayer()
+        let recorder = LivePlaybackTests.Recorder()
+        player.delegate = recorder
+        player.isMuted = true
+        defer { player.pause() }
+        player.load(current: url, next: url, transition: .init(overlap: 4), autoplay: true)
+        await LivePlaybackTests().waitUntil(.seconds(5)) { player.currentTime > 0.1 }
+        player.seek(to: 8)
+        await LivePlaybackTests().waitUntil(.seconds(5)) { Self.decks(of: player)[1].currentTime().seconds > 0.2 }
+        #expect(recorder.outgoingElapsed.isEmpty)
+        player.pause()
+        #expect(recorder.outgoingElapsed.count == 1)
+        let position = try #require(recorder.outgoingElapsed.first)
+        #expect(position >= 8 && position < 10)
     }
 }
