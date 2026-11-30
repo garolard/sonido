@@ -82,6 +82,7 @@ struct TVFavoritesView: View {
             }
             .buttonStyle(.sonidoPrimary)
             .focused($focus, equals: .play)
+            .disabled(favorites.tracks.isEmpty)
             Button {
                 engine.play(favorites.tracks, shuffled: true, from: "Favorites")
                 openNowPlaying()
@@ -90,6 +91,7 @@ struct TVFavoritesView: View {
             }
             .buttonStyle(.sonidoSecondary)
             .focused($focus, equals: .shuffle)
+            .disabled(favorites.tracks.isEmpty)
             Spacer()
             if let current = engine.currentTrack {
                 Button(action: openNowPlaying) {
@@ -124,7 +126,6 @@ struct TVFavoritesView: View {
             .menuStyle(.button)
             .buttonStyle(.sonidoSecondary)
         }
-        .disabled(favorites.tracks.isEmpty && engine.currentTrack == nil)
         .padding(.horizontal, Spacing.screen)
     }
 
