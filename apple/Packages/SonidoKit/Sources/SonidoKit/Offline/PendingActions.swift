@@ -34,6 +34,7 @@ public actor PendingActions: ScrobbleQueue {
 
     private let file: URL
     private let now: @Sendable () -> Date
+    private var flushing = false
     private var stored: Stored
 
     public init(file: URL, now: @escaping @Sendable () -> Date = Date.init) {
@@ -69,6 +70,9 @@ public actor PendingActions: ScrobbleQueue {
     /// everything went.
     @discardableResult
     public func flush(to sink: any PendingActionsSink) async -> Bool {
+        guard !flushing else { return false }
+        flushing = true
+        defer { flushing = false }
         while let heart = stored.hearts.first {
             do throws(PlexError) {
                 try await sink.setFavorite(heart.isFavorite, trackID: heart.trackID)

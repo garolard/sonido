@@ -32,6 +32,40 @@ private actor RecordingPendingSink: PendingActionsSink {
     }
 }
 
+private actor DelayedPendingSink: PendingActionsSink {
+    var calls: [String] = []
+    private var release: CheckedContinuation<Void, Never>?
+    private var started: CheckedContinuation<Void, Never>?
+
+    func waitForSend() async {
+        if !calls.isEmpty { return }
+        await withCheckedContinuation { started = $0 }
+    }
+
+    func finishSend() {
+        release?.resume()
+        release = nil
+    }
+
+    func setFavorite(_ isFavorite: Bool, trackID: String) async throws(PlexError) {
+        calls.append("heart \(trackID)")
+        await pause()
+    }
+
+    func scrobble(trackID: String) async throws(PlexError) {
+        calls.append("play \(trackID)")
+        await pause()
+    }
+
+    private func pause() async {
+        await withCheckedContinuation { continuation in
+            release = continuation
+            started?.resume()
+            started = nil
+        }
+    }
+}
+
 @Suite("Pending actions")
 struct PendingActionsTests {
     @Test(arguments: [408, 429, 500, 503])
@@ -50,6 +84,22 @@ struct PendingActionsTests {
         await sink.fail("2", with: nil)
         #expect(await pending.flush(to: sink))
         #expect(await sink.calls == ["heart 1", "scrobble 2"])
+    }
+
+    @Test(arguments: [false, true])
+    func overlappingFlushesSendEachActionOnce(heart: Bool) async {
+        let pending = PendingActions(file: temporaryFile())
+        if heart { await pending.setFavorite(true, trackID: "1") } else { await pending.scrobble(trackID: "1") }
+        let sink = DelayedPendingSink()
+        let first = Task { await pending.flush(to: sink) }
+        await sink.waitForSend()
+        #expect(await !pending.flush(to: sink))
+        #expect(await sink.calls.count == 1)
+        await sink.finishSend()
+        #expect(await first.value)
+        #expect(await pending.isEmpty)
+        #expect(await pending.flush(to: sink))
+        #expect(await sink.calls.count == 1)
     }
 
     @Test func theLastHeartPerTrackWins() async {
