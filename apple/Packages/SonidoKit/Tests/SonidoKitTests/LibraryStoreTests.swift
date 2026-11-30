@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+
 @testable import SonidoKit
 
 @MainActor
@@ -9,14 +10,16 @@ struct LibraryStoreTests {
         UserDefaults(suiteName: "LibraryStoreTests-\(UUID().uuidString)")!
     }
 
-    static let playlist = Playlist(id: "1", title: "Mix", isSmart: false, trackCount: 3, duration: 600, artworkPath: nil)
+    static let playlist = Playlist(
+        id: "1", title: "Mix", isSmart: false, trackCount: 3, duration: 600, artworkPath: nil)
 
     @Test func shelvesLoadTogetherWithTheTrackCount() async throws {
         let library = StubLibrary()
         let tracks = try StubLibrary.realFavorites()
         await library.set(tracksPage: .success(CatalogPage(items: tracks, total: 981)))
         await library.set(playlists: .success([Self.playlist]))
-        await library.set(artistsPage: .success(CatalogPage(items: [Artist(id: "a", title: "A", artworkPath: nil)], total: 556)))
+        await library.set(
+            artistsPage: .success(CatalogPage(items: [Artist(id: "a", title: "A", artworkPath: nil)], total: 556)))
         let store = LibraryStore(library: library, section: .musica, defaults: Self.defaults())
         #expect(store.isIdle)
 
@@ -28,13 +31,16 @@ struct LibraryStoreTests {
         #expect(store.recentAlbums.state == .loaded)
         #expect(store.failure == nil)
         #expect(
-            Set(await library.listingCalls) == ["tracks recentlyAdded 20", "artists mostPlayed 20", "albums recentlyAdded 20"])
+            Set(await library.listingCalls) == [
+                "tracks recentlyAdded 20", "artists mostPlayed 20", "albums recentlyAdded 20",
+            ])
     }
 
     @Test func oneFailingShelfDoesNotBlankTheOthers() async throws {
         let library = StubLibrary()
         await library.set(playlists: .failure(.unreachable))
-        await library.set(artistsPage: .success(CatalogPage(items: [Artist(id: "a", title: "A", artworkPath: nil)], total: 1)))
+        await library.set(
+            artistsPage: .success(CatalogPage(items: [Artist(id: "a", title: "A", artworkPath: nil)], total: 1)))
         let store = LibraryStore(library: library, section: .musica, defaults: Self.defaults())
         await store.refresh()
         #expect(store.playlists.state == .failed(.unreachable))
@@ -69,10 +75,41 @@ struct LibraryStoreTests {
         #expect(await library.playlistCalls == ["1"])
 
         await library.set(trackList: .failure(.unreachable))
-        let album = store.trackList(for: Album(id: "10652", title: "Aries", artist: "Luis Miguel", year: 1993, artworkPath: nil))
+        let album = store.trackList(
+            for: Album(id: "10652", title: "Aries", artist: "Luis Miguel", year: 1993, artworkPath: nil))
         await album.refresh()
         #expect(album.state == .failed(.unreachable))
         #expect(await library.albumCalls == ["10652"])
+    }
+
+    @Test(arguments: [false, true])
+    func collectionRefreshKeepsRowsOnFailureAndPlaysTheRefreshedOrder(isAlbum: Bool) async throws {
+        let library = StubLibrary()
+        let initial = Array(PlayQueueTests.tracks.prefix(3))
+        await library.set(trackList: .success(initial))
+        let libraryStore = LibraryStore(library: library, section: .musica, defaults: Self.defaults())
+        let store =
+            isAlbum
+            ? libraryStore.trackList(
+                for: Album(id: "album", title: "Album", artist: "Artist", year: nil, artworkPath: nil))
+            : libraryStore.trackList(for: Self.playlist)
+        await store.refresh()
+        #expect(store.tracks == initial)
+        await library.set(trackList: .failure(.unreachable))
+        await store.refresh()
+        #expect(store.tracks == initial)
+        #expect(store.state == .failed(.unreachable))
+        let refreshed = Array(initial.reversed())
+        await library.set(trackList: .success(refreshed))
+        await store.refresh()
+        #expect(store.state == .loaded)
+        let engine = PlaybackEngine(player: FakeAudioPlayer()) { _ in URL(string: "https://example.test/audio") }
+        engine.play(store.tracks, at: 1, from: "Collection")
+        #expect(engine.currentTrack == refreshed[1])
+        #expect(engine.upNext.map(\.track) == [refreshed[2]])
+        await library.set(trackList: .success([]))
+        await store.refresh()
+        #expect(store.tracks.isEmpty && store.state == .loaded)
     }
 
     @Test func seeAllListsRememberTheirSort() async throws {
