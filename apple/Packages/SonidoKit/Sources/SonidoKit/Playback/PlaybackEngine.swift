@@ -6,6 +6,7 @@ import Observation
 public enum PlaybackEvent: Sendable, Equatable {
     /// The current track changed. `previousElapsed` is how far the old one got.
     case trackChanged(from: Track?, previousElapsed: TimeInterval, to: Track?)
+    case playbackEnded(track: Track, elapsed: TimeInterval)
     case playStateChanged(isPlaying: Bool)
     case seeked(to: TimeInterval)
     /// Periodic position update (~every 0.5 s while playing).
@@ -207,6 +208,7 @@ public final class PlaybackEngine {
 
     /// End of queue: stay on the last track, paused at the start, ready to play again.
     private func stopAtStartOfCurrent() {
+        if let track = currentTrack { emit(.playbackEnded(track: track, elapsed: elapsed)) }
         elapsed = 0
         if let track = currentTrack, let url = urlForTrack(track) {
             preloadedEntryID = nil

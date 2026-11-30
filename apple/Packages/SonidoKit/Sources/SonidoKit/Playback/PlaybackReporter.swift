@@ -54,10 +54,15 @@ public final class PlaybackReporter {
     func handle(_ event: PlaybackEvent) {
         switch event {
         case .trackChanged(let from, let previousElapsed, let to):
-            if let from { send(from, .stopped, at: previousElapsed, finished: Self.wasPlayed(from, at: previousElapsed)) }
+            if let from {
+                send(from, .stopped, at: previousElapsed, finished: Self.wasPlayed(from, at: previousElapsed))
+            }
             current = to
             elapsed = 0
             if let to { send(to, isPlaying ? .playing : .paused, at: 0) }
+        case .playbackEnded(let track, let position):
+            send(track, .stopped, at: position, finished: Self.wasPlayed(track, at: position))
+            elapsed = 0
         case .playStateChanged(let playing):
             isPlaying = playing
             if let current { send(current, playing ? .playing : .paused, at: elapsed) }
@@ -96,7 +101,8 @@ public final class PlaybackReporter {
         lastSend = Task {
             await previous?.value
             do throws(PlexError) {
-                try await sink.reportTimeline(trackID: track.id, state: state, elapsed: elapsed, duration: track.duration)
+                try await sink.reportTimeline(
+                    trackID: track.id, state: state, elapsed: elapsed, duration: track.duration)
             } catch {
                 if error == .unreachable, finished { await scrobbles?.scrobble(trackID: track.id) }
             }

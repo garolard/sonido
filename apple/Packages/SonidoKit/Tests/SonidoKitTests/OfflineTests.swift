@@ -245,6 +245,33 @@ struct OfflinePlaysTests {
         reporter = PlaybackReporter(sink: sink, scrobbles: pending, isOnline: { flag.isOnline })
     }
 
+    @Test(arguments: [false, true])
+    func finalTrackReportsExactlyOnePlayAndCanBeReplayed(online: Bool) async {
+        flag.isOnline = online
+        let player = FakeAudioPlayer()
+        let engine = PlaybackEngine(player: player) { _ in URL(string: "https://example.test/track") }
+        reporter.attach(to: engine)
+        engine.play([a])
+        engine.playerDidChange(isPlaying: true, isBuffering: false)
+        engine.playerDidUpdate(elapsed: a.duration)
+        player.finishCurrentItem()
+        await reporter.flush()
+        #expect(engine.elapsed == 0)
+        #expect(!engine.isPlaying)
+        if online {
+            #expect(await sink.reports.filter { $0.state == .stopped }.count == 1)
+            #expect(await pending.isEmpty)
+        } else {
+            #expect(await pending.scrobbles.map(\.trackID) == [a.id])
+        }
+        engine.resume()
+        engine.playerDidChange(isPlaying: true, isBuffering: false)
+        engine.playerDidUpdate(elapsed: a.duration)
+        player.finishCurrentItem()
+        await reporter.flush()
+        if !online { #expect(await pending.scrobbles.map(\.trackID) == [a.id, a.id]) }
+    }
+
     @Test func offlineNothingIsSentAndOnlyFinishedPlaysAreQueued() async {
         reporter.handle(.playStateChanged(isPlaying: true))
         reporter.handle(.trackChanged(from: nil, previousElapsed: 0, to: a))
