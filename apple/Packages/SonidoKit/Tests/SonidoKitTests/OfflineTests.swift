@@ -34,6 +34,24 @@ private actor RecordingPendingSink: PendingActionsSink {
 
 @Suite("Pending actions")
 struct PendingActionsTests {
+    @Test(arguments: [408, 429, 500, 503])
+    func temporaryHTTPFailuresKeepHeartsAndPlays(status: Int) async {
+        let pending = PendingActions(file: temporaryFile())
+        let sink = RecordingPendingSink()
+        await pending.setFavorite(true, trackID: "1")
+        await pending.scrobble(trackID: "2")
+        await sink.fail("1", with: .http(statusCode: status))
+        #expect(await !pending.flush(to: sink))
+        #expect(await pending.hearts.count == 1)
+        await sink.fail("1", with: nil)
+        await sink.fail("2", with: .http(statusCode: status))
+        #expect(await !pending.flush(to: sink))
+        #expect(await pending.scrobbles.count == 1)
+        await sink.fail("2", with: nil)
+        #expect(await pending.flush(to: sink))
+        #expect(await sink.calls == ["heart 1", "scrobble 2"])
+    }
+
     @Test func theLastHeartPerTrackWins() async {
         let pending = PendingActions(file: temporaryFile())
         await pending.setFavorite(true, trackID: "1")

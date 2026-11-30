@@ -94,6 +94,7 @@ public actor PendingActions: ScrobbleQueue {
     private static func isWorthKeeping(_ error: PlexError) -> Bool {
         switch error {
         case .unreachable, .cancelled, .unauthorized: true
+        case .http(let status): status == 408 || status == 429 || status >= 500
         default: false
         }
     }
