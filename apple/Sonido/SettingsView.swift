@@ -2,26 +2,35 @@ import SonidoDesign
 import SonidoKit
 import SwiftUI
 
-/// Settings, from the account menu: Plex server and library, downloads and lyrics. Glass over
-/// the room.
-struct SettingsSheet: View {
+/// Settings, pushed from the account menu: Plex server and library, playback transitions,
+/// downloads and lyrics, in token cards over the room.
+struct SettingsView: View {
     @Environment(AppModel.self) private var model
-    @Environment(AmbientTint.self) private var tint: AmbientTint?
+    @Environment(PlaybackEngine.self) private var engine
     @Environment(DownloadStore.self) private var downloads: DownloadStore?
     @Environment(LyricsStore.self) private var lyrics
-    @Environment(\.dismiss) private var dismiss
     @State private var confirmsRemoveAll = false
 
     var body: some View {
         @Bindable var settings = model.settings
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                header
+                Text("Settings")
+                    .sonidoText(.display)
+                    .padding(.horizontal, Spacing.xs)
+                    .accessibilityAddTraits(.isHeader)
                 if let session = model.session {
                     section("Plex") {
                         choiceRow("Server", value: session.server.name) { model.changeServer() }
                         divider
                         choiceRow("Library", value: session.section.title) { model.changeLibrary() }
+                    }
+                }
+                section("Playback") {
+                    transitionPicker
+                    if settings.transitionMode == .crossfade {
+                        divider
+                        crossfadeSlider
                     }
                 }
                 section("Downloads") {
@@ -67,9 +76,15 @@ struct SettingsSheet: View {
                     }
                 }
             }
-            .padding(Spacing.lg)
+            .padding(.horizontal, Spacing.md)
+            .padding(.bottom, Spacing.xxl)
         }
         .scrollIndicators(.hidden)
+        .background { AmbientBackground() }
+        .toolbarBackgroundVisibility(.hidden, for: .navigationBar)
+        .navigationBarTitleDisplayMode(.inline)
+        .onChange(of: settings.transitionMode) { engine.transitionSettingsChanged() }
+        .onChange(of: settings.crossfadeDuration) { engine.transitionSettingsChanged() }
         .onChange(of: settings.downloadsOverCellular) {
             Task { await downloads?.networkRulesChanged() }
         }
@@ -87,30 +102,51 @@ struct SettingsSheet: View {
         }
         .toggleStyle(.sonido)
         .foregroundStyle(SonidoColor.textPrimary)
-        .presentationDetents([.medium, .large])
-        .presentationCornerRadius(Radius.sheet)
-        .presentationBackground {
-            ZStack {
-                Rectangle().fill(.ultraThinMaterial)
-                Rectangle().fill((tint?.palette ?? .fallback).groundColor.opacity(0.72))
+    }
+
+    /// Off / Crossfade / Smart as chips, the chosen one explained underneath.
+    private var transitionPicker: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            label("Transitions", detail: model.settings.transitionMode.detail)
+            HStack(spacing: Spacing.xs) {
+                ForEach(TransitionMode.allCases, id: \.self) { mode in
+                    let isSelected = model.settings.transitionMode == mode
+                    Button {
+                        model.settings.transitionMode = mode
+                    } label: {
+                        Chip(mode.label, isSelected: isSelected)
+                            .frame(minHeight: Sizes.tapTarget)
+                            .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(isSelected ? .isSelected : [])
+                }
             }
+            .padding(.bottom, Spacing.xs)
+        }
+    }
+
+    private var crossfadeSlider: some View {
+        @Bindable var settings = model.settings
+        return VStack(alignment: .leading, spacing: 0) {
+            HStack(spacing: Spacing.md) {
+                label("Crossfade length")
+                Spacer(minLength: 0)
+                Text("\(Int(settings.crossfadeDuration)) s")
+                    .font(.sonido(.caption).monospacedDigit())
+                    .foregroundStyle(SonidoColor.textTertiary)
+            }
+            Slider(value: $settings.crossfadeDuration, in: AppSettings.crossfadeRange, step: 1)
+                .tint(SonidoColor.textPrimary)  // the tab tint is heart pink, reserved for favorites
+                .accessibilityLabel("Crossfade length")
+                .accessibilityValue("\(Int(settings.crossfadeDuration)) seconds")
+                .frame(minHeight: Sizes.tapTarget)
         }
     }
 
     private var storageLine: String {
         guard let downloads, downloads.downloadedCount > 0 else { return "No downloads" }
         return "\(downloads.downloadedBytes.formatted(.byteCount(style: .file))) · \(downloads.downloadedCount.trackCount)"
-    }
-
-    private var header: some View {
-        HStack {
-            Text("Settings")
-                .sonidoText(.title, .semibold)
-                .accessibilityAddTraits(.isHeader)
-            Spacer()
-            Button("Done") { dismiss() }
-                .buttonStyle(.sonidoSecondary(height: Sizes.chip))
-        }
     }
 
     private func section<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {

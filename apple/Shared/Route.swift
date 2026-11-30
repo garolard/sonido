@@ -69,3 +69,22 @@ extension AlbumSort {
         }
     }
 }
+
+extension TransitionMode {
+    var label: String {
+        switch self {
+        case .off: "Off"
+        case .crossfade: "Crossfade"
+        case .smart: "Smart"
+        }
+    }
+
+    /// What the mode does, under the picker.
+    var detail: String {
+        switch self {
+        case .off: "Tracks play back to back, without gaps."
+        case .crossfade: "Each track fades into the next."
+        case .smart: "Fades where the music gets quiet. Albums played in order stay gapless."
+        }
+    }
+}
