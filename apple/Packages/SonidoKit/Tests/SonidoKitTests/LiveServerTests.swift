@@ -1,5 +1,7 @@
+import AVFoundation
 import Foundation
 import Testing
+
 @testable import SonidoKit
 
 /// Hits the real plex.tv and dev server. Skipped unless run through `scripts/test-live.sh`,
@@ -17,7 +19,8 @@ struct LiveServerTests {
         let elapsed = ContinuousClock.now - started
         print("connected to \(connection.name) via \(connection.baseURL.host() ?? "?") in \(elapsed)")
         // The LAN address comes from dev.env (the repo is public), e.g. 192.168.1.5 → "192-168-1-5.<hash>.plex.direct".
-        let lan = (ProcessInfo.processInfo.environment["PLEX_LAN_URL"] ?? "")
+        let lan =
+            (ProcessInfo.processInfo.environment["PLEX_LAN_URL"] ?? "")
             .replacing(/^[a-z]+:\/\//, with: "").split(separator: ":").first.map(String.init) ?? ""
         #expect(!lan.isEmpty)
         #expect(connection.baseURL.host()?.hasPrefix(lan.replacing(".", with: "-")) == true)
@@ -29,7 +32,8 @@ struct LiveServerTests {
         let connection = try await discovery.connect(to: discovery.ownedServer(accountToken: token))
         let client = PlexClient(
             baseURL: connection.baseURL, token: connection.accessToken, clientInfo: http.clientInfo)
-        let section = try #require(try await client.musicSections().first { !MusicSection.excludedTitles.contains($0.title) })
+        let section = try #require(
+            try await client.musicSections().first { !MusicSection.excludedTitles.contains($0.title) })
         let favorites = try await client.favorites(in: section)
         print("\(section.title): \(favorites.count) favorites, first: \(favorites.first?.title ?? "-")")
         #expect(!favorites.isEmpty)
@@ -40,11 +44,14 @@ struct LiveServerTests {
         let discovery = ServerDiscovery(http: http)
         let connection = try await discovery.connect(to: discovery.ownedServer(accountToken: token))
         let client = PlexClient(baseURL: connection.baseURL, token: connection.accessToken, clientInfo: http.clientInfo)
-        let section = try #require(try await client.musicSections().first { !MusicSection.excludedTitles.contains($0.title) })
+        let section = try #require(
+            try await client.musicSections().first { !MusicSection.excludedTitles.contains($0.title) })
         let favorite = try #require(try await client.favorites(in: section).first)
         let word = try #require(favorite.title.split(separator: " ").map(String.init).max { $0.count < $1.count })
         let results = try await client.search(word, in: section)
-        print("search \"\(word)\": \(results.tracks.count) tracks, \(results.artists.count) artists, \(results.albums.count) albums")
+        print(
+            "search \"\(word)\": \(results.tracks.count) tracks, \(results.artists.count) artists, \(results.albums.count) albums"
+        )
         // Plex doesn't promise the favorite itself (its word matching can return only the album),
         // but a word from a real title must find something, and every track must be playable.
         #expect(!results.isEmpty)
@@ -55,7 +62,8 @@ struct LiveServerTests {
         let discovery = ServerDiscovery(http: http)
         let connection = try await discovery.connect(to: discovery.ownedServer(accountToken: token))
         let client = PlexClient(baseURL: connection.baseURL, token: connection.accessToken, clientInfo: http.clientInfo)
-        let section = try #require(try await client.musicSections().first { !MusicSection.excludedTitles.contains($0.title) })
+        let section = try #require(
+            try await client.musicSections().first { !MusicSection.excludedTitles.contains($0.title) })
         let label = try #require(try await client.labelNames(in: section).first { $0.first?.isLetter == true })
         let results = try await client.search(label, in: section)
         print("label \"\(label)\": \(results.labels.map { "\($0.name) (\($0.albums.count))" })")
@@ -68,7 +76,8 @@ struct LiveServerTests {
         let discovery = ServerDiscovery(http: http)
         let connection = try await discovery.connect(to: discovery.ownedServer(accountToken: token))
         let client = PlexClient(baseURL: connection.baseURL, token: connection.accessToken, clientInfo: http.clientInfo)
-        let section = try #require(try await client.musicSections().first { !MusicSection.excludedTitles.contains($0.title) })
+        let section = try #require(
+            try await client.musicSections().first { !MusicSection.excludedTitles.contains($0.title) })
 
         let playlists = try await client.playlists()
         print("playlists: \(playlists.map(\.title))")
@@ -115,11 +124,13 @@ struct LivePlaybackTests {
     func favorites() async throws -> (PlexClient, [Track]) {
         let token = ProcessInfo.processInfo.environment["PLEX_TOKEN"] ?? ""
         let http = PlexHTTP(
-            transport: URLSession.shared, clientInfo: PlexClientInfo(identifier: "sonido-dev", deviceName: "Sonido tests"))
+            transport: URLSession.shared,
+            clientInfo: PlexClientInfo(identifier: "sonido-dev", deviceName: "Sonido tests"))
         let discovery = ServerDiscovery(http: http)
         let connection = try await discovery.connect(to: discovery.ownedServer(accountToken: token))
         let client = PlexClient(baseURL: connection.baseURL, token: connection.accessToken, clientInfo: http.clientInfo)
-        let section = try #require(try await client.musicSections().first { !MusicSection.excludedTitles.contains($0.title) })
+        let section = try #require(
+            try await client.musicSections().first { !MusicSection.excludedTitles.contains($0.title) })
         return (client, try await client.favorites(in: section))
     }
 
@@ -130,7 +141,8 @@ struct LivePlaybackTests {
 
     @Test func streamsAndAdvancesToPreloadedTrack() async throws {
         let (client, tracks) = try await favorites()
-        let first = try #require(tracks.first), second = try #require(tracks.dropFirst().first)
+        let first = try #require(tracks.first)
+        let second = try #require(tracks.dropFirst().first)
         let player = AVQueueAudioPlayer()
         player.isMuted = true
         let recorder = Recorder()
@@ -153,7 +165,8 @@ struct LivePlaybackTests {
 
     @Test func crossfadesIntoTheNextTrackBeforeTheEnd() async throws {
         let (client, tracks) = try await favorites()
-        let first = try #require(tracks.first), second = try #require(tracks.dropFirst().first)
+        let first = try #require(tracks.first)
+        let second = try #require(tracks.dropFirst().first)
         let player = AVQueueAudioPlayer()
         player.isMuted = true
         let recorder = Recorder()
@@ -189,6 +202,58 @@ extension ServerDiscovery {
 @MainActor
 @Suite("AVQueueAudioPlayer")
 struct AVQueueAudioPlayerTests {
+    static func audioFile() throws -> URL {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID()).caf")
+        let format = AVAudioFormat(standardFormatWithSampleRate: 8_000, channels: 1)!
+        let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 96_000)!
+        buffer.frameLength = buffer.frameCapacity
+        buffer.floatChannelData![0].initialize(repeating: 0, count: Int(buffer.frameLength))
+        try AVAudioFile(forWriting: url, settings: format.settings).write(from: buffer)
+        return url
+    }
+
+    static func decks(of player: AVQueueAudioPlayer) -> [AVQueuePlayer] {
+        Mirror(reflecting: player).children.first { $0.label == "decks" }!.value as! [AVQueuePlayer]
+    }
+
+    @Test func incomingStartupFailureDoesNotFadeOutPlayableAudio() async throws {
+        let url = try Self.audioFile()
+        defer { try? FileManager.default.removeItem(at: url) }
+        let player = AVQueueAudioPlayer()
+        player.isMuted = true
+        defer { player.pause() }
+        player.load(
+            current: url, next: URL(fileURLWithPath: "/nonexistent/sonido-next.caf"),
+            transition: .init(overlap: 4), autoplay: true)
+        await LivePlaybackTests().waitUntil(.seconds(5)) { player.currentTime > 0.1 }
+        #expect(player.currentTime > 0.1)
+        player.seek(to: 8)
+        try await Task.sleep(for: .seconds(1))
+        let outgoing = Self.decks(of: player)[0]
+        #expect(outgoing.volume == 1)
+        #expect(outgoing.timeControlStatus == .playing)
+        #expect(outgoing.currentItem != nil)
+    }
+
+    @Test func readyIncomingAudioStillCrossfades() async throws {
+        let url = try Self.audioFile()
+        defer { try? FileManager.default.removeItem(at: url) }
+        let player = AVQueueAudioPlayer()
+        player.isMuted = true
+        defer { player.pause() }
+        player.load(current: url, next: url, transition: .init(overlap: 2), autoplay: true)
+        await LivePlaybackTests().waitUntil(.seconds(5)) { player.currentTime > 0.1 }
+        player.seek(to: 10)
+        let decks = Self.decks(of: player)
+        await LivePlaybackTests().waitUntil(.seconds(5)) { decks[0].volume < 0.9 && decks[1].volume > 0.1 }
+        #expect(decks[0].volume < 0.9)
+        #expect(decks[1].volume > 0.1)
+        await LivePlaybackTests().waitUntil(.seconds(5)) { decks[0].currentItem == nil }
+        #expect(decks[0].currentItem == nil)
+        #expect(decks[1].volume == 1)
+        #expect(player.currentTime > 0)
+    }
+
     @Test func retriesAFailedItemOnceThenReportsIt() async {
         let player = AVQueueAudioPlayer()
         player.isMuted = true

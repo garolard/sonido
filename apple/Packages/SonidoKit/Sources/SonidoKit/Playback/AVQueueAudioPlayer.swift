@@ -23,8 +23,8 @@ public final class AVQueueAudioPlayer: AudioPlayer {
 
     private struct Fade {
         let outgoing: AVQueuePlayer
-        let start: ContinuousClock.Instant
-        let duration: TimeInterval
+        var start: TimeInterval?
+        var duration: TimeInterval
         let timer: Timer
     }
     private var fade: Fade?
@@ -218,7 +218,7 @@ public final class AVQueueAudioPlayer: AudioPlayer {
                 MainActor.assumeIsolated { self?.stepFade() }
             }
             RunLoop.main.add(timer, forMode: .common)
-            fade = Fade(outgoing: outgoing, start: .now, duration: duration, timer: timer)
+            fade = Fade(outgoing: outgoing, duration: duration, timer: timer)
         } else {
             Self.stop(outgoing)
             active.volume = 1
@@ -228,8 +228,18 @@ public final class AVQueueAudioPlayer: AudioPlayer {
     }
 
     private func stepFade() {
-        guard let fade else { return }
-        let progress = (ContinuousClock.now - fade.start) / .seconds(fade.duration)
+        guard var fade else { return }
+        guard let outgoingItem = fade.outgoing.currentItem else { return finishFade() }
+        if fade.start == nil {
+            guard active.timeControlStatus == .playing else { return }
+            // Startup consumes some of the overlap; fade only over the audio that's left.
+            let remaining = outgoingItem.duration.seconds - fade.outgoing.currentTime().seconds
+            guard remaining.isFinite, remaining > 0 else { return finishFade() }
+            fade.duration = min(fade.duration, remaining)
+            fade.start = currentTime
+            self.fade = fade
+        }
+        let progress = max(0, currentTime - (fade.start ?? currentTime)) / fade.duration
         guard progress < 1 else { return finishFade() }
         // Equal power: the sum of the two stays as loud as one track.
         fade.outgoing.volume = Float(cos(progress * .pi / 2))
