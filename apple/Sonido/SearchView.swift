@@ -2,7 +2,7 @@ import SonidoDesign
 import SonidoKit
 import SwiftUI
 
-/// The Search tab: recent searches while the field is empty, then tracks, artists and albums.
+/// The Search tab: recent searches while the field is empty, then tracks, artists, albums and labels.
 /// Tapping a track plays only that track; results never become a queue. The search field lives
 /// in the navigation bar, so the bar must stay visible (transparent) here.
 struct SearchView: View {
@@ -33,7 +33,7 @@ struct SearchView: View {
             .toolbarBackgroundVisibility(.hidden, for: .navigationBar)
             .routeDestinations()
         }
-        .searchable(text: $search.query, prompt: "Artists, songs, albums")
+        .searchable(text: $search.query, prompt: "Artists, songs, albums, labels")
     }
 
     // MARK: Recents
@@ -140,6 +140,30 @@ struct SearchView: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("\(album.title), album by \(album.artist)")
+                }
+            }
+        }
+        if !results.labels.isEmpty {
+            sectionHeader("Labels")
+            ForEach(results.labels) { label in
+                Text(label.name)
+                    .sonidoText(.body, .semibold)
+                    .foregroundStyle(SonidoColor.textSecondary)
+                    .lineLimit(1)
+                    .accessibilityAddTraits(.isHeader)
+                    .padding(.horizontal, Spacing.xs)
+                    .padding(.top, Spacing.xs)
+                    .padding(.bottom, Spacing.xs)
+                tileRow {
+                    ForEach(label.albums) { album in
+                        Button {
+                            open(.album(album))
+                        } label: {
+                            Tile(title: album.title, subtitle: album.byline, artworkPath: album.artworkPath, size: Sizes.albumTile)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("\(album.title), album by \(album.artist), \(label.name)")
+                    }
                 }
             }
         }
